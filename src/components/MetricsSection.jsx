@@ -1,8 +1,9 @@
+import { birthdaysCelebrated } from "../studio/arogi";
 import { useState, useEffect, useRef } from "react";
 import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
 
 const METRICS = [
-  { raw: 312, prefix: "", suffix: "+", label: "Events Executed Through Arogí" },
+  { raw: birthdaysCelebrated, prefix: "", suffix: "", label: "Birthdays celebrated through Arogí" },
   { raw: 60, prefix: "", suffix: "+", label: "Volunteers Led" },
   { raw: 5000, prefix: "$", suffix: "+", label: "Raised" },
   { raw: 60, prefix: "", suffix: "+", label: "Students Mentored" },

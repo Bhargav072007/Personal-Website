@@ -1,3 +1,4 @@
+import { birthdaysCelebrated } from "../studio/arogi";
 import Navbar from "../components/Navbar";
 import AboutIntro from "../components/AboutIntro";
 import Footer from "../components/Footer";
@@ -25,8 +26,8 @@ export default function About() {
               <small>Bengaluru</small>
               <h2>My first team was a group of volunteers.</h2>
               <p>
-                In April 2023 I started The Arogí Foundation. We began by
-                organizing birthdays for children in care. Volunteers helped
+                Since I started The Arogí Foundation in April 2023, we’ve
+                celebrated {birthdaysCelebrated} birthdays with children in care. Volunteers helped
                 turn those visits into workshops on coding and digital literacy.
                 We also started talking with students about what they might
                 study next.

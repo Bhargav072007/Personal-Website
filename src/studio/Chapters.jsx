@@ -1,3 +1,4 @@
+import { birthdaysCelebrated } from "./arogi";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { byId, interview, program } from "./projects";
@@ -83,7 +84,7 @@ export function Chapters() {
           <small>Community work</small>
           <h2>The Arogí Foundation</h2>
           <p>
-            It started with a birthday. As we got to know the children, our work
+            We’ve celebrated {birthdaysCelebrated} birthdays through Arogí. As we got to know the children, our work
             grew to include digital literacy, career counseling and a
             student-led Model UN.
           </p>
@@ -125,7 +126,7 @@ const explanations = {
   ],
   arogi: [
     "What a birthday made possible",
-    "The foundation has organized more than 250 birthday celebrations. The volunteers who came to celebrate also became people the children could ask about school, computers and work. That continuity shaped the next programs.",
+    "When volunteers returned after a birthday, children began asking them about school, computers and work. Those conversations shaped our next programs.",
     "The team grew to more than 60 volunteers. Across 150-plus projects we raised more than $5,000. GuideBot grew out of the same question about access to individual career guidance.",
   ],
   crishirt: [

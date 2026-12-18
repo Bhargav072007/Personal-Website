@@ -1,3 +1,4 @@
+import { birthdaysCelebrated } from "./arogi.js";
 export const program =
   "https://ictai.computer.org/2026/wp-content/uploads/sites/7/2026/10/ICTAI-Conference-Program.pdf#page=1";
 export const interview =
@@ -84,7 +85,7 @@ export const work = [
     title: "The Arogí Foundation",
     question: "What can happen after a birthday celebration?",
     story:
-      "I founded The Arogí Foundation to support children growing up without parental care. A celebration gives volunteers a way to meet the children. Longer programs create time to work on practical skills and future plans.",
+      `I founded The Arogí Foundation to support children growing up without parental care. Together, we’ve celebrated ${birthdaysCelebrated} birthdays. Those visits grew into workshops and career counseling.`,
     steps: ["Celebrate", "Teach", "Mentor"],
     notes: [
       "Our volunteers organize birthday celebrations with children in care. Planning each event starts with local coordination and fundraising.",

@@ -1,3 +1,4 @@
+import { birthdaysCelebrated } from "../studio/arogi";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
@@ -48,7 +49,7 @@ const AWARDS = [
     title: "Recognition from the Hon'ble President of India",
     issuer: "Rashtrapati Bhavan",
     description:
-      "Received appreciation for The Arogí Foundation, which celebrated 312+ orphan birthdays and ran capacity-building programs with partners including InspireIndia, PawsHope, and GirlUp.",
+      `I received recognition for my work with The Arogí Foundation. Through Arogí, we’ve celebrated ${birthdaysCelebrated} birthdays and run programs with InspireIndia, PawsHope and GirlUp.`,
     image: "/assets/honors/award-pdf-image-1.jpg",
   },
   {

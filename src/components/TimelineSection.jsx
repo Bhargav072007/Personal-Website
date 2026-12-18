@@ -1,3 +1,4 @@
+import { birthdaysCelebrated } from "../studio/arogi";
 import { Link } from "react-router-dom";
 
 const AROGI_IMG = "/assets/base44/b57349fbd_F004_AYIMUN-XIV_IMGL02751.jpg";
@@ -69,7 +70,7 @@ const TIMELINE = [
     role: "Founder & Director",
     org: "The Arogí Foundation",
     description:
-      "Established and expanded an NGO dedicated to improving the lives of orphans through birthday celebrations, capacity building, and career guidance. Led 60+ volunteers and executed 150+ projects, raising over $5,000. Recognized by the Hon'ble President of India and affiliated with the United Nations SDGs and Football for the Goals initiatives. Led a large-scale MUN (Arogí MUN'25) at BGS, Bengaluru, managing 100+ delegates, 8+ schools, and 50+ volunteers — raising $2,000+, securing partnerships, and assembling a distinguished Executive Board.",
+      `Founded Arogí to support children growing up without parental care. Together we’ve celebrated ${birthdaysCelebrated} birthdays and offered skills workshops and career guidance. Led 60+ volunteers and executed 150+ projects, raising over $5,000. Recognized by the Hon'ble President of India and affiliated with the United Nations SDGs and Football for the Goals initiatives. Led a large-scale MUN (Arogí MUN'25) at BGS, Bengaluru, managing 100+ delegates, 8+ schools, and 50+ volunteers — raising $2,000+, securing partnerships, and assembling a distinguished Executive Board.`,
     color: "bg-emerald-500",
     dot: "bg-emerald-500",
     logo: LOGOS.arogiNew,
