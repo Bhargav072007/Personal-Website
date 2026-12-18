@@ -7,6 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const inlineCssForWix = () => ({
   name: 'inline-css-for-wix',
+  enforce: 'post',
   generateBundle(_, bundle) {
     const cssAssets = Object.entries(bundle).filter(([, asset]) => asset.type === 'asset' && asset.fileName.endsWith('.css'));
     const css = cssAssets.map(([, asset]) => asset.source).join('\n');

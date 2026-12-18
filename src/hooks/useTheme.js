@@ -8,7 +8,7 @@ export const BRAND_THEMES = [
 export function useTheme() {
   const [theme, setTheme] = useState(() => {
     const storedTheme = localStorage.getItem("brand-theme");
-    return storedTheme === "dark" ? "dark" : "light";
+    return storedTheme === "light" ? "light" : "dark";
   });
 
   useEffect(() => {

@@ -10,12 +10,13 @@ export default function ScrollToTopButton() {
       setIsVisible(window.scrollY > 300);
     };
 
+    toggleVisibility();
     window.addEventListener("scroll", toggleVisibility);
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
 
   return (
@@ -26,7 +27,7 @@ export default function ScrollToTopButton() {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.8 }}
           onClick={scrollToTop}
-          className="glass glass-interactive fixed bottom-8 right-8 p-3 rounded-full text-foreground transition-shadow duration-300 z-40"
+          className="glass glass-interactive fixed bottom-3 right-2 p-3 rounded-full text-foreground transition-shadow duration-300 z-40"
           aria-label="Scroll to top"
         >
           <ArrowUp className="w-5 h-5" />

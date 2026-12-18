@@ -1,7 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from '@/App.jsx';
+import '@fontsource/anton/latin-400.css';
 import '@/index.css';
+import './studio/studio.css';
 
 const TAG_NAME = 'bhargav-portfolio';
 

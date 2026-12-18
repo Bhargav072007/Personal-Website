@@ -164,7 +164,7 @@ export default function Honors() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-20">
+      <main className="pt-0">
         <section className="py-20 lg:py-28 border-b border-border">
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
             <motion.div

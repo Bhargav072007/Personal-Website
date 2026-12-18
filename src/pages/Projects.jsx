@@ -8,7 +8,7 @@ export default function Projects() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="pt-20">
+      <div className="pt-6">
         <ProjectsSection />
         <VideosSection />
         <PublicationsSection />

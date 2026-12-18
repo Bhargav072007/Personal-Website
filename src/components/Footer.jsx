@@ -1,21 +1,14 @@
+import { Link } from "react-router-dom";
 export default function Footer() {
   return (
-    <footer className="heritage-band glass-nav py-8">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="font-serif text-lg font-semibold text-foreground">
-              b<span className="text-muted-foreground">M</span>
-            </span>
-            <span className="text-sm text-muted-foreground">
-              Bhargav Malluvajhula
-            </span>
-          </div>
-          <p className="text-xs text-muted-foreground">
-            © 2026 Bhargav Malluvajhula
-          </p>
-        </div>
-      </div>
+    <footer className="wrap woven">
+      <Link className="monogram" to="/">
+        BM
+      </Link>
+      <Link to="/experience">Experience</Link>
+      <Link to="/honors">Honors</Link>
+      <a href="/assets/resume/updated-resume.pdf">Résumé ↗</a>
+      <a href="mailto:m.sribhargav2007@gmail.com">Email me ↗</a>
     </footer>
   );
 }

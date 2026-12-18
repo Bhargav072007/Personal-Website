@@ -1,13 +1,21 @@
+import { Study } from "./studio/Work";
+import { MotionConfig } from "framer-motion";
 import { Toaster } from "@/components/ui/toaster";
-import { useEffect } from 'react';
-import { HashRouter as Router, Link, Route, Routes, useLocation } from 'react-router-dom';
-import Home from './pages/Home';
-import About from './pages/About';
-import Projects from './pages/Projects'; // Creations
-import Honors from './pages/Honors';
-import Experience from './pages/Experience';
-import Contact from './pages/Contact';
-import ScrollToTopButton from './components/ScrollToTopButton';
+import { useEffect } from "react";
+import {
+  HashRouter as Router,
+  Link,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router-dom";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Projects from "./pages/Projects"; // Creations
+import Honors from "./pages/Honors";
+import Experience from "./pages/Experience";
+import Contact from "./pages/Contact";
+import ScrollToTopButton from "./components/ScrollToTopButton";
 // Add page imports here
 
 const NotFound = () => (
@@ -34,6 +42,8 @@ const PortfolioRoutes = () => {
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<About />} />
       <Route path="/creations" element={<Projects />} />
+      <Route path="/work/:id" element={<Study />} />
+      <Route path="/research" element={<Study research />} />
       <Route path="/honors" element={<Honors />} />
       <Route path="/experience" element={<Experience />} />
       <Route path="/contact" element={<Contact />} />
@@ -54,13 +64,15 @@ const ScrollToTopOnRouteChange = () => {
 
 function App() {
   return (
-    <Router>
-      <ScrollToTopOnRouteChange />
-      <PortfolioRoutes />
-      <ScrollToTopButton />
-      <Toaster />
-    </Router>
-  )
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <ScrollToTopOnRouteChange />
+        <PortfolioRoutes />
+        <ScrollToTopButton />
+        <Toaster />
+      </Router>
+    </MotionConfig>
+  );
 }
 
-export default App
+export default App;

@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 const POSTS = [
   {
@@ -50,9 +49,9 @@ export default function LinkedInSection() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Button variant="outline" className="gap-2">
+            <span className="inkLink">
               View all on LinkedIn <ArrowUpRight className="w-3.5 h-3.5" />
-            </Button>
+            </span>
           </a>
         </motion.div>
 

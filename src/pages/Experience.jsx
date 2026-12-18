@@ -6,7 +6,7 @@ export default function Experience() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="pt-20">
+      <div className="pt-0">
         <TimelineSection />
       </div>
       <Footer />
