@@ -72,11 +72,13 @@ function Opening() {
     let disposed = false;
     const node = canvas.current;
     import("../studio/flightSequence")
-      .then(({ startSequence }) => {
+      .then(async ({ startSequence, loadAircraft }) => {
+        const template = await loadAircraft();
         if (disposed) return;
         controller.current = startSequence(
           node,
           prefs,
+          template,
           () => loaded(true),
           () => loaded(false),
         );

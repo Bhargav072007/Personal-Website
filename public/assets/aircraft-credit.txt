@@ -1,0 +1,9 @@
+Airbus A350 — A350_nologo.glb by amvlab
+https://github.com/amvlab/aircraft-models/blob/91d835e8e851b2317fe79af291c9fed6153fd525/models/A350_nologo.glb
+
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Original model distributed unchanged as A350.glb. The portfolio adjusts
+its orientation, uniform scale, lighting and material finish at runtime.
+The flight stills are renders of this model. No endorsement is implied.

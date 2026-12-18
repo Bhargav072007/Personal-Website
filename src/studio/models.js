@@ -49,9 +49,9 @@ function strands(root, count, samples, curve) {
     geo.attributes.color.needsUpdate = true;
   };
 }
-export function createModel(id) {
+export function createModel(id, template) {
   const root = new T.Group();
-  if (id === "research") return { root, update: flightFilm(root) };
+  if (id === "research") return { root, update: flightFilm(root, template) };
   if (id === "flood") return { root, update: optics(root) };
   if (id === "setmind") {
     // Two traveling waves with slightly different frequencies and slowly varying envelopes.

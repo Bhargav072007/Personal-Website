@@ -9,6 +9,7 @@ export default function Footer() {
       <Link to="/honors">Honors</Link>
       <a href="/assets/resume/updated-resume.pdf">Résumé ↗</a>
       <a href="mailto:m.sribhargav2007@gmail.com">Email me ↗</a>
+      <a href="/assets/aircraft-credit.txt">A350 by amvlab ↗</a>
     </footer>
   );
 }

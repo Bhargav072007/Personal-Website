@@ -1,9 +1,10 @@
+import { loadAircraft } from "./Cinema";
 import { useState, useEffect, useRef } from "react";
 import * as T from "three";
 import { createModel } from "./models";
 import { Pause, Play } from "lucide-react";
 const captions = {
-  research: "Autonomous aviation",
+  research: "Airbus A350 in flight",
   flood: "Three optical modes and four couplers, shown schematically.",
   setmind: "Two audio signals moving in and out of phase.",
   crishirt: "A woven border following a moving fabric surface.",
@@ -17,7 +18,23 @@ export default function Viewer({ project }) {
   const [paused, set] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
+  const [template, loaded] = useState(null);
   useEffect(() => {
+    if (project.id !== "research") return;
+    let active = true;
+    loadAircraft()
+      .then((model) => {
+        if (active) loaded(model);
+      })
+      .catch(() => {
+        if (active) fail(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [project]);
+  useEffect(() => {
+    if (project.id === "research" && !template) return;
     let renderer;
     const canvas = ref.current;
     try {
@@ -29,7 +46,7 @@ export default function Viewer({ project }) {
     const scene = new T.Scene(),
       cam = new T.PerspectiveCamera(38, 1, 0.1, 60);
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
-    const { root, update } = createModel(project.id);
+    const { root, update } = createModel(project.id, template);
     scene.add(root);
     const key = new T.DirectionalLight(0xfff5dd, 3.4),
       rim = new T.DirectionalLight(0xff812f, 5.2),
@@ -109,13 +126,14 @@ export default function Viewer({ project }) {
         if (o instanceof T.Mesh || o instanceof T.Line) {
           if (o instanceof T.InstancedMesh) o.dispose();
           o.geometry.dispose();
+          o.material.map?.dispose();
           o.material.dispose();
         }
       });
       renderer.dispose();
       api.current = null;
     };
-  }, [project]);
+  }, [project, template]);
   useEffect(() => api.current?.(paused), [paused]);
   if (failed)
     return (

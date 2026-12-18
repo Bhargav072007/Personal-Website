@@ -1,3 +1,4 @@
+export { loadAircraft } from "./Cinema";
 import * as T from "three";
 import { aircraft, landscape } from "./Cinema";
 import { silkLayer } from "./Silk";
@@ -30,7 +31,7 @@ function studio() {
   map.needsUpdate = true;
   return map;
 }
-export function startSequence(canvas, prefs, ready, fallback) {
+export function startSequence(canvas, prefs, template, ready, fallback) {
   const renderer = new T.WebGLRenderer({
     canvas,
     antialias: true,
@@ -44,14 +45,14 @@ export function startSequence(canvas, prefs, ready, fallback) {
   const layers = [silkLayer(true), silkLayer(false)];
   layers.forEach(({ mesh }) => threads.add(mesh));
   const scene = new T.Scene(),
-    cam = new T.PerspectiveCamera(29, 2, 0.05, 50);
+    cam = new T.PerspectiveCamera(19, 2, 0.05, 50);
   const env = studio();
   scene.environment = env;
   const mount = new T.Group(),
     jet = new T.Group();
   scene.add(mount);
   mount.add(jet);
-  const spin = aircraft(jet);
+  aircraft(jet, template);
   const land = landscape(scene);
   land.rotation.x = 0.38;
   const sun = new T.DirectionalLight(0xfff6e9, 2.1),
@@ -117,28 +118,28 @@ export function startSequence(canvas, prefs, ready, fallback) {
       renderer.setScissor(0, base, w, height);
       renderer.setScissorTest(true);
       cam.aspect = w / height;
-      cam.position.set(0, 0, small ? 6.08 : 5.52);
+      cam.position.set(0, 0, small ? 8.45 : 7.67);
       cam.updateProjectionMatrix();
-      const scale = small ? 0.92 : 1;
+      const scale = small ? 0.91 : 0.905;
       mount.scale.setScalar(scale * (0.99 + 0.045 * ease));
       mount.position.set(
-        (small ? 0.12 : 0.29) + 0.03 * (1 - ease),
+        (small ? 0.06 : 0.29) + 0.03 * (1 - ease),
         -0.02 + 0.03 * sin(clock * 0.58) - 0.025 * ease,
         0,
       );
       mount.rotation.set(
-        0.016 + 0.014 * (1 - ease) + 0.018 * sin(clock * 0.39),
-        -0.31 + 0.043 * ease + 0.032 * sin(clock * 0.3),
-        0.19 + 0.03 * (1 - ease) + 0.03 * cos(clock * 0.45),
+        0.116 + 0.014 * (1 - ease) + 0.018 * sin(clock * 0.39),
+        -0.82 + 0.096 * ease + 0.032 * sin(clock * 0.3),
+        0.112 + 0.03 * (1 - ease) + 0.03 * cos(clock * 0.45),
         "ZXY",
       );
-      spin(clock);
+
       land.position.y = -1.54;
       land.position.z = 0.38 * sin(clock * 0.26);
       if (land.children[0] instanceof T.LineSegments)
         land.children[0].material.opacity = 0.63 - mode * 0.48;
       sun.intensity = 1.8 + mode * 0.46;
-      rim.intensity = 4.5 - mode * 2.1;
+      rim.intensity = 2.35 - mode * 0.9;
       scene.environmentIntensity = 0.79 + mode * 0.26;
       renderer.render(scene, cam);
       renderer.setScissorTest(false);
@@ -211,6 +212,7 @@ export function startSequence(canvas, prefs, ready, fallback) {
         s.traverse((o) => {
           if (o instanceof T.Mesh || o instanceof T.Line) {
             o.geometry.dispose();
+            o.material.map?.dispose();
             o.material.dispose();
             if (o instanceof T.InstancedMesh) o.dispose();
           }
