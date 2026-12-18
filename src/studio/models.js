@@ -1,5 +1,6 @@
+import { flightFilm, optics } from "./Cinema";
 import * as T from "three";
-const { sin, cos, PI, exp } = Math;
+const { sin, cos, exp } = Math;
 // Each strand is one curve sampled in 3D. Reuse a single GPU buffer per scene.
 function strands(root, count, samples, curve) {
   const length = count * samples;
@@ -48,79 +49,10 @@ function strands(root, count, samples, curve) {
     geo.attributes.color.needsUpdate = true;
   };
 }
-function encounter(root) {
-  // Stylized level flight with a constant horizontal velocity. Vertical distances are exaggerated.
-  const scene = new T.Group();
-  root.add(scene);
-  scene.rotation.set(0.71, -0.36, 0.02);
-  const grid = new T.GridHelper(12, 24, 0xa36946, 0x976855);
-  grid.position.y = -0.8;
-  grid.material.transparent = true;
-  grid.material.opacity = 0.19;
-  scene.add(grid);
-  const paths = [
-    new T.Vector3(1, 0, 0.12).normalize(),
-    new T.Vector3(-0.22, 0, 1).normalize(),
-  ];
-  const heads = paths.map((dir, k) => {
-    const group = new T.Group();
-    scene.add(group);
-    const m = new T.MeshBasicMaterial({ color: k ? 0xff8b37 : 0xfff1da });
-    const arrow = new T.Mesh(new T.ConeGeometry(0.085, 0.26, 4), m);
-    arrow.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir);
-    group.add(arrow);
-    for (const scale of [0.35, 0.7, 1.05]) {
-      const ring = new T.Mesh(
-        new T.TorusGeometry(scale, 0.004, 5, 100),
-        new T.MeshBasicMaterial({
-          color: m.color,
-          transparent: true,
-          opacity: 0.46 - scale * 0.3,
-        }),
-      );
-      ring.rotation.x = PI / 2;
-      group.add(ring);
-    }
-    return group;
-  });
-  const sep = new T.BufferGeometry().setFromPoints([
-    new T.Vector3(),
-    new T.Vector3(),
-  ]);
-  scene.add(new T.Line(sep, new T.LineBasicMaterial({ color: 0xffaf5b })));
-  let distance = 0;
-  const trail = strands(scene, 48, 160, (plot, i, u, row) => {
-    const k = row % 2,
-      d = paths[k],
-      v = row / 48 - 0.5,
-      s = u * 12 - 6;
-    const behind = distance - s;
-    const spread = 0.025 + Math.abs(behind) ** 1.45 * 0.024;
-    const light = behind < 0 ? 0.008 : exp(-behind * 0.9) * 0.66 + 0.012;
-    plot(
-      i,
-      d.x * s + d.z * v * spread,
-      0.24 - k * 0.48 + sin(row * 4) * spread * 0.26,
-      d.z * s - d.x * v * spread,
-      light,
-      k ? 0 : 2,
-    );
-  });
-  return (t) => {
-    distance = 3.8 * (((t * 0.13 + 0.44) % 1) - 0.5) * 2;
-    heads.forEach((head, k) => {
-      head.position.copy(paths[k]).multiplyScalar(distance);
-      head.position.y = 0.24 - k * 0.48;
-      sep.attributes.position.setXYZ(k, ...head.position.toArray());
-    });
-    sep.attributes.position.needsUpdate = true;
-    sep.computeBoundingSphere();
-    trail(t);
-  };
-}
 export function createModel(id) {
   const root = new T.Group();
-  if (id === "research") return { root, update: encounter(root) };
+  if (id === "research") return { root, update: flightFilm(root) };
+  if (id === "flood") return { root, update: optics(root) };
   if (id === "setmind") {
     // Two traveling waves with slightly different frequencies and slowly varying envelopes.
     return {

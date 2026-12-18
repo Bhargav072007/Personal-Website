@@ -6,3 +6,4 @@ import "@/index.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(<App />);
 import "./studio/studio.css";
+import "./studio/chapters.css";

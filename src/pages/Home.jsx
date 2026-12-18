@@ -1,6 +1,7 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { Featured, Showcase } from "../studio/Work";
+import { Chapters } from "../studio/Chapters";
+import { Featured } from "../studio/Work";
 import { ArrowDown } from "lucide-react";
 export default function Home() {
   return (
@@ -50,21 +51,18 @@ export default function Home() {
           <button
             className="inkLink"
             onClick={() =>
-              document
-                .getElementById("featured")
-                .scrollIntoView({
-                  behavior: matchMedia("(prefers-reduced-motion:reduce)")
-                    .matches
-                    ? "instant"
-                    : "smooth",
-                })
+              document.getElementById("featured").scrollIntoView({
+                behavior: matchMedia("(prefers-reduced-motion:reduce)").matches
+                  ? "instant"
+                  : "smooth",
+              })
             }
           >
             Explore my work <ArrowDown />
           </button>
         </section>
         <Featured />
-        <Showcase />
+        <Chapters />
       </main>
       <Footer />
     </>

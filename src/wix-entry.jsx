@@ -4,6 +4,7 @@ import App from '@/App.jsx';
 import '@fontsource/anton/latin-400.css';
 import '@/index.css';
 import './studio/studio.css';
+import "./studio/chapters.css";
 
 const TAG_NAME = 'bhargav-portfolio';
 

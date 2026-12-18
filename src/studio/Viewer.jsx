@@ -3,8 +3,8 @@ import * as T from "three";
 import { createModel } from "./models";
 import { Pause, Play } from "lucide-react";
 const captions = {
-  research:
-    "Two flight paths at different altitudes. Illustrative geometry, with vertical separation exaggerated.",
+  research: "Autonomous aviation",
+  flood: "Three optical modes and four couplers, shown schematically.",
   setmind: "Two audio signals moving in and out of phase.",
   crishirt: "A woven border following a moving fabric surface.",
   aviationai:
@@ -31,6 +31,15 @@ export default function Viewer({ project }) {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
     const { root, update } = createModel(project.id);
     scene.add(root);
+    const key = new T.DirectionalLight(0xfff5dd, 3.4),
+      rim = new T.DirectionalLight(0xff812f, 5.2),
+      edge = new T.DirectionalLight(0x91cbff, 3);
+    key.position.set(-3, 5, 4);
+    rim.position.set(0, 1, -4);
+    edge.position.set(4, 2, 0);
+    scene.add(key, rim, edge, new T.HemisphereLight(0xfff5e8, 0x94492c, 1.44));
+    scene.fog = new T.FogExp2(0x101010, 0.043);
+
     let time = 0,
       last = 0,
       frame,
@@ -47,8 +56,14 @@ export default function Viewer({ project }) {
               (rect.top + rect.height / 2 - innerHeight / 2) / innerHeight,
             ),
           );
-      update(time);
-      cam.position.set(offset * 1.5, 0.18 + offset, 5.6);
+      update(time, offset);
+      cam.position.set(
+        offset * 0.85,
+        0.18 + offset,
+        ["research", "flood"].includes(project.id)
+          ? Math.max(5.75, 8.95 / cam.aspect)
+          : 5.6,
+      );
       cam.lookAt(0, 0, 0);
       renderer.render(scene, cam);
     }
@@ -92,6 +107,7 @@ export default function Viewer({ project }) {
       cancelAnimationFrame(frame);
       scene.traverse((o) => {
         if (o instanceof T.Mesh || o instanceof T.Line) {
+          if (o instanceof T.InstancedMesh) o.dispose();
           o.geometry.dispose();
           o.material.dispose();
         }

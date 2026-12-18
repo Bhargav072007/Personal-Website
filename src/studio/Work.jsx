@@ -1,5 +1,9 @@
+import Trace from "./Trace";
+import { Stage } from "./Stage";
+import Experiment from "./Experiment";
+import { Notes } from "./Chapters";
 import Circuit from "./Circuit";
-import { lazy, Suspense, useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
 import {
   ArrowUpRight,
@@ -11,43 +15,6 @@ import { work } from "./projects";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Ribbon from "./Ribbon";
-const Viewer = lazy(() => import("./Viewer"));
-function Stage({ project }) {
-  const ref = useRef(null),
-    [show, set] = useState(false);
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          set(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "250px" },
-    );
-    io.observe(ref.current);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <div className="stageShell" ref={ref}>
-      <Suspense
-        fallback={<img className="fallback" src={project.gallery[0]} alt="" />}
-      >
-        {show &&
-          (["arogi", "mun"].includes(project.id) ? (
-            <img
-              className="documentary"
-              key={project.id}
-              src={project.gallery[project.id === "arogi" ? 1 : 0]}
-              alt={project.title}
-            />
-          ) : (
-            <Viewer key={project.id} project={project} />
-          ))}
-      </Suspense>
-    </div>
-  );
-}
 export function Featured() {
   return (
     <section id="featured">
@@ -64,20 +31,41 @@ export function Featured() {
           benchmark. Did the quantum circuit help?
         </p>
         <Link to="/research">
-          See the experiment <ArrowUpRight />
+          Explore the paper <ArrowUpRight />
         </Link>
       </div>
     </section>
   );
 }
 export function Showcase({ all = false }) {
-  const list = all ? work : work.slice(1);
+  const [filter, filterBy] = useState("All");
+  const sets = {
+    All: work.map((p) => p.id),
+    Research: ["research", "flood", "guidebot"],
+    Software: ["nocap", "setmind", "venue", "crishirt", "aviationai"],
+    Community: ["arogi", "mun"],
+  };
+  const list = work.filter((p) => sets[filter].includes(p.id));
   const [index, select] = useState(0);
   const p = list[index],
     Tag = all ? "h1" : "h2";
   return (
     <section className="showcase">
       <Tag>{all ? "Work" : "Selected work"}</Tag>
+      <div className="categories">
+        {Object.keys(sets).map((k) => (
+          <button
+            aria-pressed={filter === k}
+            onClick={() => {
+              select(0);
+              filterBy(k);
+            }}
+            key={k}
+          >
+            {k}
+          </button>
+        ))}
+      </div>
       <div className="showGrid">
         <div>
           {list.map((item, i) => (
@@ -91,13 +79,15 @@ export function Showcase({ all = false }) {
             </button>
           ))}
         </div>
-        <Stage project={p} />
-      </div>
-      <div className="caption" aria-live="polite">
-        <p>{p.question}</p>
-        <Link className="inkLink" to={p.path}>
-          Explore {p.title} <ArrowUpRight />
-        </Link>
+        <div className="previewPane">
+          <Stage project={p} />
+          <div className="caption" aria-live="polite">
+            <p>{p.question}</p>
+            <Link className="inkLink" to={p.path}>
+              Explore {p.title} <ArrowUpRight />
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -145,7 +135,7 @@ function Results() {
         ))}
         <small>
           Failures found out of 18, mean ± standard deviation over ten seeds
-          (42–51). Figure 11 of the study.
+          (42–51). The chart separates full-grid training from cold-start runs.
         </small>
         <p>
           {cold
@@ -187,20 +177,33 @@ function Details({ p }) {
     <main className="wrap study">
       <Link to="/creations">← All work</Link>
       <h1>{p.title}</h1>
+      {p.id === "research" && (
+        <aside className="citation">
+          <strong>IEEE ICTAI 2026</strong>
+          <div>
+            <h3>
+              Do Hybrid Quantum Components Improve Rare-Event Failure Ranking? A
+              Controlled Evaluation with Mechanism and Budget Controls
+            </h3>
+            <span>Sri Bhargav Malluvajhula and Mahfuza Farooque</span>
+          </div>
+        </aside>
+      )}
       <div className="studyIntro">
         <div>
           <h2>{p.question}</h2>
           <p>{p.story}</p>
           {p.id === "research" && (
             <p>
-              Research lead at Penn State, supervised by Prof. Mahfuza Farooque.
-              The quantum calculations run during testing. Flight software stays
-              classical.
+              I led this project at Penn State with Prof. Mahfuza Farooque. Our
+              paper was accepted at IEEE ICTAI 2026. The quantum calculations
+              run during testing. Flight software stays classical.
             </p>
           )}
         </div>
         <Stage project={p} />
       </div>
+      {p.id === "research" && <Experiment />}
       <section className="process woven">
         <h2>
           {p.id === "research"
@@ -223,6 +226,8 @@ function Details({ p }) {
         {p.id === "research" && <Circuit />}
       </section>
       {p.id === "research" && <Results />}
+      <Notes id={p.id} />
+      {p.id === "research" && <Trace />}
       <div className="sources">
         {[
           [p.linkLabel, p.link],
@@ -244,32 +249,35 @@ function Details({ p }) {
             ),
         )}
       </div>
-      <div className="gallery">
-        <img
-          loading="lazy"
-          src={p.gallery[image]}
-          alt={p.title + " project image " + (image + 1)}
-        />
-        {p.gallery.length > 1 && (
-          <div>
-            <button
-              aria-label="Previous image"
-              onClick={() =>
-                go((image + p.gallery.length - 1) % p.gallery.length)
-              }
-            >
-              <ChevronLeft />
-            </button>
-            {image + 1} / {p.gallery.length}
-            <button
-              aria-label="Next image"
-              onClick={() => go((image + 1) % p.gallery.length)}
-            >
-              <ChevronRight />
-            </button>
-          </div>
-        )}
-      </div>
+      {(p.gallery.length > 1 ||
+        !["venue", "nocap", "guidebot"].includes(p.id)) && (
+        <div className="gallery">
+          <img
+            loading="lazy"
+            src={p.gallery[image]}
+            alt={p.title + " project image " + (image + 1)}
+          />
+          {p.gallery.length > 1 && (
+            <div>
+              <button
+                aria-label="Previous image"
+                onClick={() =>
+                  go((image + p.gallery.length - 1) % p.gallery.length)
+                }
+              >
+                <ChevronLeft />
+              </button>
+              {image + 1} / {p.gallery.length}
+              <button
+                aria-label="Next image"
+                onClick={() => go((image + 1) % p.gallery.length)}
+              >
+                <ChevronRight />
+              </button>
+            </div>
+          )}
+        </div>
+      )}
       <Link className="next" to={next.path}>
         Next project <span>{next.title} ↗</span>
       </Link>
