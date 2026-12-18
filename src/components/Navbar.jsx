@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Contrast, ArrowUpRight, Menu, X } from "lucide-react";
+import { Moon, Sun, ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { useTheme } from "../hooks/useTheme";
 
@@ -9,7 +9,8 @@ export default function Navbar() {
   return (
     <header className="mast wrap">
       <Link className="monogram" to="/" aria-label="Bhargav Malluvajhula home">
-        BM
+        <span>B</span>
+        <i>M</i>
       </Link>
       <nav className={open ? "expanded" : ""} onClick={() => set(false)}>
         <Link to="/creations">Work</Link>
@@ -28,10 +29,14 @@ export default function Navbar() {
         }
         onClick={toggleTheme}
       >
-        <Contrast size={22} />
+        {theme === "dark" ? (
+          <Moon size={22} fill="currentColor" />
+        ) : (
+          <Sun size={23} />
+        )}
       </button>
       <Link className="reach" to="/contact">
-        Get in touch <ArrowUpRight size={21} />
+        Contact <ArrowUpRight size={21} />
       </Link>
       <button
         className="extra"

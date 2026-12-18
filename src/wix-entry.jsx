@@ -37,3 +37,4 @@ class BhargavPortfolio extends HTMLElement {
 if (!customElements.get(TAG_NAME)) {
   customElements.define(TAG_NAME, BhargavPortfolio);
 }
+import "./studio/opening.css";

@@ -14,29 +14,7 @@ import {
 import { work } from "./projects";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import Ribbon from "./Ribbon";
-export function Featured() {
-  return (
-    <section id="featured">
-      <Ribbon />
-      <div>
-        <span>Featured research</span>
-        <h2>
-          Quantum-Assisted
-          <br />
-          Assurance
-        </h2>
-        <p>
-          A supervised model found nearly every failure in a simulated
-          benchmark. Did the quantum circuit help?
-        </p>
-        <Link to="/research">
-          Explore the paper <ArrowUpRight />
-        </Link>
-      </div>
-    </section>
-  );
-}
+
 export function Showcase({ all = false }) {
   const [filter, filterBy] = useState("All");
   const sets = {

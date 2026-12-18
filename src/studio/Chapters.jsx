@@ -2,48 +2,11 @@ import { birthdaysCelebrated } from "./arogi";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { byId, interview, program } from "./projects";
-import { Stage } from "./Stage";
+
 import { useState } from "react";
-const chapters = [
-  [
-    "research",
-    "Aviation safety",
-    "18 failures in 256 encounters",
-    "A ranking model recovered nearly all of them. Removing the quantum layer changed what we could claim about why it worked.",
-    "Replay an encounter",
-  ],
-  [
-    "flood",
-    "Photonic computing",
-    "When the rain keeps coming",
-    "Eight monitoring stations in Telangana and Odisha. Two photons in a simulated circuit. One question about how well a model can recognize flood risk on future dates.",
-    "Compare the models",
-  ],
-  [
-    "setmind",
-    "Audio engineering",
-    "The next downbeat",
-    "Two tracks can share a tempo and still sound wrong together. SETMIND plans the handoff around key, energy and the start of a musical phrase.",
-    "See the transition",
-  ],
-];
 export function Chapters() {
   return (
     <section className="chapters">
-      {chapters.map(([id, label, title, copy, cta]) => (
-        <article key={id} className={"chapter chapter-" + id}>
-          <div className="chapterCopy">
-            <small>{label}</small>
-            <h2>{title}</h2>
-            <p>{copy}</p>
-            <Link to={byId[id].path} className="inkLink">
-              {cta}
-              <ArrowUpRight />
-            </Link>
-          </div>
-          <Stage project={byId[id]} />
-        </article>
-      ))}
       <section className="spread woven">
         <div>
           <h2>From the archive</h2>
@@ -84,9 +47,9 @@ export function Chapters() {
           <small>Community work</small>
           <h2>The Arogí Foundation</h2>
           <p>
-            We’ve celebrated {birthdaysCelebrated} birthdays through Arogí. As we got to know the children, our work
-            grew to include digital literacy, career counseling and a
-            student-led Model UN.
+            We’ve celebrated {birthdaysCelebrated} birthdays through Arogí. As
+            we got to know the children, our work grew to include digital
+            literacy, career counseling and a student-led Model UN.
           </p>
           <Link className="inkLink" to="/work/arogi">
             Inside Arogí <ArrowUpRight />

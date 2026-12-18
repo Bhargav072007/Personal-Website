@@ -60,9 +60,9 @@ function wire(g, points, color, opacity = 1) {
   g.add(obj);
   return obj;
 }
-function aircraft(mount) {
+export function aircraft(mount) {
   const plane = group(mount),
-    shell = metal(0xeeeae2, 0.32, 0.26),
+    shell = metal(0xc6c3bd, 0.77, 0.305),
     titanium = metal(0xacaeb4),
     black = metal(0x111a23),
     vermilion = metal(0xe54b16, 0.26);
@@ -90,10 +90,43 @@ function aircraft(mount) {
       [0.65, -2.23],
       [0, -1.56],
     ],
-    vermilion,
+    shell,
   );
   fin.rotation.z = PI / 2;
   fin.position.set(-0.012, 0.06, 0);
+  plane.scale.set(1.14, 1.15, 1);
+  const seams = [];
+  const pointOnHull = (a, z) =>
+    new T.Vector3(0.205 * cos(a), 0.205 * sin(a), z);
+  for (const z of [-1.26, -0.75, -0.11, 0.69, 1.34, 1.64]) {
+    for (let i = 0; i < 64; i++)
+      seams.push(
+        pointOnHull((i * PI) / 32, z),
+        pointOnHull(((i + 1) * PI) / 32, z),
+      );
+  }
+  for (const z of [1.493, -1.202])
+    for (const angle of [0, PI]) {
+      const samples = Array.from({ length: 49 }, (_, i) => {
+        const t = (i * PI) / 24;
+        const curve = (x) => Math.sign(x) * Math.abs(x) ** 0.3;
+        return pointOnHull(
+          angle + 0.51 * curve(sin(t)),
+          z + 0.061 * curve(cos(t)),
+        );
+      });
+      for (let i = 0; i < 48; i++) seams.push(samples[i], samples[i + 1]);
+    }
+  plane.add(
+    new T.LineSegments(
+      new T.BufferGeometry().setFromPoints(seams),
+      new T.LineBasicMaterial({
+        color: 0x29221c,
+        transparent: true,
+        opacity: 0.54,
+      }),
+    ),
+  );
   const fans = [];
   for (const s of [1, -1]) {
     const side = group(plane);
@@ -146,6 +179,12 @@ function aircraft(mount) {
         0.17,
       );
     }
+    wire(
+      side,
+      [new T.Vector3(0.68, -0.005, -0.235), new T.Vector3(2.09, 0.08, -0.795)],
+      0x403831,
+      0.74,
+    );
     const windows = new T.InstancedMesh(
       new T.SphereGeometry(1, 8, 8),
       black,
@@ -179,8 +218,9 @@ function aircraft(mount) {
       pane.computeVertexNormals();
       attach(side, pane, black);
     }
-    const jet = group(side, 0.806, -0.218, 0.125);
-    bulb(jet, titanium, 0, 0.145, -0.062, 0.042, 0.12, 0.196);
+    const jet = group(side, 1.024, -0.224, 0.102);
+    jet.scale.set(1.32, 1.19, 1.2);
+    bulb(jet, titanium, 0, 0.145, -0.16, 0.033, 0.09, 0.214);
     turn(
       jet,
       [
@@ -244,7 +284,7 @@ function aircraft(mount) {
     fans.forEach((fan) => (fan.rotation.z = t * 5));
   };
 }
-function landscape(parent) {
+export function landscape(parent) {
   const land = group(parent, 0, -1.32, 0);
   // Combine topographic threads in one draw call.
   const positions = [],

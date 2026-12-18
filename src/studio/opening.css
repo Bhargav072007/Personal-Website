@@ -1,0 +1,414 @@
+html:root[data-brand-theme="dark"] {
+  --background: 30 15% 3%;
+  --foreground: 36 58% 96%;
+  --fire: #ffac3f;
+}
+html:root[data-brand-theme="light"] {
+  --background: 37 86% 95%;
+  --foreground: 24 60% 8%;
+  --fire: #b53b04;
+}
+body,
+.opening,
+.mast {
+  transition:
+    color 0.45s ease,
+    background-color 0.45s ease;
+}
+.mast.wrap {
+  width: 90%;
+  height: clamp(68px, 6.35vw, 115px);
+  font-weight: 400;
+  font-size: clamp(16px, 1.55vw, 26px);
+  letter-spacing: -0.035em;
+  gap: 4.1vw;
+}
+.mast .monogram {
+  font:
+    400 clamp(31px, 3.2vw, 61px)/1 "Bodoni Moda",
+    Georgia,
+    serif;
+  letter-spacing: -0.44em;
+  width: 1.5em;
+  white-space: nowrap;
+}
+.mast .monogram i {
+  position: relative;
+  top: 0.22em;
+  font-style: normal;
+}
+.mast nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 5.1vw;
+}
+.opening {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  --seam: 50.6cqw;
+  --heroHeight: 50.6vw;
+  --studyHeight: 49.4vw;
+}
+.opening .mast {
+  position: absolute;
+  left: 5%;
+  max-width: none;
+  top: 0;
+}
+.opening .mast .reach {
+  gap: 0.15em;
+}
+.nightBackdrop,
+.paperBackdrop,
+.flightLayer,
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.paperBackdrop,
+.nightBackdrop {
+  z-index: -4;
+  transition: opacity 0.7s;
+}
+.nightBackdrop {
+  background:
+    radial-gradient(ellipse at 74% 26%, #211008 0%, transparent 39%),
+    linear-gradient(#070606, #060504 50.59%, #111113 50.6%, #0c0d0f);
+}
+.paperBackdrop {
+  background:
+    radial-gradient(ellipse at 69% 24%, #ffedc6, transparent 39%),
+    linear-gradient(#fff8e9, #fffaf2 50.59%, #f6f7fa 50.6%, #fff);
+}
+html:not(.dark) .nightBackdrop,
+.dark .paperBackdrop {
+  opacity: 0;
+}
+.flightLayer {
+  opacity: 0;
+  z-index: -2;
+}
+.online {
+  opacity: 1;
+}
+.still {
+  z-index: -3;
+  background: center/100% 100% no-repeat url("/assets/flight-light.jpg");
+}
+.dark .still {
+  background-image: url("/assets/flight-dark.jpg");
+}
+.still.noJet {
+  clip-path: inset(0 0 49.4% 0);
+}
+.selvedge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: var(--seam);
+  width: 1.15cqw;
+  background: #8f2008 url("/assets/weave.svg") repeat-y center top/100% auto;
+  box-shadow: inset 0 0 5px #451103;
+  z-index: 2;
+}
+.cover {
+  height: var(--seam);
+  position: relative;
+}
+.coverPhoto {
+  position: absolute;
+  bottom: 0;
+  right: 0.65%;
+  width: 49.05%;
+  height: auto;
+}
+.identity,
+.deckCopy {
+  position: absolute;
+  left: 5.2%;
+  letter-spacing: -0.038em;
+}
+.identity {
+  top: 29.7%;
+  font-size: 2cqw;
+  line-height: 1.25;
+}
+.identity h1 {
+  width: 44.66cqw;
+}
+.identity svg {
+  width: 100%;
+  overflow: visible;
+}
+.identity text {
+  font:
+    400 100px/1 "Bodoni Moda",
+    Georgia,
+    serif;
+  letter-spacing: -0.075em;
+  fill: currentColor;
+}
+.identity text + text {
+  font-style: italic;
+  letter-spacing: -0.068em;
+}
+.identity p {
+  margin: 0.55em 0 1.12em;
+}
+.identity button,
+.opening #featured a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  font-weight: 400;
+  letter-spacing: -0.033em;
+  font-size: 1.73cqw;
+  color: inherit;
+}
+.identity button {
+  padding-bottom: 0.22em;
+  border-bottom: 2px solid #f35c13;
+}
+.identity button svg,
+.opening #featured a svg {
+  width: 1em;
+  height: 1em;
+  transition: transform 0.3s;
+}
+.identity button:hover svg {
+  transform: translateY(4px);
+}
+.opening #featured a:hover svg {
+  transform: translate(3px, -3px);
+}
+.opening #featured {
+  height: 49.4cqw;
+  isolation: auto;
+  color: inherit;
+  background: none;
+  padding: 0;
+  overflow: visible;
+  border-top: 1px solid #a77c514a;
+}
+.dark .opening #featured {
+  border-color: #ffecbf85;
+}
+.opening #featured > .deckCopy {
+  position: absolute;
+  top: 6%;
+  width: auto;
+  pointer-events: auto;
+  font-size: 1.65cqw;
+  line-height: 1.3;
+  animation: arrive 0.55s both;
+}
+.opening #featured span {
+  color: var(--fire);
+  font-size: 1.61cqw;
+}
+.opening #featured h2 {
+  font:
+    550 3.88cqw/1.05 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.055em;
+  margin: 1.26cqw 0;
+}
+.opening #featured p {
+  color: inherit;
+  font:
+    400 1.62cqw/1.28 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  margin: 0 0 2.06cqw;
+  max-width: 23.7cqw;
+  letter-spacing: -0.035em;
+}
+.opening #featured a {
+  font-size: 1.59cqw;
+}
+.opening #featured > .filmNav {
+  position: absolute;
+  bottom: 5.5%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 6.2cqw;
+  font-size: 1.84cqw;
+  pointer-events: auto;
+}
+.filmNav button {
+  letter-spacing: -0.025em;
+  position: relative;
+  padding: 0 0.38em 0.44em;
+}
+.filmNav button:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0.18em;
+  background: #ef9b16;
+  transform: scaleX(0);
+  transition: transform 0.42s cubic-bezier(0.22, 0.9, 0.29, 1);
+}
+.filmNav button[aria-pressed="true"]:after {
+  transform: scaleX(1);
+}
+.filmNav button[aria-pressed="true"] {
+  font-weight: 600;
+}
+.stopFilm {
+  position: absolute;
+  bottom: 3%;
+  right: 4%;
+  opacity: 0.72;
+  padding: 10px;
+}
+.opening #featured > .alternateFilm {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 62%;
+  height: 83%;
+  pointer-events: auto;
+}
+.alternateFilm .stageShell,
+.alternateFilm .stage {
+  height: 100%;
+  aspect-ratio: auto;
+  mask-image: linear-gradient(90deg, transparent, #000 14%);
+}
+.alternateFilm .stage figcaption {
+  display: none;
+}
+.alternateFilm .tools {
+  bottom: 3%;
+  right: 5%;
+}
+.opening + .wrap {
+  margin-top: 7vw;
+}
+@media (max-width: 760px) {
+  .mast.wrap {
+    gap: 5vw;
+  }
+  .mast nav {
+    position: static;
+    transform: none;
+  }
+  .mast nav.expanded {
+    position: absolute;
+    left: -5vw;
+    right: -5vw;
+    gap: 16px;
+  }
+  .opening {
+    --seam: 132cqw;
+  }
+  .still {
+    background-image: url("/assets/flight-small-light.jpg");
+  }
+  .dark .still {
+    background-image: url("/assets/flight-small-dark.jpg");
+  }
+  .still.noJet {
+    clip-path: inset(0 0 45.9% 0);
+  }
+  .coverPhoto {
+    width: 84%;
+    right: 5%;
+    z-index: -1;
+  }
+  .identity {
+    top: 14%;
+    font-size: 4.25cqw;
+  }
+  .identity h1 {
+    width: 76cqw;
+  }
+  .identity text {
+    font-size: 100px;
+  }
+  .identity p {
+    margin: 0.4em 0 0.85em;
+    max-width: 54cqw;
+    text-wrap: balance;
+  }
+  .identity button,
+  .opening #featured a {
+    font-size: 4.1cqw;
+  }
+  .selvedge {
+    width: 1.65cqw;
+  }
+  .opening #featured {
+    height: 112cqw;
+  }
+  .opening #featured > .deckCopy {
+    top: 6%;
+    font-size: 4cqw;
+  }
+  .opening #featured span {
+    font-size: 3.65cqw;
+  }
+  .opening #featured h2 {
+    font-size: 7.5cqw;
+    margin: 2cqw 0;
+  }
+  .opening #featured p {
+    max-width: 67cqw;
+    font-size: 4cqw;
+    margin-bottom: 3cqw;
+  }
+  .opening #featured > .filmNav {
+    font-size: 4.3cqw;
+    bottom: 4%;
+    gap: 5cqw;
+    justify-content: flex-start;
+    padding-left: 4%;
+  }
+  .opening #featured > .alternateFilm {
+    width: 100%;
+    top: 43%;
+    height: 45%;
+  }
+  .alternateFilm .stageShell,
+  .alternateFilm .stage {
+    mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+  }
+  .stopFilm {
+    bottom: 1.4%;
+    right: 2%;
+  }
+  .nightBackdrop {
+    background: linear-gradient(#080605 54.09%, #111113 54.1%, #09090a);
+  }
+  .paperBackdrop {
+    background: linear-gradient(#fff4dd, #fff9ec 54.09%, #f6f7fa 54.1%, #fff);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .coverPhoto {
+    animation: develop 1.15s cubic-bezier(0.21, 0.61, 0.25, 1);
+    transform-origin: center bottom;
+  }
+  .identity text {
+    animation: printIn 0.9s both;
+  }
+  .identity text + text {
+    animation-delay: 0.11s;
+  }
+  .identity p,
+  .identity button {
+    animation: arrive 0.85s 0.18s backwards;
+  }
+}
