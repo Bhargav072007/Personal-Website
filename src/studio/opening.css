@@ -70,61 +70,11 @@ html:not(.dark) .nightBackdrop,
 .still.noJet {
   clip-path: inset(0 0 49.4% 0);
 }
-.selvedge {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: var(--seam);
-  width: 1.15cqw;
-  background: #8f2008 url("/assets/weave.svg") repeat-y center top/100% auto;
-  box-shadow: inset 0 0 5px #451103;
-  z-index: 2;
-}
-.cover {
-  height: var(--seam);
-  position: relative;
-}
-.coverPhoto {
-  position: absolute;
-  bottom: 0;
-  right: 0.65%;
-  width: 49.05%;
-  height: auto;
-}
-.identity,
 .deckCopy {
   position: absolute;
   left: 5.2%;
   letter-spacing: -0.038em;
 }
-.identity {
-  top: 29.7%;
-  font-size: 2cqw;
-  line-height: 1.25;
-}
-.identity h1 {
-  width: 44.66cqw;
-}
-.identity svg {
-  width: 100%;
-  overflow: visible;
-}
-.identity text {
-  font:
-    400 100px/1 "Bodoni Moda",
-    Georgia,
-    serif;
-  letter-spacing: -0.075em;
-  fill: currentColor;
-}
-.identity text + text {
-  font-style: italic;
-  letter-spacing: -0.068em;
-}
-.identity p {
-  margin: 0.55em 0 1.12em;
-}
-.identity button,
 .opening #featured a {
   display: inline-flex;
   align-items: center;
@@ -134,19 +84,13 @@ html:not(.dark) .nightBackdrop,
   font-size: 1.73cqw;
   color: inherit;
 }
-.identity button {
-  padding-bottom: 0.22em;
-  border-bottom: 2px solid #f35c13;
-}
-.identity button svg,
+
 .opening #featured a svg {
   width: 1em;
   height: 1em;
   transition: transform 0.3s;
 }
-.identity button:hover svg {
-  transform: translateY(4px);
-}
+
 .opening #featured a:hover svg {
   transform: translate(3px, -3px);
 }
@@ -273,33 +217,10 @@ html:not(.dark) .nightBackdrop,
   .still.noJet {
     clip-path: inset(0 0 45.9% 0);
   }
-  .coverPhoto {
-    width: 84%;
-    right: 5%;
-    z-index: -1;
-  }
-  .identity {
-    top: 14%;
-    font-size: 4.25cqw;
-  }
-  .identity h1 {
-    width: 76cqw;
-  }
-  .identity text {
-    font-size: 100px;
-  }
-  .identity p {
-    margin: 0.4em 0 0.85em;
-    max-width: 54cqw;
-    text-wrap: balance;
-  }
-  .identity button,
   .opening #featured a {
     font-size: 4.1cqw;
   }
-  .selvedge {
-    width: 1.65cqw;
-  }
+
   .opening #featured {
     height: 112cqw;
   }
@@ -346,19 +267,9 @@ html:not(.dark) .nightBackdrop,
     background: linear-gradient(#fff4dd, #fff9ec 54.09%, #f6f7fa 54.1%, #fff);
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .coverPhoto {
-    animation: develop 1.15s cubic-bezier(0.21, 0.61, 0.25, 1);
-    transform-origin: center bottom;
-  }
-  .identity text {
-    animation: printIn 0.9s both;
-  }
-  .identity text + text {
-    animation-delay: 0.11s;
-  }
-  .identity p,
-  .identity button {
-    animation: arrive 0.85s 0.18s backwards;
-  }
+.filmSurface {
+  position: absolute;
+  inset: calc(-1 * var(--seam)) 0 0;
+  z-index: -1;
+  pointer-events: none;
 }

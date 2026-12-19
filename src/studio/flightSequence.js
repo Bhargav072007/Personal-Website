@@ -39,7 +39,7 @@ export function startSequence(canvas, prefs, template, ready, fallback) {
     powerPreference: "high-performance",
   });
   renderer.autoClear = false;
-  const parent = canvas.parentElement;
+  const parent = canvas.parentElement.parentElement;
   const threads = new T.Scene(),
     flat = new T.OrthographicCamera(-1, 1, 1, -1, 0, 2);
   const layers = [silkLayer(true), silkLayer(false)];
@@ -81,7 +81,9 @@ export function startSequence(canvas, prefs, template, ready, fallback) {
   const clamp = (x) => Math.min(1, Math.max(0, x));
   const measure = () => {
     const rect = parent.getBoundingClientRect();
-    target = clamp(-rect.top / (rect.width * (small ? 1.23 : 0.47)));
+    target = clamp(
+      1 - rect.top / Math.min(innerHeight, rect.width * (small ? 1.23 : 0.57)),
+    );
     if (prefs.current.tab && target < 1 && !prefs.current.paused) sync();
   };
   function render(now) {
@@ -194,7 +196,7 @@ export function startSequence(canvas, prefs, template, ready, fallback) {
   canvas.addEventListener("webglcontextrestored", restore);
   window.addEventListener("scroll", measure, { passive: true });
   resize.observe(canvas);
-  view.observe(canvas);
+  view.observe(parent);
   fit();
   progress = target;
   return {

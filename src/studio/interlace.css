@@ -1,0 +1,401 @@
+.interlace {
+  --paper: #fff6e6;
+  --type: #261309;
+  --accent: #b44109;
+  --rise: 0;
+  --turn: 0;
+  --tilt: 0;
+  background: var(--paper);
+  color: var(--type);
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: hidden;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+.dark .interlace {
+  --paper: #17030f;
+  --type: #fff6e4;
+  --accent: #ff9a47;
+}
+.portraitStage {
+  height: clamp(47cqw, calc(100svh - 8.89cqw), 55cqw);
+  position: relative;
+  overflow: hidden;
+}
+.silkFlight,
+.silkLotus,
+.veil,
+.portraitShade {
+  position: absolute;
+  inset: 0;
+}
+.silkFlight,
+.silkLotus {
+  height: 92%;
+  transform-origin: center;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.silkFlight img,
+.silkLotus img,
+.silkLotus svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.silkLotus img,
+.silkFlight img {
+  filter: invert(1) hue-rotate(180deg) saturate(1.45) contrast(1.13);
+}
+.dark .silkFlight,
+.dark .silkLotus {
+  mix-blend-mode: normal;
+}
+.dark .silkFlight img,
+.dark .silkLotus img {
+  filter: none;
+}
+.silkLotus {
+  mask-image: linear-gradient(90deg, #000 40%, transparent 64%);
+  transform: translateY(calc(5% * var(--rise)))
+    rotate(calc(var(--turn) * 2deg - var(--rise) * 8deg))
+    scale(calc(1.01 + var(--rise) * 0.08));
+}
+.silkFlight {
+  mask-image: linear-gradient(90deg, transparent 34%, #000 55%);
+  transform: translate(
+    calc(var(--turn) * -1.15% + var(--rise) * 4%),
+    calc(var(--tilt) * -2% - var(--rise) * 5%)
+  );
+}
+.veil {
+  background: linear-gradient(
+    var(--paper),
+    transparent 23%,
+    transparent 60%,
+    var(--paper) 92%
+  );
+}
+.portrait {
+  position: absolute;
+  bottom: 4.5%;
+  height: 89.1%;
+  width: auto;
+  left: 50%;
+  transform: translate(-50%, calc(6% * var(--rise)));
+  max-width: none;
+}
+.portraitShade {
+  background: linear-gradient(
+    transparent 60.6%,
+    color-mix(in srgb, var(--paper) 94%, transparent) 87%,
+    var(--paper) 96%
+  );
+}
+.portraitStage h1 {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  bottom: 1.4%;
+  line-height: 1;
+}
+.portraitStage h1 svg {
+  width: 100%;
+  overflow: visible;
+  fill: currentColor;
+}
+.portraitStage text {
+  font:
+    500 163px "Helvetica Neue",
+    Arial,
+    sans-serif;
+  letter-spacing: -9px;
+}
+.portraitStage text + text {
+  font:
+    italic 400 160px "Bodoni Moda",
+    Georgia,
+    serif;
+  letter-spacing: -8px;
+}
+.narrowName {
+  display: none;
+}
+.introLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5.4cqw;
+  margin-inline: 4.2%;
+  border-top: 1px solid color-mix(in srgb, var(--type) 38%, transparent);
+  min-height: 8.89cqw;
+  padding: 1.8cqw 0 2.65cqw;
+  font-size: clamp(16px, 1.45cqw, 28px);
+  letter-spacing: -0.027em;
+}
+.introLine p {
+  margin-right: auto;
+}
+.introLine > a,
+.introLine button,
+.menuToggle,
+.contactJump {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 1.15em;
+  min-height: 44px;
+}
+.introLine svg {
+  color: var(--accent);
+  width: 1.3em;
+  transition: transform 0.35s;
+}
+.introLine :is(a, button):hover {
+  color: var(--accent);
+}
+.introLine button:hover svg {
+  transform: translateY(4px);
+}
+.introLine a:hover svg {
+  transform: translate(3px, -3px);
+}
+.site-nav.interlaceNav > div:first-child {
+  width: 91.6%;
+  max-width: none;
+}
+.interlaceNav > div:first-child > div {
+  position: relative;
+  height: clamp(68px, 6.8vw, 108px);
+}
+.interlaceNav > div:first-child > div > a {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: inherit;
+}
+.interlaceNav .signature {
+  width: clamp(66px, 6.4vw, 105px);
+}
+.site-nav.interlaceNav .menuToggle,
+.site-nav.interlaceNav .contactJump {
+  font-size: clamp(16px, 1.32vw, 25px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+.site-nav.interlaceNav .contactJump {
+  margin-left: 1.1em;
+  gap: 1.8em;
+}
+.interlaceNav.clear-nav {
+  color: #261309;
+}
+.dark .interlaceNav.clear-nav {
+  color: #fff6e4;
+}
+.interlaceNav .glass {
+  border-radius: 50%;
+}
+.interlaceNav .glass:after,
+.interlaceNav .glass:before {
+  display: none !important;
+}
+.interlaceMenu {
+  background: hsl(var(--background));
+  max-height: calc(100svh - 108px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.interlaceMenu > div {
+  padding: 1.4rem 4.2vw 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 4vw;
+}
+.site-nav .interlaceMenu a {
+  margin: 0;
+  font: 400 clamp(25px, 3vw, 52px)/1.4 var(--font-serif);
+  letter-spacing: -0.04em;
+  padding: 0.4em 0;
+  border-top: 1px solid hsl(var(--border));
+}
+@media (max-width: 980px) {
+  .introLine {
+    gap: 3vw;
+  }
+  .introLine p {
+    max-width: 48%;
+  }
+  .portraitStage {
+    height: 61cqw;
+  }
+  .portraitStage h1 {
+    bottom: 3%;
+  }
+}
+@media (max-width: 760px) {
+  .portraitStage {
+    height: clamp(112cqw, calc(100svh - 150px), 161cqw);
+  }
+  .silkLotus {
+    width: 164%;
+    height: 67%;
+    top: 12%;
+    left: -34%;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 11%,
+      #000 22%,
+      #000 47%,
+      transparent 58%
+    );
+  }
+  .silkFlight {
+    width: 146%;
+    height: 44%;
+    top: 10%;
+    left: -46%;
+    mask-image: linear-gradient(90deg, transparent 48%, #000 65%);
+  }
+  .silkFlight img,
+  .silkLotus img {
+    mask-image: linear-gradient(transparent, #000 10%, #000 77%, transparent);
+  }
+  .silkLotus svg {
+    mask-image: linear-gradient(transparent, #000 20%, transparent);
+  }
+  .veil {
+    background: linear-gradient(
+      var(--paper) 0%,
+      transparent 24%,
+      transparent 55%,
+      var(--paper) 82%
+    );
+  }
+  .portrait {
+    width: auto;
+    height: min(107cqw, 76%);
+    bottom: 12%;
+    left: 48%;
+  }
+  .portraitShade {
+    background: linear-gradient(transparent 57%, var(--paper) 89%);
+  }
+  .wideName {
+    display: none;
+  }
+  .narrowName {
+    display: block;
+  }
+  .portraitStage .narrowName text {
+    font-size: 76px;
+    letter-spacing: -4px;
+  }
+  .portraitStage .narrowName text + text {
+    font-size: 71px;
+  }
+  .portraitStage h1 {
+    bottom: 4.3%;
+  }
+  .introLine {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    margin: 0 5%;
+    padding: 20px 0 24px;
+    font-size: clamp(16px, 3.7cqw, 20px);
+  }
+  .introLine p {
+    max-width: 100%;
+    grid-column: 1/-1;
+    text-wrap: balance;
+  }
+  .introLine > a,
+  .introLine button {
+    gap: 0.52em;
+    font-weight: 500;
+  }
+  .menuToggle {
+    gap: 0.5em;
+  }
+  .menuToggle svg {
+    width: 20px;
+  }
+  .site-nav.interlaceNav .contactJump {
+    gap: 0.35em;
+    margin: 0;
+  }
+  .contactJump svg {
+    width: 16px;
+  }
+  .site-nav.interlaceNav .menuToggle,
+  .site-nav.interlaceNav .contactJump {
+    font-size: 15px;
+  }
+  .interlaceNav .signature {
+    width: 58px;
+  }
+  .interlaceMenu > div {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 380px) {
+  .contactJump svg {
+    display: none;
+  }
+  .interlaceNav .signature {
+    width: 50px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portraitStage h1 {
+    animation: signature-arrival 0.85s cubic-bezier(0.2, 0.75, 0.27, 1) both;
+  }
+  @keyframes signature-arrival {
+    from {
+      transform: translateY(12px);
+      opacity: 0;
+    }
+  }
+}
+
+.silkFlight svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+}
+.interlaceNav > div:first-child > div > div > button.glass {
+  box-shadow: none !important;
+  background: none !important;
+  border: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .interlace[data-motion="on"] .lightPass {
+    stroke-dasharray: 0.18 1.25;
+    animation: goldPass 3.7s ease-in-out both;
+  }
+  .interlace[data-motion="on"] .lightPass:nth-child(even) {
+    animation-delay: 0.18s;
+  }
+  @keyframes goldPass {
+    0% {
+      stroke-dashoffset: 0.25;
+      opacity: 0;
+    }
+    32% {
+      opacity: 0.75;
+    }
+    100% {
+      stroke-dashoffset: -1;
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 760px) {
+  .silkFlight svg {
+    mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+  }
+}
