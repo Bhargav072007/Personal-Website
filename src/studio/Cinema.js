@@ -1,3 +1,4 @@
+import { drawAirframe } from "./Pencil";
 import * as T from "three";
 const { sin, cos } = Math;
 function metal(color, metalness = 0.48, roughness = 0.33) {
@@ -60,20 +61,7 @@ export function loadAircraft() {
     });
   return source;
 }
-export function aircraft(mount, template) {
-  const plane = template.clone(true);
-  plane.traverse((o) => {
-    if (!(o instanceof T.Mesh)) return;
-    o.geometry = o.geometry.clone();
-    o.material = o.material.clone();
-    o.material.map = o.material.map.clone();
-    o.material.map.needsUpdate = true;
-    o.material.map.anisotropy = 4;
-    o.material.metalness = 0.36;
-    o.material.roughness = 0.44;
-  });
-  mount.add(plane);
-}
+export const aircraft = drawAirframe;
 export function landscape(parent) {
   const land = group(parent, 0, -1.32, 0);
   // Combine topographic threads in one draw call.
@@ -107,7 +95,7 @@ export function landscape(parent) {
       geo,
       new T.LineBasicMaterial({
         vertexColors: true,
-        opacity: 0.58,
+        opacity: 0.26,
         transparent: true,
       }),
     ),
@@ -130,12 +118,17 @@ export function flightFilm(root, template) {
     for (let k = 1; k < 6; k++)
       trails.push(wire(mount, pts, 0xff6622, 0.47 - k * 0.06));
   }
-  return (t, offset) => {
+  return (t, offset, plan = 0) => {
     const phase = sin(t * 0.32);
-    world.rotation.x = 0.48 + 0.16 * phase + offset * 0.38;
-    mount.rotation.y = -0.77 + 0.23 * cos(t * 0.32) + offset * 0.64;
-    mount.rotation.z = 0.12 + 0.14 * sin(t * 0.38);
-    mount.position.y = 0.08 * cos(t * 0.49);
+    world.rotation.x = T.MathUtils.lerp(
+      0.37 + 0.14 * phase + offset * 0.38,
+      Math.PI / 2,
+      plan,
+    );
+    mount.rotation.y =
+      (-0.84 + 0.17 * cos(t * 0.32) + offset * 0.64) * (1 - plan);
+    mount.rotation.z = (0.12 + 0.14 * sin(t * 0.38)) * (1 - plan);
+    mount.position.y = 0.08 * cos(t * 0.49) * (1 - plan);
 
     land.position.z = 1.6 * sin(t * 0.22);
     land.rotation.y = 0.1 * phase;

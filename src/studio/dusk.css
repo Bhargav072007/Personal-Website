@@ -1,0 +1,500 @@
+html:root[data-palette] {
+  --display: Anton, Impact, sans-serif;
+  --sun: #af372a;
+  --sky: #0a3d4a;
+  --sunset: linear-gradient(172deg, #bd460d 12%, #b62746 78%);
+}
+html:root[data-palette].dark {
+  --sun: #ffa07c;
+  --sunset: linear-gradient(172deg, #ffdc8b 12%, #ff866f 57%, #fb679d 93%);
+}
+html:root[data-palette="turquoise"] {
+  --background: 45 55% 95%;
+  --foreground: 195 80% 11%;
+}
+html:root[data-palette="turquoise"].dark {
+  --background: 196 75% 8%;
+  --foreground: 43 100% 94%;
+  --card: 195 61% 11%;
+  --secondary: 193 53% 15%;
+  --saffron: 171 84% 68%;
+  --border: 188 29% 26%;
+}
+.site-nav.interlaceNav > div:first-child > div > a {
+  position: static;
+  transform: none;
+  order: -1;
+  margin-right: auto;
+}
+.site-nav.interlaceNav .menuToggle {
+  order: 2;
+  margin-left: 3vw;
+}
+.site-nav.interlaceNav .contactJump {
+  gap: 0.45em;
+}
+.researchJump {
+  margin-right: 1.3vw;
+  font-size: clamp(16px, 1.32vw, 25px);
+}
+html[data-palette] .site-nav.clear-nav {
+  color: #fff6dd;
+  background: linear-gradient(#02171fc2, transparent);
+}
+.site-nav :is(a, button):hover {
+  color: var(--sun);
+}
+.duskStory {
+  height: 288svh;
+}
+.duskPin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at 80% 46%,
+      hsl(var(--saffron) / 0.12),
+      transparent 63%
+    ),
+    hsl(var(--background));
+}
+.duskHero,
+.duskCampus,
+.duskShade {
+  position: absolute;
+  inset: 0;
+}
+.duskHero {
+  overflow: hidden;
+  mask-repeat: no-repeat;
+  z-index: 2;
+  color: #fff6dd;
+  background: #031923;
+}
+.duskHero[inert] {
+  pointer-events: none;
+}
+.duskCampus {
+  background: url("/assets/old-main-dusk.png") 78% center/cover;
+}
+.duskCampus:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(140deg, #52f7de, #ffa373 62%, #fa5f92);
+  opacity: var(--glow, 0);
+}
+.duskPortrait {
+  position: absolute;
+  bottom: -5%;
+  height: min(94svh, 66vw);
+  width: auto;
+  left: 61.5%;
+  transform: translate(-50%, var(--drift, 0%));
+  pointer-events: none;
+  opacity: var(--portrait, 1);
+}
+.duskShade {
+  background:
+    linear-gradient(0deg, #03151ffd, transparent 28%),
+    linear-gradient(90deg, #001f24b5, transparent 60%);
+}
+.duskIntro,
+.duskActions {
+  position: absolute;
+  opacity: var(--copy, 1);
+  left: 6.8%;
+}
+.duskIntro {
+  top: 48%;
+  transform: translateY(-50%);
+}
+.duskIntro h1,
+.filmCopy h2 {
+  font: 400 min(10.7vw, 21svh)/0.99 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+}
+.duskIntro h1 {
+  transform: rotate(-4deg) skew(-6deg);
+  transform-origin: 0 100%;
+  filter: drop-shadow(0 7px 0 #032734);
+}
+.duskIntro h1 span {
+  display: block;
+  font-size: 0.696em;
+  letter-spacing: -0.036em;
+  background: linear-gradient(172deg, #ffdc8b 12%, #ff866f 57%, #fb679d 93%);
+  color: transparent;
+  background-clip: text;
+  padding: 0 0.05em 0.12em 0;
+}
+.duskIntro p {
+  font-size: clamp(17px, 1.56vw, 32px);
+  letter-spacing: -0.035em;
+  line-height: 1.32;
+  max-width: min(22em, 39vw);
+  margin-top: 2.3vw;
+  font-weight: 500;
+}
+.duskActions {
+  bottom: 5%;
+  right: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 18px;
+  letter-spacing: -0.035em;
+}
+.duskActions :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.duskActions svg,
+.duskHero a:hover {
+  color: #69f3dc;
+}
+.duskPin #featured {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 35% 61%;
+  gap: 4%;
+  align-items: center;
+  padding: 9svh 5vw 7svh 6.8vw;
+}
+.filmCopy h2 {
+  font-size: min(7.85vw, 16svh);
+  line-height: 1.04;
+}
+.filmCopy em {
+  color: var(--fire);
+  font-style: normal;
+}
+.filmCopy p {
+  font-size: clamp(16px, 1.4vw, 26px);
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  max-width: 25em;
+  margin: 1.4em 0;
+}
+.filmCopy .jump {
+  color: var(--sun);
+}
+.flightDeck .stageShell {
+  width: 100%;
+  height: min(71svh, 52vw);
+  min-height: 0;
+  aspect-ratio: auto;
+}
+.filmSwitch {
+  position: absolute;
+  bottom: 4svh;
+  left: 6.8%;
+  display: flex;
+  gap: 1.65em;
+}
+.filmSwitch button {
+  padding: 0.42em 0;
+  color: hsl(var(--muted-foreground));
+  border-bottom: 2px solid transparent;
+}
+.filmSwitch button:is([aria-pressed="true"], :hover) {
+  color: var(--fire);
+  border-color: currentColor;
+}
+.objectView .frame-research :is(canvas, .fallback) {
+  filter: none !important;
+}
+.frame-research:before {
+  content: "";
+  position: absolute;
+  inset: -7%;
+  background:
+    linear-gradient(90deg, currentColor 1px, transparent 1px),
+    linear-gradient(currentColor 1px, transparent 1px);
+  background-size: 36px 36px;
+  opacity: 0.105;
+  mask-image: radial-gradient(ellipse, black, transparent 72%);
+  pointer-events: none;
+}
+main
+  :is(.folio, .bio, .caseHead, .chapter, .honorList, .career, .studyHead)
+  :is(h1, h2),
+main :is(h1, h2).font-serif,
+main .folio em,
+main .bio h1 span.italic,
+main .notes h3,
+main .role h3,
+.interlaceMenu a,
+footer.zari-edge h2 {
+  font-family: var(--display) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.018em !important;
+  line-height: 1.07 !important;
+  text-transform: uppercase;
+  font-style: normal !important;
+}
+main .folio em,
+main .bio h1 span.italic {
+  background: var(--sunset);
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.04em;
+}
+main :is(.folio, .bio, .caseHead, .studyHead) h1,
+main .showcase h2 {
+  transform: skew(-4deg);
+  transform-origin: left bottom;
+}
+main :is(.folio, .chapter, .caseHead, .studyHead, .career, .honorList) {
+  position: relative;
+  isolation: isolate;
+}
+main :is(.folio, .chapter, .caseHead, .studyHead, .career, .honorList):before {
+  content: "";
+  position: absolute;
+  inset: 0 -5vw;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse at 87% 52%,
+      hsl(var(--saffron) / 0.095),
+      transparent 53%
+    ),
+    radial-gradient(
+      ellipse at 3% 67%,
+      color-mix(in srgb, var(--sun) 7%, transparent),
+      transparent 46%
+    );
+}
+main .chapter:nth-child(even):before {
+  transform: scaleX(-1);
+}
+main .eyebrow {
+  color: var(--sun);
+}
+footer.zari-edge {
+  background: linear-gradient(transparent, hsl(var(--saffron) / 0.1));
+}
+@keyframes liftIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes projectIn {
+  from {
+    opacity: 0;
+    translate: 4% 2%;
+    scale: 0.93;
+  }
+}
+@keyframes develop {
+  from {
+    clip-path: inset(7% 6%);
+    scale: 0.98;
+  }
+  to {
+    clip-path: inset(0);
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .filmCopy,
+  .notes > div:first-child,
+  #finding-panel,
+  .duskIntro h1 {
+    animation: liftIn 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .objectView .stage canvas,
+  figure[aria-roledescription="carousel"] img {
+    animation: projectIn 0.72s cubic-bezier(0.17, 0.7, 0.2, 1);
+  }
+  .duskActions svg,
+  .jump svg,
+  .interlaceMenu a {
+    transition: translate 0.32s;
+  }
+  .duskActions button:hover svg {
+    translate: 0 5px;
+  }
+  .jump:hover svg,
+  .duskActions a:hover svg {
+    translate: 4px -4px;
+  }
+  .interlaceMenu a:hover {
+    translate: 8px 0;
+  }
+  @supports (animation-timeline: view()) {
+    main
+      :is(
+        .chapter figure,
+        .lab-grid,
+        .intervals,
+        .trace,
+        .showcase .notes,
+        .role,
+        .impact,
+        .honorList article
+      ):not(.stage) {
+      animation: develop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+@media (max-width: 700px) {
+  .researchJump {
+    display: none;
+  }
+  .site-nav.interlaceNav > div:first-child {
+    padding-inline: 0;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .duskCampus {
+    background-position: 76% 15%;
+    height: 68%;
+  }
+  .duskPortrait {
+    left: 46%;
+    mask-image: linear-gradient(black 86%, transparent 100%);
+    height: min(105vw, 58svh);
+    bottom: auto;
+    top: 10%;
+  }
+  .duskShade {
+    background: linear-gradient(transparent 35%, #031923 58%);
+  }
+  .duskIntro {
+    top: 53%;
+    transform: none;
+  }
+  .duskIntro h1 {
+    font-size: min(20vw, 12svh);
+  }
+  .duskIntro p {
+    max-width: none;
+    font-size: clamp(15px, 4.3vw, 23px);
+    width: 87vw;
+    margin-top: 2svh;
+  }
+  .duskActions {
+    font-size: 15px;
+    bottom: 3%;
+  }
+  .duskActions :is(a, button) {
+    gap: 5px;
+  }
+  .duskPin #featured {
+    grid-template-columns: 100%;
+    grid-template-rows: 45% 55%;
+    gap: 0;
+    padding: 10svh 6vw 9svh;
+  }
+  .flightDeck .objectView {
+    grid-row: 1;
+  }
+  .flightDeck .stageShell {
+    height: 34svh;
+    min-height: 0;
+  }
+  .filmCopy h2 {
+    font-size: min(12.5vw, 7svh);
+  }
+  .filmCopy p {
+    margin: 1.35svh 0;
+    font-size: clamp(15px, 2svh, 22px);
+    max-width: 32em;
+  }
+  .filmSwitch {
+    bottom: 2svh;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .duskIntro p,
+  .filmCopy p {
+    font-size: 14px;
+    margin: 0.65em 0;
+  }
+  .duskActions,
+  .filmSwitch {
+    font-size: 14px;
+    bottom: 2%;
+  }
+  .filmCopy h2 {
+    font-size: 12svh;
+  }
+  .duskIntro h1 {
+    font-size: 17svh;
+  }
+  .duskIntro {
+    top: 52%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .duskStory,
+  .duskPin {
+    height: auto;
+  }
+  .duskPin,
+  .duskHero,
+  .duskPin #featured {
+    position: relative;
+  }
+  .duskHero,
+  .duskPin #featured {
+    height: 100svh;
+    min-height: 540px;
+  }
+}
+html:root[data-palette] main :is(h1, h2, h3, em) {
+  text-shadow: none;
+}
+.duskPin {
+  background-color: transparent;
+}
+.duskHero {
+  visibility: var(--visible, visible);
+}
+.flightDeck .stageShell .stage .inspect {
+  z-index: 3;
+}
+@media (max-width: 365px) {
+  .duskActions {
+    font-size: 13px;
+  }
+  .filmCopy .jump {
+    font-size: 15px;
+  }
+  .filmSwitch {
+    font-size: 14px;
+  }
+}
+html:not(.dark) .duskCampus {
+  filter: brightness(1.12) saturate(0.86);
+}
+html:not(.dark) .duskIntro h1 span {
+  background-image: linear-gradient(172deg, #ffeaad 10%, #ffab7b 58%, #ff7899);
+}
+@media (max-width: 560px) {
+  .flightDeck .stage canvas {
+    width: 116%;
+    margin-left: -8%;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .duskShade {
+    opacity: calc(1 - var(--glow, 0));
+  }
+}

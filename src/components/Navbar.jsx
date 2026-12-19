@@ -36,7 +36,8 @@ export default function Navbar() {
   useEffect(() => setMobileOpen(false), [location.pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () =>
+      setScrolled(window.scrollY > window.innerHeight * 0.36);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -101,6 +102,13 @@ export default function Navbar() {
           </Link>
 
           <div className="flex items-center gap-2">
+            <Link
+              to="/research"
+              className="researchJump"
+              onClick={(event) => handleNavClick("/research", event)}
+            >
+              Research
+            </Link>
             <ThemeToggle
               onOpen={() => setMobileOpen(false)}
               menuOpen={mobileOpen}

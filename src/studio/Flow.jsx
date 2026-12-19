@@ -60,7 +60,10 @@ export default function Flow() {
         const dye = ctx.createLinearGradient(0, start, 0, end);
         dye.addColorStop(0, "transparent");
         dye.addColorStop(0.24, ink);
-        dye.addColorStop(0.76, ink);
+        dye.addColorStop(
+          0.76,
+          getComputedStyle(canvas).getPropertyValue("--sun").trim() || ink,
+        );
         dye.addColorStop(1, "transparent");
         ctx.strokeStyle = dye;
         const count = small ? 26 : 44;
@@ -107,6 +110,24 @@ export default function Flow() {
         weave(m, a, small ? 0.6 : 0.72, small ? 0.52 : 0.32, 1, 0.82);
         weave(a, at(community, 0.25), small ? 0.14 : 0.25, 0.08, -1, 0.55);
         weave(at(community, 0.6), at(directory, 0.73), 0.88, 0.9, 1, 0.68);
+      } else if (pathname === "/research") {
+        const targets = [
+          ...main.querySelectorAll(
+            ".objectView,.mapSpread> :last-child,#encounter,.lab,#results",
+          ),
+        ].filter((el) => el.offsetHeight);
+        for (let i = 1; i < targets.length; i++) {
+          const side = i % 2 ? 1 : -1;
+          const x = side === 1 ? 0.93 : 0.06;
+          weave(
+            at(targets[i - 1], 0.54),
+            at(targets[i], 0.48),
+            x,
+            x,
+            side,
+            small ? 0.21 : 0.5,
+          );
+        }
       } else {
         const r = getModel().getBoundingClientRect(),
           center = (r.left + r.width / 2) / w;

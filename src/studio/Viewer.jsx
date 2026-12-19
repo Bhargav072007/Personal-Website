@@ -12,7 +12,7 @@ const captions = {
   medal: "A radial weave around a chakra.",
   armillary: "A kinetic study of intersecting orbits.",
   knot: "A trefoil drawn with continuous filaments.",
-  research: "Airbus A350 in flight",
+  research: "Airbus A350 · Pencil study",
   flood:
     "Three optical modes and two sets of three couplers. Light pulses illustrate the paths.",
   setmind: "Two audio signals moving in and out of phase.",
@@ -30,7 +30,9 @@ export default function Viewer({ project }) {
       ? "Isolate failures"
       : project.id === "verres"
         ? "Stack pages"
-        : null;
+        : project.id === "research"
+          ? "Plan view"
+          : null;
   const [failed, fail] = useState(false);
   const [paused, set] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -141,6 +143,7 @@ export default function Viewer({ project }) {
       keydown,
     };
     for (const [k, f] of Object.entries(events)) canvas.addEventListener(k, f);
+    const deck = canvas.closest("#featured");
     const embedded = !!canvas.closest(".objectView");
     let sweep = 0;
     function render() {
@@ -148,15 +151,16 @@ export default function Viewer({ project }) {
       pitch += (ty - pitch) * (stop ? 1 : 0.15);
 
       const rect = canvas.getBoundingClientRect();
-      const offset = stop
-        ? 0
-        : Math.max(
-            -1,
-            Math.min(
-              1,
-              (rect.top + rect.height / 2 - innerHeight / 2) / innerHeight,
-            ),
-          );
+      const offset =
+        stop || (deck && rect.top >= 0)
+          ? 0
+          : Math.max(
+              -1,
+              Math.min(
+                1,
+                (rect.top + rect.height / 2 - innerHeight / 2) / innerHeight,
+              ),
+            );
       level += ((detail.current ? 1 : 0) - level) * (stop ? 1 : 0.115);
       // Both directions use the same camera path. Stay still near the reading position.
       const travel = embedded
@@ -173,6 +177,12 @@ export default function Viewer({ project }) {
       );
       pivot.scale.setScalar(1 - 0.33 * Math.abs(sweep));
       pivot.position.set(0.51 * sweep, 0.18 * sweep, 0);
+      if (deck && !stop) {
+        const arrival = Number(deck.style.getPropertyValue("--arrival"));
+        pivot.rotation.y += arrival * 0.81;
+        pivot.rotation.z += arrival * 0.62;
+        pivot.scale.multiplyScalar(1 - 0.5 * arrival);
+      }
       update(
         time,
         offset,
@@ -183,7 +193,10 @@ export default function Viewer({ project }) {
         offset * 0.85,
         0.18 + offset,
         ["research", "flood"].includes(project.id)
-          ? Math.max(5.75, 8.95 / cam.aspect)
+          ? Math.max(
+              5.75 + (project.id === "research" ? level * 3.8 : 0),
+              8.95 / cam.aspect,
+            )
           : project.id === "benchmark"
             ? Math.max(5.9, 7.2 / cam.aspect)
             : Math.max(5.6, 5.6 / cam.aspect),
@@ -218,12 +231,13 @@ export default function Viewer({ project }) {
     }
     function schedule() {
       cancelAnimationFrame(frame);
-      if (visible) {
+      if (visible && !deck?.hasAttribute("data-resting")) {
         render();
         if (!stop) frame = requestAnimationFrame(loop);
       }
     }
     api.current = (v) => {
+      if (project.id === "research" && detail.current) tx = ty = 0;
       stop = v;
       schedule();
     };
@@ -240,10 +254,17 @@ export default function Viewer({ project }) {
       visible = e.isIntersecting;
       schedule();
     });
+    const playback = new MutationObserver(schedule);
+    if (deck)
+      playback.observe(deck, {
+        attributes: true,
+        attributeFilter: ["data-resting"],
+      });
     size.observe(canvas);
     observer.observe(canvas);
     return () => {
       themeObserver.disconnect();
+      playback.disconnect();
       observer.disconnect();
       size.disconnect();
       cancelAnimationFrame(frame);
@@ -294,7 +315,9 @@ export default function Viewer({ project }) {
           {focused
             ? project.id === "benchmark"
               ? "All encounters"
-              : "Separate pages"
+              : project.id === "research"
+                ? "Perspective"
+                : "Separate pages"
             : action}
         </button>
       )}

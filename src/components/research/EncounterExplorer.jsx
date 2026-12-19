@@ -127,11 +127,16 @@ export default function EncounterExplorer() {
             {/* threshold rings around the ego position at closest approach */}
             <circle cx={c.x} cy={370-c.y} r="7.5" fill="none" stroke="hsl(var(--warn))" strokeDasharray="2 2" strokeWidth="0.8" />
             <circle cx={c.x} cy={370-c.y} r="5" fill="none" stroke="hsl(var(--alert))" strokeWidth="0.8" />
-            <polyline points={pts("x", "y")} fill="none" stroke="hsl(var(--foreground) / 0.55)" strokeWidth="1.4" />
-            <polyline points={pts("u", "v")} fill="none" stroke="hsl(var(--saffron))" strokeWidth="1.6" />
-            <line x1={c.x} y1={370-c.y} x2={c.u} y2={370-c.v} stroke="hsl(var(--gold))" strokeWidth="1" strokeDasharray="3 2" />
-            <circle cx={now.x} cy={370-now.y} r="3.2" fill="hsl(var(--foreground))" />
-            <circle cx={now.u} cy={370-now.v} r="3.2" fill="hsl(var(--saffron))" />
+            <line x1={now.x} y1={370-now.y} x2={now.u} y2={370-now.v} stroke="hsl(var(--gold))" strokeWidth="1" strokeDasharray="3 2" />
+            {["own","intruder"].map((name,i)=>{
+              const route = i ? pts("u","v") : pts("x","y");
+              const angle = i ? Math.atan2(path[0].v-path[1].v,path[1].u-path[0].u)*180/Math.PI : 0;
+              return <g key={name} color={i?"hsl(var(--saffron))":"hsl(var(--foreground))"}>
+                <polyline points={route} fill="none" stroke="currentColor" opacity=".5" strokeDasharray="3 3"/>
+                <polyline points={route} fill="none" stroke="currentColor" strokeWidth="1.6" pathLength="1" strokeDasharray={(t-1)/59+" 1"}/>
+                <path transform={`translate(${i?now.u:now.x} ${370-(i?now.v:now.y)}) rotate(${angle})`} d="M8 0Q7 -1.2 2 -1.2L-1 -7H-2L-1 -1.2L-5 -1L-6 -3H-7L-6 0L-7 3H-6L-5 1L-1 1.2L-2 7H-1L2 1.2Q7 1.2 8 0" fill="currentColor" stroke="hsl(var(--background))" strokeWidth=".4"/>
+              </g>
+            })}
             <text x={now.x + 5} y={370-now.y - 7} fontSize="9" fill="hsl(var(--foreground))">own</text>
             <text x={Math.min(269,now.u + 5)} y={370-now.v + 14} fontSize="9" fill="hsl(var(--saffron-ink))">intruder</text>
             <g transform={state.values[0] < 90 ? "translate(64 78)" : "translate(222 78)"}>
@@ -148,6 +153,7 @@ export default function EncounterExplorer() {
             </g>
             <text x="0" y="388" fontSize="8" fill="hsl(var(--muted-foreground))">grid = 20 nm · rings: 5 nm and 7.5 nm at closest approach</text>
           </svg>
+          <p className="mt-2 text-center text-sm tabular-nums">Horizontal separation at step {t} · {Math.hypot(now.x-now.u,now.y-now.v).toFixed(2)} nm</p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
               type="button"
