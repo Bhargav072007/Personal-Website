@@ -1,10 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from '@/App.jsx';
-import '@fontsource/anton/latin-400.css';
 import '@/index.css';
-import './studio/studio.css';
-import "./studio/chapters.css";
 
 const TAG_NAME = 'bhargav-portfolio';
 
@@ -38,3 +35,4 @@ if (!customElements.get(TAG_NAME)) {
   customElements.define(TAG_NAME, BhargavPortfolio);
 }
 import "./studio/opening.css";
+import "./studio/signature.css";

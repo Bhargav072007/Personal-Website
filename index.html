@@ -5,11 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Bhargav Malluvajhula studies autonomous aviation at Penn State and founded The Arogí Foundation. Explore his research, software projects, and community work."
+      content="Bhargav Malluvajhula: Penn State computer science student researching rare-failure discovery, builder of VerRes, and founder of The Arogí Foundation (430 birthdays celebrated)."
     />
     <link rel="icon" type="image/svg+xml" href="/bm-favicon.svg?v=20260419" />
     <link rel="shortcut icon" type="image/svg+xml" href="/bm-favicon.svg?v=20260419" />
-    <meta name="theme-color" content="#131312" />
+    <meta name="theme-color" content="#f7f3ec" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Apply the saved or system theme before first paint (no flash).
+      (function () {
+        try {
+          var s = localStorage.getItem("brand-theme");
+          var t = s === "dark" || s === "light" ? s : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          var r = document.documentElement;
+          if (t === "dark") r.classList.add("dark");
+          r.setAttribute("data-brand-theme", t);
+          r.style.colorScheme = t;
+        } catch (e) {}
+      })();
+    </script>
     <title>Bhargav Malluvajhula</title>
   </head>
   <body>

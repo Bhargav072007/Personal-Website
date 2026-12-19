@@ -1,28 +1,7 @@
 import { motion } from "framer-motion";
 import { Play } from "lucide-react";
+import { VIDEOS } from "@/data/projects";
 
-const VIDEOS = [
-  {
-    title: "The Arogí Foundation",
-    youtubeId: "pCtQrJdey8w",
-    description: "Overview of The Arogí Foundation and its impact on community and opportunity access.",
-  },
-  {
-    title: "Dare to Disrupt Challenge",
-    youtubeId: "J3lEXCghZIk",
-    description: "Presentation at the Dare to Disrupt Challenge showcasing innovation and entrepreneurial thinking.",
-  },
-  {
-    title: "SETMIND Demo",
-    youtubeId: "v4fAETmxMKs",
-    description: "Hackathon-winning demo of SETMIND, the AI-powered set preparation assistant for DJs.",
-  },
-  {
-    title: "CriShirt Demo",
-    youtubeId: "aKtH_DBFaYA",
-    description: "Hackathon-winning demo of CriShirt, the AI-curated custom apparel studio.",
-  },
-];
 
 export default function VideosSection() {
   return (
@@ -36,8 +15,8 @@ export default function VideosSection() {
           className="mb-14"
         >
           <p className="text-xs font-medium tracking-widest uppercase text-muted-foreground mb-3">Media</p>
-          <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
-            Featured <span className="font-serif italic font-medium">videos</span>
+          <h2 className="font-serif font-normal text-3xl lg:text-4xl tracking-tight text-foreground">
+            Featured <span className="font-serif italic text-saffron">videos</span>
           </h2>
         </motion.div>
 
@@ -54,12 +33,14 @@ export default function VideosSection() {
               transition={{ duration: 0.5, delay: i * 0.08 }}
               whileHover={{ y: -4 }}
               className="group cursor-pointer"
+              aria-label={`${video.title} (YouTube, opens in a new tab)`}
             >
               <div className="glass glass-panel glass-interactive relative rounded-2xl overflow-hidden transition-all duration-300">
                 <div className="relative h-64 overflow-hidden bg-gradient-to-br from-slate-700 to-slate-900">
                   <img
                     src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
-                    alt={video.title}
+                    alt=""
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-colors duration-300" />

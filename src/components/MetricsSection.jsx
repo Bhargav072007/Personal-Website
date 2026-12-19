@@ -1,14 +1,7 @@
-import { birthdaysCelebrated } from "../studio/arogi";
 import { useState, useEffect, useRef } from "react";
 import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { IMPACT_METRICS as METRICS } from "@/data/site";
 
-const METRICS = [
-  { raw: birthdaysCelebrated, prefix: "", suffix: "", label: "Birthdays celebrated through Arogí" },
-  { raw: 60, prefix: "", suffix: "+", label: "Volunteers Led" },
-  { raw: 5000, prefix: "$", suffix: "+", label: "Raised" },
-  { raw: 60, prefix: "", suffix: "+", label: "Students Mentored" },
-  { raw: 4, prefix: "", suffix: "+", label: "Impact Initiatives" },
-];
 
 function CountUp({ raw, prefix, suffix }) {
   const ref = useRef(null);
@@ -18,7 +11,12 @@ function CountUp({ raw, prefix, suffix }) {
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (inView) motionVal.set(raw);
+    if (!inView) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setDisplay(raw);
+      return;
+    }
+    motionVal.set(raw);
   }, [inView, raw, motionVal]);
 
   useEffect(() => {
@@ -27,19 +25,20 @@ function CountUp({ raw, prefix, suffix }) {
 
   return (
     <span ref={ref}>
-      {prefix}{display.toLocaleString()}{suffix}
+      <span aria-hidden="true">{prefix}{display.toLocaleString("en-US")}{suffix}</span>
+      <span className="sr-only">{prefix}{raw.toLocaleString("en-US")}{suffix}</span>
     </span>
   );
 }
 
 export default function MetricsSection() {
   return (
-    <section className="heritage-band py-16 lg:py-20 border-y border-border bg-primary/[0.02]">
+    <section aria-label="Impact metrics" className="zari-edge py-16 lg:py-20 border-b border-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 lg:gap-12">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-12">
           {METRICS.map((metric, i) => (
             <motion.div
-              key={metric.label}
+              key={metric.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

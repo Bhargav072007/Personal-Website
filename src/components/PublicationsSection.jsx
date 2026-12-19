@@ -1,20 +1,7 @@
 import { motion } from "framer-motion";
 import { ExternalLink, Newspaper } from "lucide-react";
+import { PUBLICATIONS } from "@/data/projects";
 
-const PUBLICATIONS = [
-  {
-    title: "Bhargav Malluvajhula, Founder of The Arogí Foundation",
-    source: "Great Companies",
-    description: "Founder profile featuring the mission, growth, and impact of The Arogí Foundation.",
-    link: "https://www.greatcompanies.in/post/bhargav-malluvajhula-founder-of-the-arog%C3%AD-foundation",
-  },
-  {
-    title: "Celebrating & Empowering Orphans, Aligning with SDGs",
-    source: "LinkedIn Pulse",
-    description: "Article on using birthday celebrations, mentorship, and SDG-aligned programs to support orphaned children.",
-    link: "https://www.linkedin.com/pulse/celebrating-empowering-orphans-aligning-sdgs-bhargav-malluvajhula-p0cnc/?trackingId=sWJP9S1M4RIWmD6%2BYqHBrw%3D%3D",
-  },
-];
 
 export default function PublicationsSection() {
   return (
@@ -28,8 +15,8 @@ export default function PublicationsSection() {
           className="mb-14"
         >
           <p className="text-xs font-medium tracking-widest uppercase text-muted-foreground mb-3">Press & Writing</p>
-          <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
-            Featured <span className="font-serif italic font-medium">publications</span>
+          <h2 className="font-serif font-normal text-3xl lg:text-4xl tracking-tight text-foreground">
+            Featured <span className="font-serif italic text-saffron">publications</span>
           </h2>
         </motion.div>
 
@@ -54,7 +41,7 @@ export default function PublicationsSection() {
                 </div>
                 <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-colors" />
               </div>
-              <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-3">
+              <h3 className="text-xl lg:font-serif text-2xl text-foreground mb-3">
                 {publication.title}
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">

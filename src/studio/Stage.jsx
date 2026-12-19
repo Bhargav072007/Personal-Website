@@ -21,19 +21,7 @@ export function Stage({ project }) {
       <Suspense
         fallback={<img className="fallback" src={project.gallery[0]} alt="" />}
       >
-        {show &&
-          (["arogi", "mun", "nocap", "venue", "guidebot"].includes(
-            project.id,
-          ) ? (
-            <img
-              className="documentary"
-              key={project.id}
-              src={project.gallery[project.id === "arogi" ? 1 : 0]}
-              alt={project.title}
-            />
-          ) : (
-            <Viewer key={project.id} project={project} />
-          ))}
+        {show && <Viewer key={project.id} project={project} />}
       </Suspense>
     </div>
   );

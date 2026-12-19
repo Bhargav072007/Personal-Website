@@ -5,7 +5,7 @@ import { createModel } from "./models";
 import { Pause, Play } from "lucide-react";
 const captions = {
   research: "Airbus A350 in flight",
-  flood: "Three optical modes and four couplers, shown schematically.",
+  flood: "Three optical modes and two sets of three couplers. Light pulses illustrate the paths.",
   setmind: "Two audio signals moving in and out of phase.",
   crishirt: "A woven border following a moving fabric surface.",
   aviationai:
@@ -85,7 +85,7 @@ export default function Viewer({ project }) {
       renderer.render(scene, cam);
     }
     function loop(now) {
-      if (now - last > 32) {
+      if (now - last > 0) {
         time += Math.min(now - last, 60) * 0.001;
         last = now;
         render();

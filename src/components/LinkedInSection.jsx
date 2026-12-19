@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const POSTS = [
   {
@@ -40,8 +41,8 @@ export default function LinkedInSection() {
             <p className="text-xs font-medium tracking-widest uppercase text-muted-foreground mb-3">
               Insights
             </p>
-            <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
-              Latest from <span className="font-serif italic font-medium">LinkedIn</span>
+            <h2 className="font-serif font-normal text-3xl lg:text-4xl tracking-tight text-foreground">
+              Latest from <span className="font-serif italic text-saffron">LinkedIn</span>
             </h2>
           </div>
           <a
@@ -49,9 +50,9 @@ export default function LinkedInSection() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span className="inkLink">
+            <Button variant="outline" className="gap-2">
               View all on LinkedIn <ArrowUpRight className="w-3.5 h-3.5" />
-            </span>
+            </Button>
           </a>
         </motion.div>
 

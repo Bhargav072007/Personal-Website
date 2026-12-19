@@ -24,13 +24,13 @@ export default function CurrentFocus() {
             <p className="text-xs font-medium tracking-widest uppercase text-muted-foreground mb-4">
               Featured Insight
             </p>
-            <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-6">
-              Current <span className="font-serif italic font-medium">focus</span>
+            <h2 className="font-serif font-normal text-3xl lg:text-4xl tracking-tight text-foreground mb-6">
+              Current <span className="font-serif italic text-saffron">focus</span>
             </h2>
             <p className="text-base lg:text-lg text-muted-foreground leading-relaxed mb-8">
               I am currently focused on building systems that sit at the intersection of intelligence,
               assurance, and access. That includes work in AI-driven career systems, quantum-assisted
-              assurance for autonomous aviation, SmartEvent as a product concept for live operations,
+              assurance for autonomous aviation, VerRes for checking whether cited sources support research claims,
               and student-led infrastructure intelligence through AviationAI.
             </p>
 

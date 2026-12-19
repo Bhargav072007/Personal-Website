@@ -1,4 +1,5 @@
 
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -1403,9 +1404,182 @@
   animation: none !important;
 }
 
-:is(:root[data-brand-theme="light"], :root[data-brand-theme="dark"]) .font-serif.italic {
-  color: transparent;
-  background-image: linear-gradient(90deg, hsl(220 78% 56%), hsl(173 58% 42%));
-  background-clip: text;
-  -webkit-background-clip: text;
+
+/* ===================================================================
+   Editorial identity (2026-12): warm ivory light, near-black dark,
+   saffron silk and a fine gold thread. Overrides the earlier palette.
+   =================================================================== */
+@layer base {
+  :root,
+  :root[data-brand-theme="light"] {
+    --background: 40 33% 96%;        /* warm ivory */
+    --foreground: 24 18% 10%;
+    --card: 40 40% 98%;
+    --card-foreground: 24 18% 10%;
+    --popover: 40 40% 98%;
+    --popover-foreground: 24 18% 10%;
+    --primary: 24 18% 12%;
+    --primary-foreground: 40 33% 97%;
+    --secondary: 38 28% 91%;
+    --secondary-foreground: 24 18% 12%;
+    --muted: 38 28% 91%;
+    --muted-foreground: 26 10% 34%;   /* ≥ 7:1 on ivory */
+    --accent: 36 30% 89%;
+    --accent-foreground: 24 18% 12%;
+    --border: 34 22% 80%;
+    --input: 34 22% 80%;
+    --ring: 22 88% 36%;
+    --saffron: 25 92% 44%;
+    --saffron-ink: 22 88% 32%;        /* saffron text on ivory, AA */
+    --gold: 40 62% 42%;
+    --thread: 40 55% 48%;
+    --chart-1: 22 88% 38%;
+    --chart-2: 210 30% 30%;
+    --chart-3: 150 35% 30%;
+    --chart-4: 40 62% 42%;
+    --chart-5: 0 0% 45%;
+    --ok: 150 45% 26%;
+    --warn: 34 85% 32%;
+    --alert: 356 62% 38%;
+  }
+  .dark,
+  :root.dark[data-brand-theme="dark"] {
+    --background: 30 8% 6%;          /* near-black, warm */
+    --foreground: 38 30% 92%;
+    --card: 30 7% 9%;
+    --card-foreground: 38 30% 92%;
+    --popover: 30 7% 9%;
+    --popover-foreground: 38 30% 92%;
+    --primary: 38 30% 92%;
+    --primary-foreground: 30 8% 7%;
+    --secondary: 30 6% 14%;
+    --secondary-foreground: 38 30% 92%;
+    --muted: 30 6% 14%;
+    --muted-foreground: 35 12% 70%;
+    --accent: 30 6% 16%;
+    --accent-foreground: 38 30% 92%;
+    --border: 30 6% 22%;
+    --input: 30 6% 22%;
+    --ring: 32 95% 60%;
+    --saffron: 30 95% 56%;
+    --saffron-ink: 32 95% 64%;
+    --gold: 42 62% 62%;
+    --thread: 42 55% 58%;
+    --chart-1: 30 95% 60%;
+    --chart-2: 205 40% 72%;
+    --chart-3: 150 38% 60%;
+    --chart-4: 42 62% 62%;
+    --chart-5: 0 0% 62%;
+    --ok: 150 45% 62%;
+    --warn: 38 90% 62%;
+    --alert: 356 75% 70%;
+  }
+}
+
+:root[data-brand-theme="light"] body,
+:root[data-brand-theme="dark"] body { background: hsl(var(--background)); }
+
+.text-saffron { color: hsl(var(--saffron-ink)); }
+.text-gold { color: hsl(var(--gold)); }
+.bg-saffron { background: hsl(var(--saffron)); }
+.text-gradient-theme,
+:root[data-brand-theme="light"] .text-gradient-theme,
+:root[data-brand-theme="dark"] .text-gradient-theme {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: hsl(var(--saffron-ink));
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: hsl(var(--foreground)); color: hsl(var(--background));
+  padding: .6rem 1rem; border-radius: .375rem; font-size: .875rem; font-weight: 600;
+}
+.skip-link:focus { top: 1rem; }
+
+/* Visible focus everywhere */
+:where(a, button, [role="tab"], [role="option"], [tabindex], input, select, summary):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Editorial type */
+.eyebrow {
+  font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+  font-weight: 600; color: hsl(var(--muted-foreground));
+}
+.prose-editorial { max-width: 68ch; font-size: 1.0625rem; line-height: 1.75; color: hsl(var(--foreground) / .88); }
+.prose-editorial p + p { margin-top: 1.1em; }
+.prose-editorial h3 { font-family: var(--font-serif); font-size: 1.6rem; line-height: 1.25; margin: 2.2rem 0 .8rem; color: hsl(var(--foreground)); }
+.prose-editorial a { color: hsl(var(--saffron-ink)); text-decoration: underline; text-underline-offset: 3px; }
+.prose-editorial ul { list-style: disc; padding-left: 1.25rem; margin-top: .75rem; }
+.prose-editorial li + li { margin-top: .4rem; }
+.break-anywhere { overflow-wrap: anywhere; }
+
+/* Zari edge: the single repeated craft motif. A fine gold thread with a
+   narrow woven selvedge beneath it. */
+.zari-rule {
+  height: 7px; border: 0;
+  background:
+    linear-gradient(hsl(var(--thread)), hsl(var(--thread))) top / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, hsl(var(--thread) / .55) 0 2px, transparent 2px 6px) bottom / 100% 3px no-repeat;
+}
+.zari-edge { position: relative; }
+.zari-edge::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 7px;
+  background:
+    linear-gradient(hsl(var(--thread)), hsl(var(--thread))) top / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, hsl(var(--thread) / .45) 0 2px, transparent 2px 6px) bottom / 100% 3px no-repeat;
+}
+
+/* Plain editorial surfaces (replace stacked rounded glass on new pages) */
+.sheet { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: 6px; }
+.hairline { border-color: hsl(var(--border)); }
+
+/* Data tables */
+.data-table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.data-table caption { text-align: left; font-size: .8rem; color: hsl(var(--muted-foreground)); padding-bottom: .5rem; }
+.data-table th, .data-table td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid hsl(var(--border)); vertical-align: top; }
+.data-table th { font-weight: 600; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+.data-table td.num, .data-table th.num { text-align: right; white-space: nowrap; }
+
+/* Buttons used on editorial pages */
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px;
+  padding: .6rem 1.1rem; border-radius: 999px; font-size: .9rem; font-weight: 600;
+  border: 1px solid hsl(var(--foreground) / .8); transition: background .2s, color .2s;
+}
+.btn-solid { background: hsl(var(--foreground)); color: hsl(var(--background)); }
+.btn-solid:hover { background: hsl(var(--saffron-ink)); border-color: hsl(var(--saffron-ink)); color: #fff; }
+.btn-line { color: hsl(var(--foreground)); }
+.btn-line:hover { background: hsl(var(--foreground) / .06); }
+
+/* Verdict chips */
+.chip { display: inline-flex; align-items: center; gap: .35rem; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: .2rem .55rem; border-radius: 4px; border: 1px solid currentColor; }
+.tone-ok { color: hsl(var(--ok)); }
+.tone-warn { color: hsl(var(--warn)); }
+.tone-alert { color: hsl(var(--alert)); }
+.tone-neutral { color: hsl(var(--muted-foreground)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+/* Editorial identity: plain warm grounds instead of the earlier aurora field. */
+html:root:is([data-brand-theme="light"], [data-brand-theme="dark"]) body::before {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+}
+html:root:is([data-brand-theme="light"], [data-brand-theme="dark"]) body {
+  background-image: none;
+  background-color: hsl(var(--background));
+}
+html:root:is([data-brand-theme="light"], [data-brand-theme="dark"]) .glass-nav {
+  background-color: hsl(var(--background) / 0.9);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid hsl(var(--border));
 }

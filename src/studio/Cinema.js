@@ -163,6 +163,8 @@ export function optics(root) {
     plate = metal(0x153039, 0.63),
     copper = metal(0xff9b4e, 0.64);
   attach(chip, new T.BoxGeometry(5.6, 0.085, 3.2), plate, 0, -0.17, 0);
+  // Two trained 01/12/01 meshes, separated by the input phases.
+  const couplers = [-2.33, -1.58, -0.83, 0.83, 1.58, 2.33];
   const pulses = [];
   for (let lane = 0; lane < 3; lane++) {
     const pts = [];
@@ -170,13 +172,13 @@ export function optics(root) {
       const u = i / 180,
         x = u * 5.6 - 2.8;
       let z = (lane - 1) * 0.94;
-      for (let j = 0; j < 4; j++) {
-        const pair = j % 2;
+      for (let j = 0; j < couplers.length; j++) {
+        const pair = j % 3 === 1 ? 1 : 0;
         if (lane === pair || lane === pair + 1)
           z +=
             (lane === pair ? 1 : -1) *
             0.4 *
-            Math.exp(-((x - (j - 1.5) * 1.18) ** 4) / 0.024);
+            Math.exp(-((x - couplers[j]) ** 4) / 0.005);
       }
       pts.push(new T.Vector3(x, 0.04, z));
     }
@@ -196,9 +198,19 @@ export function optics(root) {
       pulses.push([flash, curve, i / 4 + lane * 0.028]);
     }
   }
-  for (let i = 0; i < 4; i++) {
-    const x = (i - 1.5) * 1.18,
-      z = i % 2 ? 0.47 : -0.47;
+  for (const z of [-0.94, 0]) {
+    attach(
+      chip,
+      new T.BoxGeometry(0.52, 0.13, 0.23),
+      metal(0x49c9da),
+      0,
+      0.035,
+      z,
+    );
+  }
+  for (let i = 0; i < couplers.length; i++) {
+    const x = couplers[i],
+      z = i % 3 === 1 ? 0.47 : -0.47;
     attach(
       chip,
       new T.BoxGeometry(0.47, 0.17, 0.42),

@@ -15,34 +15,6 @@ body,
     color 0.45s ease,
     background-color 0.45s ease;
 }
-.mast.wrap {
-  width: 90%;
-  height: clamp(68px, 6.35vw, 115px);
-  font-weight: 400;
-  font-size: clamp(16px, 1.55vw, 26px);
-  letter-spacing: -0.035em;
-  gap: 4.1vw;
-}
-.mast .monogram {
-  font:
-    400 clamp(31px, 3.2vw, 61px)/1 "Bodoni Moda",
-    Georgia,
-    serif;
-  letter-spacing: -0.44em;
-  width: 1.5em;
-  white-space: nowrap;
-}
-.mast .monogram i {
-  position: relative;
-  top: 0.22em;
-  font-style: normal;
-}
-.mast nav {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  gap: 5.1vw;
-}
 .opening {
   position: relative;
   isolation: isolate;
@@ -51,15 +23,6 @@ body,
   --seam: 50.6cqw;
   --heroHeight: 50.6vw;
   --studyHeight: 49.4vw;
-}
-.opening .mast {
-  position: absolute;
-  left: 5%;
-  max-width: none;
-  top: 0;
-}
-.opening .mast .reach {
-  gap: 0.15em;
 }
 .nightBackdrop,
 .paperBackdrop,
@@ -298,19 +261,6 @@ html:not(.dark) .nightBackdrop,
   margin-top: 7vw;
 }
 @media (max-width: 760px) {
-  .mast.wrap {
-    gap: 5vw;
-  }
-  .mast nav {
-    position: static;
-    transform: none;
-  }
-  .mast nav.expanded {
-    position: absolute;
-    left: -5vw;
-    right: -5vw;
-    gap: 16px;
-  }
   .opening {
     --seam: 132cqw;
   }

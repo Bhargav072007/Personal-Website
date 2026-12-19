@@ -38,8 +38,8 @@ export default function FocusAreas() {
           <p className="text-xs font-medium tracking-widest uppercase text-muted-foreground mb-3">
             Areas of Focus
           </p>
-          <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
-            Core focus <span className="font-serif italic font-medium">areas</span>
+          <h2 className="font-serif font-normal text-3xl lg:text-4xl tracking-tight text-foreground">
+            Core focus <span className="font-serif italic text-saffron">areas</span>
           </h2>
         </motion.div>
 

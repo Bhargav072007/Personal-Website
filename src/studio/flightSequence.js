@@ -120,10 +120,10 @@ export function startSequence(canvas, prefs, template, ready, fallback) {
       cam.aspect = w / height;
       cam.position.set(0, 0, small ? 8.45 : 7.67);
       cam.updateProjectionMatrix();
-      const scale = small ? 0.91 : 0.905;
+      const scale = 0.89;
       mount.scale.setScalar(scale * (0.99 + 0.045 * ease));
       mount.position.set(
-        (small ? 0.06 : 0.29) + 0.03 * (1 - ease),
+        (small ? 0.01 : 0.205) + 0.03 * (1 - ease),
         -0.02 + 0.03 * sin(clock * 0.58) - 0.025 * ease,
         0,
       );

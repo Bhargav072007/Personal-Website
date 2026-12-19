@@ -33,8 +33,8 @@ export default function RecommendationsSection() {
           <p className="text-xs font-medium tracking-widest uppercase text-muted-foreground mb-3">
             Testimonials
           </p>
-          <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
-            Selected <span className="font-serif italic font-medium">recommendations</span>
+          <h2 className="font-serif font-normal text-3xl lg:text-4xl tracking-tight text-foreground">
+            Selected <span className="font-serif italic text-saffron">recommendations</span>
           </h2>
         </motion.div>
 

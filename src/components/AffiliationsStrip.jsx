@@ -5,7 +5,7 @@ const AFFILIATIONS = [
   { name: "Learn With Bhargav", logo: "/assets/base44/c292545a0_LearnWithBhargav.png" },
   { name: "Omega Chi Sigma", logo: "/assets/base44/f15f981d2_OmegaChiSigma.png", logoDark: "/assets/base44/OmegaChiSigma-DarkMode.png" },
   { name: "Penn State", logo: "/assets/base44/b0e3ee36b_Penn-State-University-Logo-2015-present.png", logoDark: "/assets/base44/PennState-DarkMode.png" },
-  { name: "SmartEvent", logo: "/assets/base44/fc281c144_SmartEVent.png" },
+  { name: "VerRes", wordmark: true, to: "/creations/verres" },
 ];
 const LOOP = [...AFFILIATIONS, ...AFFILIATIONS];
 const ALL = [...LOOP, ...LOOP];
@@ -29,7 +29,11 @@ export default function AffiliationsStrip() {
               key={i}
               className="flex w-36 sm:w-44 md:w-52 lg:w-56 items-center justify-center whitespace-nowrap cursor-default select-none hover:scale-105 transition-transform duration-200"
             >
-              {aff.logoDark ? (
+              {aff.wordmark ? (
+                <span className="font-serif text-3xl italic tracking-tight text-foreground sm:text-4xl lg:text-5xl" aria-label="VerRes">
+                  Ver<span className="text-saffron">Res</span>
+                </span>
+              ) : aff.logoDark ? (
                 <>
                   <img
                     src={aff.logo}
