@@ -1,4 +1,4 @@
-import {objectModel} from "./Objects";
+import { objectModel } from "./Objects";
 import { flightFilm, optics } from "./Cinema";
 import * as T from "three";
 const { sin, cos, exp } = Math;
@@ -50,68 +50,12 @@ function strands(root, count, samples, curve) {
     geo.attributes.color.needsUpdate = true;
   };
 }
-export function createModel(id, template) {
+export function createModel(id, template, onReady) {
   const root = new T.Group();
-  if (["verres","benchmark","medal","lotus","knot","armillary"].includes(id)) return objectModel(id,root);
+  if (["benchmark", "lotus", "letter", "armillary"].includes(id))
+    return objectModel(id, root, onReady);
   if (id === "research") return { root, update: flightFilm(root, template) };
   if (id === "flood") return { root, update: optics(root) };
-  if (id === "setmind") {
-    // Two traveling waves with slightly different frequencies and slowly varying envelopes.
-    return {
-      root,
-      update: strands(root, 108, 180, (plot, i, u, row, t) => {
-        const k = row % 2,
-          x = 8 * (u - 0.5),
-          v = row / 108 - 0.5;
-        const phase = x * (k ? 4.1 : 3.7) - t * 1.28 + v * 4 + k * 1.8;
-        const env = exp(
-          -0.35 * (x + (k ? -0.76 : 0.76) + 0.37 * sin(t * 0.65)) ** 2,
-        );
-        const y =
-          0.84 * env * (sin(phase) + 0.23 * sin(phase * 2.02)) + 0.42 * v;
-        plot(
-          i,
-          x,
-          y + 0.32 * (k ? 1 : -1),
-          v * 2.6,
-          0.14 + 0.66 * env,
-          k ? 0 : 2,
-        );
-      }),
-    };
-  }
-  if (id === "crishirt") {
-    // Orthogonal warp and weft follow the same displacement field.
-    root.rotation.set(0.52, -0.36, -0.22);
-    return {
-      root,
-      update: strands(root, 196, 130, (plot, i, u, row, t) => {
-        const v = (row % 98) / 97,
-          a = row < 98 ? u : v,
-          b = row < 98 ? v : u;
-        const x = (a - 0.5) * 8,
-          y = (b - 0.5) * 5;
-        const z =
-          0.44 * sin(x * 1.7 + y * 0.8 - t * 0.63) +
-          0.18 * cos(y * 2.75 - x + t * 0.6) +
-          0.07 * sin(x * 3 + y * 2 - t);
-        const edge = Math.abs(b - 0.5),
-          diamond = Math.abs(((a * 16) % 1) - 0.5) + Math.abs(edge - 0.28) * 10;
-        const zari =
-          Math.abs(diamond - 0.47) < 0.08 ||
-          Math.abs(edge - 0.35) < 0.008 ||
-          Math.abs(edge - 0.21) < 0.006;
-        plot(
-          i,
-          x,
-          y,
-          z,
-          (z + 0.78) * 0.55 + (zari ? 0.44 : 0.02),
-          zari ? 1 : 0,
-        );
-      }),
-    };
-  }
   root.rotation.set(0.55, -0.26, 0.18);
   return {
     root,

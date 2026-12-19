@@ -14,8 +14,8 @@ export const PROJECTS = [
     year: "Fall 2026",
     description:
       "A pre-submission integrity check for research papers. It resolves every reference, compares metadata, retrieves the cited passage and links each finding to its evidence.",
-    image: "https://img.youtube.com/vi/q8G0PFyWCZo/hqdefault.jpg",
-    imageAlt: "Frame from the VerRes demo video",
+    image: "/assets/projects/verres.png",
+    imageAlt: "VerRes logo",
     team: "Bhargav Malluvajhula and Sachkirat Singh Pardesi",
     context: "HackPSU Fall 2026, Research Track. Also submitted to Build With AI: Basics and NextSpark Hacks.",
     award: null,
@@ -67,10 +67,10 @@ export const PROJECTS = [
       "Built full-stack with a Node.js backend and React frontend, powered by Crusoe Cloud's Nemotron model",
       "Hackathon winner at Hoobit Hacks 2026",
     ],
-    image: "/assets/base44/setmind-1.jpg",
+    image: "/assets/projects/setmind.png",
     gallery: [
 
-      "/assets/base44/setmind-1.jpg",
+      "/assets/projects/setmind.png",
       "/assets/base44/setmind-2.jpg",
       "/assets/base44/setmind-3.jpg",
       "/assets/base44/setmind-4.jpg",
@@ -100,8 +100,8 @@ export const PROJECTS = [
       "Full cart-ready commerce flow",
       "Hackathon winner at Summer Hackathon 2026",
     ],
-    image: "/assets/base44/crishirt-1.jpg",
-    gallery: [ "/assets/base44/crishirt-1.jpg"],
+    image: "/assets/projects/crishirt.png",
+    gallery: [ "/assets/projects/crishirt.png"],
     links: [
       { label: "Visit CriShirt", href: "https://crishirtpc.vercel.app", primary: true },
       { label: "Watch Demo", href: "https://youtu.be/aKtH_DBFaYA", video: true },

@@ -233,7 +233,7 @@ export default function Honors() {
     <PageShell className="!pt-0">
       <div className="pt-20">
         <Cover
-          name="medal"
+          name="honors"
           label="Honors"
           title={
             <>

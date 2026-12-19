@@ -19,7 +19,7 @@ export default function Contact() {
     <PageShell className="!pt-0">
       <div className="pt-20">
         <Cover
-          name="knot"
+          name="letter"
           label="Contact"
           title={
             <>

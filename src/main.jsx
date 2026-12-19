@@ -1,11 +1,3 @@
-import React from "react";
 import ReactDOM from "react-dom/client";
-import App from "@/App.jsx";
-import "@/index.css";
-
-ReactDOM.createRoot(document.getElementById("root")).render(<App />);
-import "./studio/opening.css";
-import "./studio/signature.css";
-
-import "./studio/edition.css";
-import "./studio/dusk.css";
+import Portfolio from "./Portfolio";
+ReactDOM.createRoot(document.getElementById("root")).render(<Portfolio />);

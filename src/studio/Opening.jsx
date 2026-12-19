@@ -1,3 +1,5 @@
+import MetricsSection from "../components/MetricsSection";
+import AffiliationsStrip from "../components/AffiliationsStrip";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
@@ -57,12 +59,15 @@ export default function Opening() {
   const [tab, select] = useState(0),
     film = films[tab];
   const story = useRef(null);
+  const [count, startCount] = useState(false);
   useEffect(() => {
     const el = story.current,
       hero = el.querySelector(".duskHero"),
-      flight = el.querySelector("#featured");
+      impact = el.querySelector(".impactRoll"),
+      flight = el.nextElementSibling.querySelector("#featured");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
+    let frame = 0,
+      started = false;
     const ease = (a, b, t) => {
       const x = Math.min(1, Math.max(0, (t - a) / (b - a)));
       return x * x * (3 - 2 * x);
@@ -93,14 +98,23 @@ export default function Opening() {
       hero.style.setProperty("--copy", 1 - ease(0.035, 0.23, p));
       hero.style.setProperty("--glow", ease(0.25, 0.51, p) * 0.69);
       hero.style.setProperty("--drift", m * 6 + "%");
-      flight.style.opacity = reduce.matches ? 1 : ease(0.57, 0.8, p);
+      if (!started && (reduce.matches || p > 0.65)) {
+        started = true;
+        startCount(true);
+      }
+      impact.style.opacity = reduce.matches ? 1 : ease(0.62, 0.92, p);
       flight.style.setProperty(
         "--arrival",
-        reduce.matches ? 0 : 1 - ease(0.57, 0.96, p),
+        reduce.matches
+          ? 0
+          : Math.min(
+              1,
+              Math.max(0, flight.getBoundingClientRect().top / innerHeight),
+            ),
       );
-      flight.toggleAttribute("data-resting", !reduce.matches && p < 0.51);
+
       hero.inert = p > 0.23;
-      flight.inert = !reduce.matches && p < 0.65;
+      impact.inert = !reduce.matches && p < 0.72;
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -122,45 +136,53 @@ export default function Opening() {
   function explore() {
     const el = story.current,
       reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
-    const target = el.querySelector("#featured");
+    const target = el.querySelector(".impactRoll");
     window.scrollTo({
       top: scrollY + el.getBoundingClientRect().bottom - target.offsetHeight,
       behavior: reduce ? "instant" : "smooth",
     });
   }
   return (
-    <div className="duskStory" ref={story}>
-      <div className="duskPin">
-        <section className="duskHero" aria-label="Bhargav Malluvajhula">
-          <div className="duskCampus" />
-          <img
-            className="duskPortrait"
-            src="/assets/bhargav-portrait.png"
-            fetchPriority="high"
-            alt="Bhargav Malluvajhula"
-          />
-          <div className="duskShade" />
-          <div className="duskIntro">
-            <h1>
-              Bhargav <span>Malluvajhula</span>
-            </h1>
-            <p>
-              I study rare failures in autonomous flight at Penn&nbsp;State and
-              lead{" "}
-              <Link to="/creations/arogi-foundation">
-                The Arogí Foundation.
-              </Link>
-            </p>
+    <>
+      <div className="duskStory" ref={story}>
+        <div className="duskPin">
+          <section className="duskHero" aria-label="Bhargav Malluvajhula">
+            <div className="duskCampus" />
+            <img
+              className="duskPortrait"
+              src="/assets/bhargav-portrait.png"
+              fetchPriority="high"
+              alt="Bhargav Malluvajhula"
+            />
+            <div className="duskShade" />
+            <div className="duskIntro">
+              <h1>
+                Bhargav <span>Malluvajhula</span>
+              </h1>
+              <p>
+                I study rare failures in autonomous flight at Penn&nbsp;State
+                and lead{" "}
+                <Link to="/creations/arogi-foundation">
+                  The Arogí Foundation.
+                </Link>
+              </p>
+            </div>
+            <div className="duskActions">
+              <button onClick={explore}>
+                <ArrowDown /> Explore my work
+              </button>
+              <a href={"mailto:" + PERSON.email}>
+                Get in touch <ArrowUpRight />
+              </a>
+            </div>
+          </section>
+          <div className="impactRoll">
+            {count && <MetricsSection />}
+            <AffiliationsStrip />
           </div>
-          <div className="duskActions">
-            <button onClick={explore}>
-              <ArrowDown /> Explore my work
-            </button>
-            <a href={"mailto:" + PERSON.email}>
-              Get in touch <ArrowUpRight />
-            </a>
-          </div>
-        </section>
+        </div>
+      </div>
+      <div className="duskPin projectReel">
         <section
           id="featured"
           className="flightDeck"
@@ -192,6 +214,6 @@ export default function Opening() {
           </div>
         </section>
       </div>
-    </div>
+    </>
   );
 }

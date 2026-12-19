@@ -125,9 +125,7 @@ function CompanyLogo({ logo, alt }) {
 export default function TimelineSection() {
   return (
     <section id="experience" className="folio career">
-      <h2>
-        Roles <em>over time</em>
-      </h2>
+      <h1>Experience</h1>
       <div>
         {TIMELINE.map((entry, i) => (
           <motion.div

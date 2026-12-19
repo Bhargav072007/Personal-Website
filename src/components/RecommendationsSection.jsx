@@ -31,7 +31,7 @@ export default function RecommendationsSection() {
   return (
     <section id="recommendations" className="folio voices">
       <h2>
-        In their <em>words</em>
+        Selected <em>recommendations</em>
       </h2>
       <div className="voicesGrid">
         <div>

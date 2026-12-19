@@ -7,16 +7,12 @@ import { Pause, Play } from "lucide-react";
 const captions = {
   benchmark:
     "256 encounters. Short columns mark 13 near misses, tall columns mark 5 losses of separation.",
-  verres: "How VerRes traces a claim through a citation to the source passage.",
   lotus: "A woven study of the Arogí flower.",
-  medal: "A radial weave around a chakra.",
   armillary: "A kinetic study of intersecting orbits.",
-  knot: "A trefoil drawn with continuous filaments.",
+  letter: "Folded paper airplane",
   research: "Airbus A350 · Pencil study",
   flood:
     "Three optical modes and two sets of three couplers. Light pulses illustrate the paths.",
-  setmind: "Two audio signals moving in and out of phase.",
-  crishirt: "A woven border following a moving fabric surface.",
   aviationai:
     "Illustration of three passenger streams narrowing at a checkpoint.",
 };
@@ -28,11 +24,9 @@ export default function Viewer({ project }) {
   const action =
     project.id === "benchmark"
       ? "Isolate failures"
-      : project.id === "verres"
-        ? "Stack pages"
-        : project.id === "research"
-          ? "Plan view"
-          : null;
+      : project.id === "research"
+        ? "Plan view"
+        : null;
   const [failed, fail] = useState(false);
   const [paused, set] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -67,20 +61,16 @@ export default function Viewer({ project }) {
     const scene = new T.Scene(),
       cam = new T.PerspectiveCamera(38, 1, 0.1, 60);
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
-    const { root, update } = createModel(project.id, template);
+    const { root, update } = createModel(project.id, template, () => {
+      if (api.current && stop) render();
+    });
     const pivot = new T.Group();
     scene.add(pivot);
     pivot.add(root);
     if (
-      [
-        "verres",
-        "benchmark",
-        "lotus",
-        "knot",
-        "medal",
-        "armillary",
-        "research",
-      ].includes(project.id)
+      ["benchmark", "lotus", "letter", "armillary", "research"].includes(
+        project.id,
+      )
     )
       scene.environment = studio();
     const key = new T.DirectionalLight(0xfff5dd, 3.4),
@@ -231,7 +221,7 @@ export default function Viewer({ project }) {
     }
     function schedule() {
       cancelAnimationFrame(frame);
-      if (visible && !deck?.hasAttribute("data-resting")) {
+      if (visible) {
         render();
         if (!stop) frame = requestAnimationFrame(loop);
       }
@@ -254,22 +244,20 @@ export default function Viewer({ project }) {
       visible = e.isIntersecting;
       schedule();
     });
-    const playback = new MutationObserver(schedule);
-    if (deck)
-      playback.observe(deck, {
-        attributes: true,
-        attributeFilter: ["data-resting"],
-      });
     size.observe(canvas);
     observer.observe(canvas);
     return () => {
       themeObserver.disconnect();
-      playback.disconnect();
+
       observer.disconnect();
       size.disconnect();
       cancelAnimationFrame(frame);
       scene.traverse((o) => {
-        if (o instanceof T.Mesh || o instanceof T.Line) {
+        if (
+          o instanceof T.Mesh ||
+          o instanceof T.Line ||
+          o instanceof T.Points
+        ) {
           if (o instanceof T.InstancedMesh) o.dispose();
           o.geometry.dispose();
           o.material.map?.dispose();
@@ -315,9 +303,7 @@ export default function Viewer({ project }) {
           {focused
             ? project.id === "benchmark"
               ? "All encounters"
-              : project.id === "research"
-                ? "Perspective"
-                : "Separate pages"
+              : "Perspective"
             : action}
         </button>
       )}
@@ -328,11 +314,6 @@ export default function Viewer({ project }) {
       >
         {paused ? <Play /> : <Pause />}
       </button>
-      <figcaption>
-        {project.id === "benchmark" && focused
-          ? "18 failures isolated. 13 near misses and 5 losses of separation."
-          : captions[project.id]}
-      </figcaption>
     </figure>
   );
 }

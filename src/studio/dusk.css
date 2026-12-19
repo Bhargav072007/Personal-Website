@@ -8,11 +8,11 @@ html:root[data-palette].dark {
   --sun: #ffa07c;
   --sunset: linear-gradient(172deg, #ffdc8b 12%, #ff866f 57%, #fb679d 93%);
 }
-html:root[data-palette="turquoise"] {
+html:root[data-palette="dusk"] {
   --background: 45 55% 95%;
   --foreground: 195 80% 11%;
 }
-html:root[data-palette="turquoise"].dark {
+html:root[data-palette="dusk"].dark {
   --background: 196 75% 8%;
   --foreground: 43 100% 94%;
   --card: 195 61% 11%;

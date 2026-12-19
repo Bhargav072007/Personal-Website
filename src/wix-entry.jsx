@@ -1,9 +1,8 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from '@/App.jsx';
-import '@/index.css';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "@/Portfolio.jsx";
 
-const TAG_NAME = 'bhargav-portfolio';
+const TAG_NAME = "bhargav-portfolio";
 
 class BhargavPortfolio extends HTMLElement {
   connectedCallback() {
@@ -11,12 +10,12 @@ class BhargavPortfolio extends HTMLElement {
       return;
     }
 
-    this.style.display = 'block';
-    this.style.width = '100%';
-    this.style.minHeight = this.style.minHeight || '100vh';
+    this.style.display = "block";
+    this.style.width = "100%";
+    this.style.minHeight = this.style.minHeight || "100vh";
 
-    this.mountPoint = document.createElement('div');
-    this.mountPoint.className = 'bhargav-portfolio-root';
+    this.mountPoint = document.createElement("div");
+    this.mountPoint.className = "bhargav-portfolio-root";
     this.appendChild(this.mountPoint);
 
     this.root = ReactDOM.createRoot(this.mountPoint);
@@ -34,8 +33,3 @@ class BhargavPortfolio extends HTMLElement {
 if (!customElements.get(TAG_NAME)) {
   customElements.define(TAG_NAME, BhargavPortfolio);
 }
-import "./studio/opening.css";
-import "./studio/signature.css";
-
-import "./studio/edition.css";
-import "./studio/dusk.css";

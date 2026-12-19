@@ -1,3 +1,4 @@
+import { switchEdition } from "@/edition";
 import Signature from "./Signature";
 import { useState, useEffect, useRef } from "react";
 import { X, ArrowUpRight } from "lucide-react";
@@ -102,18 +103,10 @@ export default function Navbar() {
           </Link>
 
           <div className="flex items-center gap-2">
-            <Link
-              to="/research"
-              className="researchJump"
-              onClick={(event) => handleNavClick("/research", event)}
-            >
-              Research
-            </Link>
-            <ThemeToggle
-              onOpen={() => setMobileOpen(false)}
-              menuOpen={mobileOpen}
-            />
-
+            <a className="editionLink" href={switchEdition()}>
+              Classic
+            </a>
+            <ThemeToggle />
             <Link to="/contact" className="contactJump">
               Contact <ArrowUpRight />
             </Link>

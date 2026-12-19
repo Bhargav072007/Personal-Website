@@ -11,18 +11,18 @@ const POSTS = [
     link: "https://www.linkedin.com/posts/bhargav-malluvajhula_startup-week-at-penn-state-was-kind-of-a-activity-7448176785294462976-as1e?utm_source=share&utm_medium=member_desktop&rcm=ACoAADmAxlwBfQJEIGoNO_DoLBccBXHwrFmMsE0",
   },
   {
-    title: "Meeting the Honorable President of India, Smt. Droupadi Murmu.",
-    date: "Jan 2024",
-    excerpt: "It was an honor to have the privilege of meeting the Honorable President of India. Our conversation was truly enlightening, and her words of encouragement hold immense significance for us.",
-    image: "/assets/base44/db78ec032_image.png",
-    link: "https://www.linkedin.com/posts/bhargav-malluvajhula_gratitute-ngo-activity-7151534363350810624-WTD1?utm_source=share&utm_medium=member_desktop&rcm=ACoAADmAxlwBfQJEIGoNO_DoLBccBXHwrFmMsE0",
-  },
-  {
     title: "Arogí MUN'25 is officially over. And I still can't believe we pulled this off.",
     date: "June 2025",
     excerpt: "From calling 100+ people to find a venue to watching delegates fiercely debate on secularism — this journey has been nothing short of magic.",
     image: "/assets/base44/839ca5cb0_image.png",
     link: "https://www.linkedin.com/posts/bhargav-malluvajhula_arogaedmun25-wemadeit-gratitude-activity-7346055938178498560-bK-W?utm_source=share&utm_medium=member_desktop&rcm=ACoAADmAxlwBfQJEIGoNO_DoLBccBXHwrFmMsE0",
+  },
+  {
+    title: "Meeting the Honorable President of India, Smt. Droupadi Murmu.",
+    date: "Jan 2024",
+    excerpt: "It was an honor to have the privilege of meeting the Honorable President of India. Our conversation was truly enlightening, and her words of encouragement hold immense significance for us.",
+    image: "/assets/base44/db78ec032_image.png",
+    link: "https://www.linkedin.com/posts/bhargav-malluvajhula_gratitute-ngo-activity-7151534363350810624-WTD1?utm_source=share&utm_medium=member_desktop&rcm=ACoAADmAxlwBfQJEIGoNO_DoLBccBXHwrFmMsE0",
   },
 ];
 

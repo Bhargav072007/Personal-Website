@@ -2,7 +2,9 @@ import { useEffect } from "react";
 import PageShell from "../components/shell/PageShell";
 import Opening from "../studio/Opening";
 import ProjectsSection from "../components/ProjectsSection";
-import AffiliationsStrip from "../components/AffiliationsStrip";
+import WhatIBuild from "../components/WhatIBuild"
+import LinkedInSection from "../components/LinkedInSection"
+import RecommendationsSection from "../components/RecommendationsSection"
 import { setPageMeta } from "@/lib/meta";
 import { Jump, ObjectView } from "@/studio/Edition";
 import { BIRTHDAYS_CELEBRATED } from "@/data/site";
@@ -38,14 +40,7 @@ export default function Home() {
       <ProjectsSection />
       <section className="impact" id="community">
         <div className="folio spread">
-          <figure>
-            <img
-              loading="lazy"
-              src="/assets/base44/db78ec032_image.png"
-              alt="Bhargav meeting President Droupadi Murmu"
-            />
-            <figcaption>Rashtrapati Bhavan, January 2024</figcaption>
-          </figure>
+          <ObjectView name="arogi-foundation"/>
           <div>
             <p className="eyebrow">The Arogí Foundation</p>
             <h2>
@@ -61,7 +56,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <AffiliationsStrip />
+      <WhatIBuild/><LinkedInSection/><RecommendationsSection/>
       <section className="folio directory">
         {["About", "Experience", "Honors", "Contact"].map((label, i) => (
           <Link key={label} to={"/" + label.toLowerCase()}>

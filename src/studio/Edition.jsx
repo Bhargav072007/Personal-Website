@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { MoveHorizontal, ArrowUpRight } from "lucide-react";
+import ProjectArt from "./ProjectArt";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Stage } from "./Stage";
 import { PERSON } from "@/data/site";
@@ -8,14 +9,10 @@ const posters = {
   armillary: "/assets/stills/armillary.png",
   aviationai: "/assets/stills/aviationai.png",
   benchmark: "/assets/stills/benchmark.png",
-  crishirt: "/assets/stills/crishirt.png",
   flood: "/assets/stills/flood.png",
-  knot: "/assets/stills/knot.png",
+  letter: "/assets/stills/letter.png",
   lotus: "/assets/stills/lotus.png",
-  medal: "/assets/stills/medal.png",
   research: "/assets/stills/research.png",
-  setmind: "/assets/stills/setmind.png",
-  verres: "/assets/stills/verres.png",
 };
 const aliases = {
   "quantum-assisted-assurance": "research",
@@ -34,12 +31,17 @@ export function ObjectView({ name, title = "" }) {
     }),
     [name, id, title],
   );
+  if (["verres", "setmind", "crishirt", "honors"].includes(id))
+    return <ProjectArt key={id} id={id} />;
   return (
-    <div className="objectView" key={id}>
+    <div className={"objectView art-" + id} key={id}>
       <Stage project={project} />
-      <span className="dragCue">
-        <MoveHorizontal size={17} /> Drag to rotate
-      </span>
+      {id === "benchmark" && (
+        <div className="plotKey">
+          <span>13 near misses</span>
+          <span>5 losses of separation</span>
+        </div>
+      )}
     </div>
   );
 }

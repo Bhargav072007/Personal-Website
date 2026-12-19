@@ -1,0 +1,112 @@
+html:has(dialog.welcome[open]) {
+  overflow: hidden;
+}
+dialog.welcome {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  max-height: 92svh;
+  width: min(92vw, 464px);
+  border-radius: 20px;
+  background: #061e29;
+  color: #fff8e6;
+  box-shadow: 0 28px 110px #0007;
+  text-align: left;
+  font-family: Inter, sans-serif;
+}
+.welcome::backdrop {
+  background: #03142199;
+  backdrop-filter: blur(5px);
+}
+.invitation {
+  height: min(28svh, 212px);
+  background:
+    linear-gradient(transparent 70%, #061e29),
+    url(/assets/old-main-dusk.png) 77% 47% / cover;
+  position: relative;
+}
+.invitation button {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  background: #031b2acc;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 23px;
+  line-height: 1;
+}
+.inviteCopy {
+  padding: 12px 30px 30px;
+}
+.welcome h2 {
+  font:
+    700 32px/1.12 Inter,
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+.inviteCopy p {
+  line-height: 1.55;
+  color: #d2e1e6;
+  margin: 14px 0 24px;
+}
+.inviteCopy > div {
+  display: flex;
+  align-items: center;
+  gap: 14px 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+.inviteCopy a {
+  padding: 12px 18px;
+  border-radius: 24px;
+  background: linear-gradient(115deg, #ffd691, #ff9778, #ff86ac);
+  color: #081d29;
+}
+a.editionLink {
+  font:
+    600 13px/1.3 Inter,
+    sans-serif;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  padding: 8px 12px;
+  border: 1px solid currentColor;
+  border-radius: 24px;
+}
+@media (min-width: 768px) and (max-width: 980px) {
+  .classicNavLinks {
+    gap: 14px !important;
+    font-size: 14px;
+  }
+}
+.dark
+  img:is([src*="AviationAI"], [src*="cloudangles"], [src*="OmegaChiSigma"]) {
+  filter: url(#logo-ink) !important;
+}
+.affiliations-strip img[src*="verres"] {
+  border-radius: 14%;
+  width: auto !important;
+}
+.affiliations-strip img[src*="arogi-new"] {
+  max-height: 85px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .affiliations-strip > div > div {
+    animation: none !important;
+  }
+  .affiliations-strip > div {
+    overflow: auto;
+  }
+}
+.affiliations-strip > div > div:hover {
+  animation-play-state: paused !important;
+}
+@media (max-width: 360px) {
+  a.editionLink {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+}

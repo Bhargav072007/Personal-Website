@@ -6,18 +6,9 @@ const GALLERY_IMAGES = [
   { src: "/assets/base44/0e48e723b_image.png" },
   { src: "/assets/base44/389aba964_image.png" },
 ];
-// Solo photo used as translucent background
-const SOLO_IMG = "/assets/base44/39ea9ac54_085cc689-7653-4aeb-9c09-e518a1157eba_edited.jpg";
-
 export default function WhatIBuild({ compact = false }) {
   return (
-    <section className={`${compact ? "pt-4 pb-10 lg:pt-6 lg:pb-14" : "py-10 lg:py-14"} relative overflow-hidden`}>
-      {/* Translucent solo portrait in background */}
-      <div
-        className="absolute right-0 top-0 bottom-0 w-1/2 bg-cover bg-center opacity-[0.06] pointer-events-none"
-        style={{ backgroundImage: `url(${SOLO_IMG})` }}
-      />
-
+    <section id="philosophy" className={`${compact ? "pt-4 pb-10 lg:pt-6 lg:pb-14" : "py-10 lg:py-14"} relative overflow-hidden`}>
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <motion.div
@@ -48,7 +39,7 @@ export default function WhatIBuild({ compact = false }) {
             <div className="grid grid-cols-2 gap-4">
               {GALLERY_IMAGES.map((image, i) => (
                 <img
-                  key={i}
+                  key={i} loading="lazy"
                   src={image.src}
                   alt={`Bhargav's work and impact ${i + 1}`}
                   className={`glass-frame w-full rounded-xl object-cover aspect-square transition-shadow ${image.className || ""}`}

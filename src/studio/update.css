@@ -1,0 +1,361 @@
+html:root[data-palette="dusk"] {
+  --turn-color: 0deg;
+}
+.duskStory {
+  height: 248svh;
+}
+.impactRoll {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  padding-top: 6svh;
+}
+.impactRoll .zari-edge {
+  border: 0;
+}
+.impactRoll .zari-edge:before,
+.impactRoll .zari-edge:after {
+  display: none;
+}
+.impactRoll .text-center p:first-child {
+  font: 400 clamp(42px, 5vw, 100px)/1.14 var(--display);
+  background: var(--sunset);
+  color: transparent;
+  background-clip: text;
+}
+.impactRoll .text-center p + p {
+  font-size: clamp(14px, 1.15vw, 22px);
+  margin-top: 0.76em;
+}
+.impactRoll .affiliations-strip {
+  border: 0;
+  padding-block: 3svh;
+}
+.duskPin.projectReel {
+  position: relative;
+  overflow: clip;
+}
+#philosophy h2,
+#linkedin h2,
+.career h1,
+.voices h2 {
+  font: 400 clamp(40px, 5vw, 104px)/1.04 var(--display);
+  margin-bottom: 32px;
+}
+#philosophy h2 span,
+#linkedin h2 span {
+  font: inherit;
+  background: var(--sunset);
+  color: transparent;
+  background-clip: text;
+}
+#philosophy .glass-frame {
+  border: 0;
+  box-shadow: none;
+  border-radius: 3px;
+}
+#philosophy .glass-frame:nth-child(even) {
+  translate: 0 6%;
+}
+#philosophy .glass-frame:hover {
+  scale: 1.025;
+  transition: scale 0.45s;
+}
+#linkedin h2 {
+  margin: 0;
+}
+.cycle select {
+  min-width: 0;
+  max-width: calc(100% - 126px);
+  color: inherit;
+  background: transparent;
+  border-bottom: var(--line);
+  padding-block: 10px;
+  font: inherit;
+  font-size: 14px;
+}
+.cycle option {
+  background: hsl(var(--background));
+}
+.cycle {
+  gap: 12px;
+}
+.caseLinks {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin-top: 26px;
+}
+.caseLinks a {
+  margin: 0;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 14px;
+}
+.caseLinks a:first-child {
+  font-size: 17px;
+  color: var(--fire);
+}
+.caseLinks a:hover {
+  color: var(--sun);
+}
+.proofStack {
+  container-type: inline-size;
+  aspect-ratio: 1.23;
+  position: relative;
+  perspective: 1250px;
+  font-family: Inter, sans-serif;
+  isolation: isolate;
+}
+.paper,
+.reviewSlip {
+  position: absolute;
+  background: #fffdf8;
+  color: #22262e;
+  border: 1px solid #0001;
+  box-shadow: 0 22px 55px #0003;
+  border-radius: 2px;
+  transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.paper {
+  width: 66%;
+  top: 6%;
+  left: 8%;
+  height: 85%;
+  padding: 5%;
+  transform: rotateY(12deg) rotateZ(-7deg);
+  font:
+    2.35cqw/1.45 Georgia,
+    serif;
+  box-shadow:
+    2px 3px #d3cfc5,
+    4px 6px white,
+    6px 8px #c9c6bd,
+    8px 10px #faf8f4,
+    0 25px 60px #0004;
+}
+.paper header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 2.5cqw;
+  margin-bottom: 3cqw;
+  border-bottom: 1px solid #b6b4ae;
+  font:
+    600 1.8cqw Inter,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.paper img {
+  width: 8cqw;
+  border-radius: 15%;
+}
+.paper strong {
+  display: block;
+  font:
+    bold 3.6cqw/1.1 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+.paper p {
+  font: inherit;
+  margin: 3cqw 0;
+}
+.paper mark {
+  background: #ffddaf;
+  color: #34261f;
+}
+.paper blockquote {
+  font-size: 1.9cqw;
+  width: 64%;
+  color: #555;
+}
+.reviewSlip {
+  width: 49%;
+  right: 4%;
+  bottom: 7%;
+  padding: 3.4%;
+  font:
+    2.1cqw/1.46 Inter,
+    sans-serif;
+  transform: rotateY(-10deg) rotateZ(4deg);
+  border-radius: 1cqw;
+  background: white;
+}
+.reviewSlip img {
+  width: 9cqw;
+  height: 6cqw;
+  object-fit: cover;
+  object-position: 50% 24%;
+  float: left;
+  translate: -1cqw -1cqw;
+}
+.reviewSlip span {
+  font-size: 2.2cqw;
+  font-weight: 700;
+  color: #06705d;
+}
+.reviewSlip p {
+  clear: both;
+  font:
+    italic 2.45cqw/1.37 Georgia,
+    serif;
+  color: #303748;
+}
+.proofStack:is(:hover, :focus-within) .paper {
+  transform: rotateY(0deg) rotateZ(-2deg) translateY(-3%);
+}
+.proofStack:is(:hover, :focus-within) .reviewSlip {
+  transform: translate(3%, 10%);
+}
+.projectPhoto {
+  width: 100%;
+  margin: auto;
+  perspective: 1100px;
+}
+.projectPhoto img {
+  width: 100%;
+  max-height: 60svh;
+  object-fit: contain;
+  box-shadow: 0 20px 60px #0003;
+  border-radius: 4px;
+  transform: rotateY(5deg) rotateZ(-2deg);
+  transition: transform 0.65s;
+}
+.projectPhoto:hover img {
+  transform: none;
+}
+.flightDeck .projectPhoto img {
+  max-height: 46svh;
+  object-fit: contain;
+  box-shadow: none;
+}
+.projectPhoto.honors img {
+  transform: none;
+  object-fit: cover;
+  object-position: 50% 39%;
+  aspect-ratio: 1.16;
+}
+.objectView:is(.art-benchmark, .art-lotus, .art-letter) :is(canvas, .fallback) {
+  filter: none !important;
+}
+.art-benchmark:before {
+  background: radial-gradient(
+    ellipse closest-side,
+    hsl(var(--saffron) / 0.1),
+    transparent
+  );
+}
+.plotKey {
+  position: absolute;
+  bottom: 10px;
+  display: flex;
+  gap: 1.1em;
+  font-size: clamp(11px, 1vw, 16px);
+  width: calc(100% - 46px);
+  flex-wrap: wrap;
+}
+.plotKey span:before {
+  content: "";
+  display: inline-block;
+  border-left: 3px solid var(--fire);
+  height: 1em;
+  margin-right: 0.5em;
+  vertical-align: middle;
+}
+.plotKey span + span:before {
+  border-color: var(--sun);
+}
+@media (max-width: 930px) {
+  .impactRoll .zari-edge {
+    padding-block: 4svh;
+  }
+  .impactRoll .grid {
+    gap: 3svh 10px;
+  }
+  .impactRoll .text-center p:first-child {
+    font-size: min(10vw, 6svh);
+  }
+  .impactRoll .text-center p + p {
+    margin-top: 6px;
+    font-size: 13px;
+  }
+  .cycle {
+    margin-top: 12px;
+  }
+  .cycle button {
+    width: 42px;
+    height: 42px;
+  }
+  .projectPhoto img,
+  .flightDeck .projectPhoto img {
+    max-height: 32svh;
+    transform: none;
+    box-shadow: none;
+  }
+  .proofStack {
+    max-width: 510px;
+    margin: auto;
+    width: 100%;
+  }
+  .plotKey {
+    gap: 6px 12px;
+  }
+}
+@media (max-width: 639px) {
+  .impactRoll .text-center:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .impactRoll .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .impactRoll .text-center:last-child {
+    grid-column: auto;
+  }
+  .impactRoll .text-center p:first-child {
+    font-size: 8svh;
+  }
+  .impactRoll .text-center p + p {
+    font-size: 12px;
+  }
+  .impactRoll .affiliations-strip img {
+    height: 14svh;
+  }
+  .impactRoll .zari-edge {
+    padding-block: 2svh;
+  }
+  .impactRoll {
+    padding-top: 16svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .duskStory {
+    height: auto;
+  }
+  .impactRoll {
+    min-height: 0;
+    padding-top: 0;
+  }
+  .paper,
+  .reviewSlip,
+  .projectPhoto img {
+    transition: none;
+  }
+}
+html:root:not(.dark) .objectView.art-benchmark :is(canvas, .fallback) {
+  filter: brightness(0.67) saturate(1.3) !important;
+}
+
+@media (min-width: 931px) {
+  .showcase .proofStack {
+    max-width: 720px;
+  }
+}
