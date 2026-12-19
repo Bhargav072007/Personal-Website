@@ -26,10 +26,6 @@ export default function ProjectArt({ id }) {
   const record = {
     setmind: ["projects/setmind.png", "SETMIND"],
     crishirt: ["projects/crishirt.png", "CriShirt"],
-    lotus: [
-      "projects/arogi-silk.png",
-      "The Arogí Foundation emblem woven in saffron silk and gold",
-    ],
   }[id];
   return (
     <figure className={"objectView projectPhoto " + id}>

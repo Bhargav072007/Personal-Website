@@ -6,6 +6,7 @@ import { Stage } from "./Stage";
 import { PERSON } from "@/data/site";
 
 const posters = {
+  lotus: "/assets/stills/lotus.png",
   armillary: "/assets/stills/armillary.png",
   aviationai: "/assets/stills/aviationai.png",
   benchmark: "/assets/stills/benchmark.png",
@@ -31,7 +32,7 @@ export function ObjectView({ name, title = "" }) {
     }),
     [name, id, title],
   );
-  if (["verres", "setmind", "crishirt", "lotus"].includes(id))
+  if (["verres", "setmind", "crishirt"].includes(id))
     return <ProjectArt key={id} id={id} />;
   return (
     <div className={"objectView art-" + id} key={id}>

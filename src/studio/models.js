@@ -1,3 +1,4 @@
+import { arogi } from "./Arogi";
 import { objectModel } from "./Objects";
 import { flightFilm, optics } from "./Cinema";
 import * as T from "three";
@@ -52,6 +53,7 @@ function strands(root, count, samples, curve) {
 }
 export function createModel(id, template) {
   const root = new T.Group();
+  if (id === "lotus") return arogi(root);
   if (["benchmark", "honors", "letter", "armillary"].includes(id))
     return objectModel(id, root);
   if (id === "research") return { root, update: flightFilm(root, template) };

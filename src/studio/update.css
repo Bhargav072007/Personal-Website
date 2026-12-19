@@ -222,18 +222,17 @@ html:root[data-palette="dusk"] {
   object-fit: contain;
   box-shadow: none;
 }
-#community .projectPhoto.lotus img,
-.projectPhoto.lotus img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2;
-  object-fit: contain;
-  transform: none;
-  box-shadow: none;
-  border-radius: 0;
-  mask-image: radial-gradient(ellipse 68% 75%, black 59%, transparent 97%);
+.art-lotus::before {
+  display: none;
 }
-.objectView:is(.art-benchmark, .art-honors, .art-letter)
+#community .art-lotus .fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+}
+.objectView:is(.art-lotus, .art-benchmark, .art-honors, .art-letter)
   :is(canvas, .fallback) {
   filter: none !important;
 }
@@ -363,4 +362,13 @@ html:root:not(.dark) .objectView.art-benchmark :is(canvas, .fallback) {
 .art-honors .stage canvas,
 .art-letter .stage canvas {
   mask-image: linear-gradient(transparent, #000 3%, #000 97%, transparent);
+}
+.objectView.art-lotus .stage canvas {
+  height: 96%;
+  margin-top: 0;
+  width: 100%;
+  margin-left: 0;
+}
+.art-lotus .stageShell {
+  min-height: 0;
 }

@@ -5,6 +5,7 @@ import * as T from "three";
 import { createModel } from "./models";
 import { Pause, Play } from "lucide-react";
 const captions = {
+  lotus: "The Arogí Foundation emblem in saffron thread and gold.",
   benchmark:
     "256 encounters. Short columns mark 13 near misses, tall columns mark 5 losses of separation.",
   honors: "Gold trophy with three open stars on a stone plinth.",
@@ -180,14 +181,16 @@ export default function Viewer({ project }) {
       cam.position.set(
         offset * 0.85,
         0.18 + offset,
-        ["research", "flood"].includes(project.id)
-          ? Math.max(
-              5.75 + (project.id === "research" ? level * 3.8 : 0),
-              8.95 / cam.aspect,
-            )
-          : project.id === "benchmark"
-            ? Math.max(5.9, 7.2 / cam.aspect)
-            : Math.max(5.6, 5.6 / cam.aspect),
+        project.id === "lotus"
+          ? Math.max(5.65, 5.65 / cam.aspect)
+          : ["research", "flood"].includes(project.id)
+            ? Math.max(
+                5.75 + (project.id === "research" ? level * 3.8 : 0),
+                8.95 / cam.aspect,
+              )
+            : project.id === "benchmark"
+              ? Math.max(5.9, 7.2 / cam.aspect)
+              : Math.max(5.6, 5.6 / cam.aspect),
       );
       cam.lookAt(0, 0, 0);
       renderer.render(scene, cam);
