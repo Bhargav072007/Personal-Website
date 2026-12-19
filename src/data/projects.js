@@ -48,7 +48,7 @@ export const PROJECTS = [
       { label: "Download Research Poster", href: "/assets/base44/c3b410bc5_QAA-research-poster-48x36-print.pdf", pdf: true },
       { label: "Download Research Abstract", href: "/assets/base44/dfc544faf_QAA-ProjectPitch.pdf", pdf: true },
     ],
-    researchLink: "/research/rare-event-ranking",
+    researchLink: "/research#study",
     featured: true,
   },
   {

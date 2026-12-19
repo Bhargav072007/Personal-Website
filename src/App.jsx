@@ -13,7 +13,11 @@ import { useTheme } from './hooks/useTheme';
 
 // Deep pages are split so the first screen does not wait for them.
 const Research = lazy(() => import('./pages/Research'));
-const ResearchStudy = lazy(() => import('./pages/ResearchStudy'));
+function LegacyStudyLink() {
+  const { search } = useLocation();
+  const hash = new URLSearchParams(search).has("state") ? "#encounter" : "#study";
+  return <Navigate replace to={{ pathname: "/research", search, hash }} />;
+}
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 
 const NotFound = () => (
@@ -39,7 +43,7 @@ const PortfolioRoutes = () => (
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<About />} />
       <Route path="/research" element={<Research />} />
-      <Route path="/research/rare-event-ranking" element={<ResearchStudy />} />
+      <Route path="/research/rare-event-ranking" element={<LegacyStudyLink />} />
       <Route path="/research/photonic-flood-prediction" element={<Navigate replace to="/research#photonics" />} />
       <Route path="/research/quantum-assisted-assurance" element={<Navigate replace to="/research#proposal" />} />
       <Route path="/creations" element={<Projects />} />

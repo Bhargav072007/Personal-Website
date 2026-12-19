@@ -1,4 +1,4 @@
-import {useSearchParams} from "react-router-dom";
+import {useLocation, useSearchParams} from "react-router-dom";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { axes, grid } from "@/lib/research/encounter";
@@ -39,6 +39,7 @@ function usePrefersReducedMotion() {
 }
 
 export default function EncounterExplorer() {
+  const {key}=useLocation()
   const [params]=useSearchParams()
   const selected=Number(params.get("state"))-1
   const [n, setN] = useState(grid[selected]?selected:PRESETS[2]);
@@ -47,7 +48,7 @@ export default function EncounterExplorer() {
     setN(selected)
     const token=requestAnimationFrame(()=>document.getElementById('encounter')?.scrollIntoView({behavior:'instant'}))
     return ()=>cancelAnimationFrame(token)
-  },[selected])
+  },[selected,key])
   const state = grid[n];
   const parts = partsOf(n);
   const [t, setT] = useState(state.closest.t);

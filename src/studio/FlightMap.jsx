@@ -142,7 +142,7 @@ export default function FlightMap() {
         </div>
         <Link
           className="runLink"
-          to={"/research/rare-event-ranking?state=" + (grid.indexOf(g) + 1)}
+          to={"/research?state=" + (grid.indexOf(g) + 1)}
         >
           Open state {grid.indexOf(g) + 1} in the simulator ↗
         </Link>

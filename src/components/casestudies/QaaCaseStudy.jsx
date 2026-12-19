@@ -23,7 +23,7 @@ export default function QaaCaseStudy() {
           </p>
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/research/rare-event-ranking" className="btn btn-solid">Read the controlled study</Link>
+          <Link to="/research#study" className="btn btn-solid">Read the controlled study</Link>
           <Link to="/research#proposal" className="btn btn-line">Original proposal</Link>
           <ExternalLink href="/assets/base44/c3b410bc5_QAA-research-poster-48x36-print.pdf" pdf>Poster (48 × 36 in)</ExternalLink>
         </div>

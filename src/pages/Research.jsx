@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowDown, Plus } from "lucide-react";
 import { Cover, ObjectView } from "@/studio/Edition";
+import RareEventStudy from "../components/research/studies/RareEventStudy";
 import FlightMap from "@/studio/FlightMap";
 import PageShell from "../components/shell/PageShell";
 import FloodStudy from "../components/research/studies/FloodStudy";
@@ -31,10 +32,10 @@ export default function Research() {
     [],
   );
   useEffect(() => {
-    if (!["#photonics", "#proposal"].includes(hash)) return;
+    if (!["#study", "#photonics", "#proposal"].includes(hash)) return;
     const panel = document.getElementById(hash.slice(1));
-    if (!(panel instanceof HTMLDetailsElement)) return;
-    panel.open = true;
+    if (!panel) return;
+    if (panel instanceof HTMLDetailsElement) panel.open = true;
     const frame = requestAnimationFrame(() =>
       panel.scrollIntoView({ block: "start", behavior: "instant" }),
     );
@@ -55,38 +56,41 @@ export default function Research() {
           Of 256 simulated aircraft encounters, 18 failed the separation checks.
           I tested whether a quantum circuit could help find them sooner.
         </p>
-        <Link to="/research/rare-event-ranking" className="btn btn-solid mt-8">
-          Read the study <ArrowRight size={18} aria-hidden="true" />
+        <Link to="/research#study" className="btn btn-solid mt-8">
+          Read the study <ArrowDown size={18} aria-hidden="true" />
         </Link>
         <p className="mt-4 text-sm text-muted-foreground">
           Replay encounters, change the circuit and compare the results.
         </p>
       </Cover>
-      <section className="folio spread mapSpread">
-        <div>
-          <p className="eyebrow">Encounter explorer</p>
-          <h2>
-            Five losses of <em>separation</em>
-          </h2>
-          <p>
-            Choose a flight path to inspect the closest approach. Open that
-            state in the interactive study to replay the encounter and change
-            its starting conditions.
-          </p>
-        </div>
-        <FlightMap />
-      </section>
-      <section className="folio border-t border-border">
-        <p className="eyebrow">{study.status}</p>
-        <h2 className="!text-4xl md:!text-6xl">{study.title}</h2>
-        <p className="mt-5 text-muted-foreground">{study.contributors}</p>
-        <p className="mt-7 max-w-3xl text-lg leading-relaxed">
-          {study.summary}
-        </p>
-        <Link className="jump" to="/research/rare-event-ranking">
-          Read the interactive study <ArrowRight size={18} aria-hidden="true" />
-        </Link>
-      </section>
+      <article aria-labelledby="paper-title">
+        <section id="study" className="folio spread border-t border-border">
+          <div>
+            <p className="eyebrow">{study.status}</p>
+            <h2 id="paper-title" className="!text-3xl md:!text-5xl">
+              {study.title}
+            </h2>
+            <p>{study.question}</p>
+            <p className="mt-5 text-muted-foreground">{study.contributors}</p>
+          </div>
+          <ObjectView name={study.slug} title={study.title} />
+        </section>
+        <RareEventStudy>
+          <section className="folio spread mapSpread">
+            <div>
+              <p className="eyebrow">Encounter explorer</p>
+              <h2>
+                Five losses of <em>separation</em>
+              </h2>
+              <p>
+                Choose a flight path to inspect the closest approach. Replay it
+                below and change its starting conditions.
+              </p>
+            </div>
+            <FlightMap />
+          </section>
+        </RareEventStudy>
+      </article>
       <section aria-label="Research background" className="folio !pt-0">
         <Notes
           id="proposal"

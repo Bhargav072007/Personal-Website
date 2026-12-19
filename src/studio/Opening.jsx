@@ -9,7 +9,7 @@ import "@fontsource/bodoni-moda/latin-400-italic.css";
 const films = [
   {
     id: "research",
-    path: "/research/rare-event-ranking",
+    path: "/research#study",
     label: "Aviation",
     tag: "Featured research",
     title: (

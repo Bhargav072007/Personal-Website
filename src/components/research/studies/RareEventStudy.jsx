@@ -5,7 +5,7 @@ import MethodDiagram from "../MethodDiagram";
 import ResultChart from "../ResultChart";
 import { BENCHMARK, CONTROLS_EXPLAINED, LIMITATIONS, PAPER, RESULTS } from "@/data/research";
 
-export default function RareEventStudy() {
+export default function RareEventStudy({ children }) {
   return (
     <>
       <Section id="overview" eyebrow="In plain English" title="What actually improved the ranking?" width="max-w-5xl">
@@ -34,6 +34,7 @@ export default function RareEventStudy() {
         </dl>
       </Section>
 
+      {children}
       <Section id="encounter" eyebrow="Exhibit 1 · Sec. III-A, Fig. 1" title="The encounter benchmark" edge width="max-w-6xl"
         intro={`Four intruder settings, four values each: 4 × 4 × 4 × 4 = 256 states. Own aircraft holds 31,000 ft and flies a fixed line. Each state is simulated for 60 steps and classified by its closest approach. ${COUNTS[0]} are ordinary, ${COUNTS[1]} are near misses only, and ${COUNTS[2]} lose separation.`}>
         <EncounterExplorer />

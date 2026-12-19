@@ -12,7 +12,7 @@ const THREADS = [
   {
     theme: "Quantum systems and assurance",
     example: "My research tests whether hybrid quantum components help find rare failures. The honest answer on our benchmark was no, and the controls that showed it are the contribution.",
-    to: "/research/rare-event-ranking",
+    to: "/research#study",
     cta: "The controlled study",
   },
   {

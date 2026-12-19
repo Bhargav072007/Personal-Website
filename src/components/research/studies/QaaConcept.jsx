@@ -18,7 +18,7 @@ export default function QaaConcept() {
           <p>{QAA.narrowing}</p>
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/research/rare-event-ranking" className="btn btn-solid">Read the controlled study</Link>
+          <Link to="/research#study" className="btn btn-solid">Read the controlled study</Link>
           <Link to="/creations/quantum-assisted-assurance" className="btn btn-line">Poster, pitch and gallery</Link>
           <ExternalLink href="/assets/base44/dfc544faf_QAA-ProjectPitch.pdf" pdf>Research abstract</ExternalLink>
         </div>

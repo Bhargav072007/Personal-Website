@@ -77,7 +77,9 @@ check("all routes registered, including Research and deep links", () => {
     assert(app.includes(`path="${r}"`), r);
   }
   assert(app.includes("HashRouter"));
-  assert.equal((app.match(/element=\{<ResearchStudy /g) || []).length, 1);
+  assert(app.includes('path="/research/rare-event-ranking" element={<LegacyStudyLink />}'));
+  assert(src["src/pages/Research.jsx"].includes("<RareEventStudy>"));
+  assert(!app.includes("pages/ResearchStudy"));
   assert(app.includes('replace to="/research#photonics"'));
   assert(app.includes('replace to="/research#proposal"'));
 });

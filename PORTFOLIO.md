@@ -13,7 +13,7 @@ Use Node 22 or later. Run `npm ci`, then `npm run dev`. Use the local URL printe
 
 The project records, impact numbers, research protocols and VerRes samples live in src/data. Keep the 430 birthdays figure separate from the event tally. Use src/components/casestudies and src/components/research/studies for the long-form pages. The VerRes walkthrough replays a saved public sample. No files are sent for analysis.
 
-The five loss-of-separation cases in /#/research open /#/research/rare-event-ranking?state=N with one-based indices. The 256 combinations use four heading, altitude, speed and offset choices each. The grid and the isometric graphic share the same record order.
+The five loss-of-separation cases in /#/research open /#/research?state=N with one-based indices. The 256 combinations use four heading, altitude, speed and offset choices each. The grid and the isometric graphic share the same record order.
 
 The circuit in src/studio/refinement.js computes exact amplitudes for illustrative inputs. The study used sampled measurements. The training circuit and direct search are separate experiments. The supplied portfolio research records distinguish camera-ready corrections from earlier submission numbers. The submitted PDF stays outside the public build.
 

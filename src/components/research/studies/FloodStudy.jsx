@@ -47,7 +47,7 @@ export default function FloodStudy() {
         <PhotonicPath />
       </Section>
 
-      <Section id="results" eyebrow="Evaluation" title="Against a capacity-matched baseline" edge width="max-w-5xl">
+      <Section id="photonics-results" eyebrow="Evaluation" title="Against a capacity-matched baseline" edge width="max-w-5xl">
         <table className="data-table flood-table">
           <caption>Untouched chronological test period, five seeds, mean ± SD</caption>
           <thead><tr><th scope="col">Model</th><th scope="col" className="num">F1</th><th scope="col" className="num">Precision</th><th scope="col" className="num">ROC-AUC</th></tr></thead>

@@ -39,7 +39,7 @@ const TIMELINE = [
     org: "Supervised by Prof. Mahfuza Farooque",
     description:
       "Developed the Quantum Target Distillation architecture, combining a 4–8–1 neural teacher, a 3-qubit RY/CZ quantum refinement circuit, and a logistic-regression student to rank rare aviation failures across 256 simulated encounter states. The resulting controlled study, co-authored with Prof. Farooque, was accepted as a full paper at IEEE ICTAI 2026.",
-    links: [{ label: "Read the study", to: "/research/rare-event-ranking" }],
+    links: [{ label: "Read the study", to: "/research#study" }],
     color: "bg-violet-500",
     dot: "bg-violet-500",
     logo: LOGOS.pennState,
