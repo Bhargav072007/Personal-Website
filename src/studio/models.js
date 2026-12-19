@@ -1,3 +1,4 @@
+import {objectModel} from "./Objects";
 import { flightFilm, optics } from "./Cinema";
 import * as T from "three";
 const { sin, cos, exp } = Math;
@@ -51,6 +52,7 @@ function strands(root, count, samples, curve) {
 }
 export function createModel(id, template) {
   const root = new T.Group();
+  if (["verres","benchmark","medal","lotus","knot","armillary"].includes(id)) return objectModel(id,root);
   if (id === "research") return { root, update: flightFilm(root, template) };
   if (id === "flood") return { root, update: optics(root) };
   if (id === "setmind") {

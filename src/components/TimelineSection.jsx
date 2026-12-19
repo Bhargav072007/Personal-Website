@@ -1,8 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
-const AROGI_IMG = "/assets/base44/b57349fbd_F004_AYIMUN-XIV_IMGL02751.jpg";
-
 const LOGOS = {
   omega: { src: "/assets/base44/f15f981d2_OmegaChiSigma.png" },
   aviation: { src: "/assets/base44/5d8e8a4ad_AviationAI.png" },
@@ -52,7 +50,13 @@ const TIMELINE = [
     org: "AviationAI (Penn State Student Organization)",
     description:
       "Leading a student-run AI initiative affiliated with State College Regional Airport, developing AI- and IoT-driven solutions for airport operations and security systems.",
-    links: [{ label: "AviationAI case study", to: "/creations/aviationai" }, { label: "Discover PSU", href: "https://discover.psu.edu/organization/aviationai" }],
+    links: [
+      { label: "AviationAI case study", to: "/creations/aviationai" },
+      {
+        label: "Discover PSU",
+        href: "https://discover.psu.edu/organization/aviationai",
+      },
+    ],
     color: "bg-sky-500",
     dot: "bg-sky-500",
     logo: LOGOS.aviation,
@@ -63,7 +67,12 @@ const TIMELINE = [
     org: "CloudAngles",
     description:
       "Worked on the quantum team by developing a flood prediction system using Quandela's MerLin QML framework and designing an optimized photonic circuit with phase shifters and beam splitters.",
-    links: [{ label: "Flood-prediction case study", to: "/research/photonic-flood-prediction" }],
+    links: [
+      {
+        label: "Flood-prediction case study",
+        to: "/research/photonic-flood-prediction",
+      },
+    ],
     color: "bg-cyan-500",
     dot: "bg-cyan-500",
     logo: LOGOS.cloudangles,
@@ -74,7 +83,11 @@ const TIMELINE = [
     org: "The Arogí Foundation",
     description:
       "Established and expanded an NGO dedicated to improving the lives of orphans through birthday celebrations, capacity building, and career guidance. Led 60+ volunteers and executed 150+ projects, raising over $5,000. Recognized by the Hon'ble President of India and affiliated with the United Nations SDGs and Football for the Goals initiatives. Led a large-scale MUN (Arogí MUN'25) at BGS, Bengaluru, managing 100+ delegates, 8+ schools, and 50+ volunteers — raising $2,000+, securing partnerships, and assembling a distinguished Executive Board.",
-    links: [{ label: "Arogí case study", to: "/creations/arogi-foundation" }, { label: "Arogí MUN case study", to: "/creations/arogi-mun-26" }, { label: "arogifoundation.com", href: "https://www.arogifoundation.com" }],
+    links: [
+      { label: "Arogí case study", to: "/creations/arogi-foundation" },
+      { label: "Arogí MUN case study", to: "/creations/arogi-mun-26" },
+      { label: "arogifoundation.com", href: "https://www.arogifoundation.com" },
+    ],
     color: "bg-emerald-500",
     dot: "bg-emerald-500",
     logo: LOGOS.arogiNew,
@@ -100,88 +113,76 @@ function CompanyLogo({ logo, alt }) {
     );
   }
 
-  return <img src={logo.src} alt={alt} className="h-12 w-12 shrink-0 object-contain lg:h-14 lg:w-14" />;
+  return (
+    <img
+      src={logo.src}
+      alt={alt}
+      className="h-12 w-12 shrink-0 object-contain lg:h-14 lg:w-14"
+    />
+  );
 }
 
 export default function TimelineSection() {
   return (
-    <section id="experience" className="py-16 lg:py-20 relative overflow-hidden border-y border-border">
-      <div
-        className="absolute inset-0 bg-cover bg-center opacity-[0.12] pointer-events-none"
-        style={{ backgroundImage: `url(${AROGI_IMG})` }}
-      />
-      <div className="absolute inset-0 bg-primary/[0.03]" />
-
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-14"
-        >
-          <p className="text-xs font-medium tracking-widest uppercase text-muted-foreground mb-3">Journey</p>
-          <h2 className="font-serif font-normal text-3xl lg:text-4xl tracking-tight text-foreground">
-            Experience <span className="font-serif italic text-saffron">timeline</span>
-          </h2>
-        </motion.div>
-
-        <div className="relative">
-          <div className="absolute left-4 lg:left-8 top-0 bottom-0 w-[1.3px] bg-gradient-to-b from-slate-400 via-slate-500/60 to-transparent" />
-          <div className="space-y-12">
-            {TIMELINE.map((entry, i) => (
-              <motion.div
-                key={`${entry.role}-${entry.org}`}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="glass glass-panel relative ml-10 rounded-lg p-5 pl-6 lg:ml-16 lg:p-6 group"
-              >
-                <span className="absolute -left-[34px] lg:-left-[43px] top-7 flex h-3 w-3 items-center justify-center">
-                  <span
-                    className={`absolute inline-flex h-full w-full rounded-full ${entry.dot} opacity-60 group-hover:animate-ping`}
-                  />
-                  <span
-                    className={`relative inline-flex h-3 w-3 rounded-full ${entry.dot} shadow-lg ring-2 ring-background group-hover:scale-125 transition-transform`}
-                  />
-                </span>
-
-                <span
-                  className={`absolute top-[34px] h-px -left-[28px] w-7 lg:-left-[37px] lg:w-9 ${entry.dot} opacity-50`}
-                />
-
-                <span
-                  className="absolute -left-[7px] top-[28px] h-3.5 w-3.5 rotate-45 rounded-[3px] glass glass-panel border-l border-b border-border"
-                  aria-hidden="true"
-                />
-
-                <div className="flex items-start gap-4">
-                  <CompanyLogo logo={entry.logo} alt={entry.org} />
-                  <div className="min-w-0">
-                    <p className="text-xs font-medium text-muted-foreground tracking-wide mb-1">{entry.date}</p>
-                    <h3 className="text-lg font-bold text-foreground">{entry.role}</h3>
-                    <p className="text-sm font-medium text-muted-foreground">{entry.org}</p>
-                  </div>
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl mt-3">{entry.description}</p>
-                {entry.links && (
-                  <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-                    {entry.links.map((l) =>
-                      l.to ? (
-                        <Link key={l.label} to={l.to} className="text-saffron underline underline-offset-4">{l.label}</Link>
-                      ) : (
-                        <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="text-saffron underline underline-offset-4">
-                          {l.label}<span className="sr-only"> (opens in a new tab)</span>
-                        </a>
-                      )
-                    )}
-                  </p>
+    <section id="experience" className="folio career">
+      <h2>
+        Roles <em>over time</em>
+      </h2>
+      <div>
+        {TIMELINE.map((entry, i) => (
+          <motion.div
+            key={`${entry.role}-${entry.org}`}
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: i * 0.1 }}
+            className="role"
+          >
+            <div className="flex items-start gap-4">
+              <CompanyLogo logo={entry.logo} alt={entry.org} />
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-muted-foreground tracking-wide mb-1">
+                  {entry.date}
+                </p>
+                <h3 className="text-lg font-bold text-foreground">
+                  {entry.role}
+                </h3>
+                <p className="text-sm font-medium text-muted-foreground">
+                  {entry.org}
+                </p>
+              </div>
+            </div>
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl mt-3">
+              {entry.description}
+            </p>
+            {entry.links && (
+              <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+                {entry.links.map((l) =>
+                  l.to ? (
+                    <Link
+                      key={l.label}
+                      to={l.to}
+                      className="text-saffron underline underline-offset-4"
+                    >
+                      {l.label}
+                    </Link>
+                  ) : (
+                    <a
+                      key={l.label}
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-saffron underline underline-offset-4"
+                    >
+                      {l.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ),
                 )}
-              </motion.div>
-            ))}
-          </div>
-        </div>
+              </p>
+            )}
+          </motion.div>
+        ))}
       </div>
     </section>
   );

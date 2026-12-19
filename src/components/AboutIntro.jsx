@@ -30,7 +30,7 @@ export default function AboutIntro() {
   }, []);
 
   return (
-    <section className="pt-10 pb-4 lg:pt-14 lg:pb-4">
+    <section className="bio folio">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
           <motion.div
@@ -60,10 +60,10 @@ export default function AboutIntro() {
               </span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mb-5">
-              I study Computer Science at Penn State, in the School of Electrical Engineering and Computer Science, and build at the intersection of AI, research, startups, and community impact.
+              I study computer science at Penn State. My research asks how we can find rare failures in autonomous flight before an aircraft leaves the ground.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed max-w-2xl">
-              My work moves between practical products, student-focused tools, nonprofit initiatives, and research-driven systems. I care about turning ambitious ideas into useful experiences that can reach real people and keep improving over time.
+              I also co-built VerRes to check the evidence behind research claims. Back home in Bengaluru, I founded The Arogí Foundation to celebrate birthdays with children in orphanages.
             </p>
           </motion.div>
 

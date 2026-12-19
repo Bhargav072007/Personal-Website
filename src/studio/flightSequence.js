@@ -4,7 +4,7 @@ import { aircraft, landscape } from "./Cinema";
 import { silkLayer } from "./Silk";
 const { sin, cos, exp } = Math;
 // A latitude-longitude softbox environment puts long specular streaks on metal.
-function studio() {
+export function studio() {
   const w = 256,
     h = 128,
     pixels = new Uint8Array(w * h * 4);

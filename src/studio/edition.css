@@ -1,0 +1,830 @@
+html:root[data-palette] {
+  --h: 174;
+  --turn-color: 150deg;
+  --glint: #61f2de;
+  --deep: #031615;
+  --background: var(--h) 33% 96%;
+  --foreground: var(--h) 59% 8%;
+  --card: var(--h) 30% 99%;
+  --secondary: var(--h) 25% 91%;
+  --border: var(--h) 17% 77%;
+  --muted-foreground: var(--h) 16% 31%;
+  --saffron: var(--h) 95% 22%;
+  --gold: var(--saffron);
+  --saffron-ink: var(--saffron);
+  --fire: hsl(var(--saffron));
+  --ring: var(--saffron);
+  --thread: var(--saffron);
+  --muted: var(--secondary);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --card-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--secondary);
+  --accent-foreground: var(--foreground);
+  --line: 1px solid hsl(var(--border));
+  --gutter: clamp(20px, 5vw, 96px);
+}
+html:root[data-palette].dark {
+  --background: var(--h) 48% 5%;
+  --foreground: var(--h) 36% 95%;
+  --card: var(--h) 33% 8%;
+  --secondary: var(--h) 27% 12%;
+  --border: var(--h) 19% 23%;
+  --muted-foreground: var(--h) 12% 73%;
+  --saffron: var(--h) 78% 66%;
+}
+html:root[data-palette="cobalt"] {
+  --h: 224;
+  --turn-color: 205deg;
+  --deep: #070f23;
+  --glint: #aabfff;
+  --saffron: 224 77% 43%;
+}
+html:root[data-palette="cobalt"].dark {
+  --saffron: 224 98% 78%;
+}
+html:root[data-palette="saffron"] {
+  --h: 29;
+  --turn-color: 0deg;
+  --deep: #17030f;
+  --glint: #ffc077;
+  --background: 38 100% 95%;
+  --saffron: 19 88% 36%;
+  --gold: 35 77% 31%;
+}
+html:root[data-palette="saffron"].dark {
+  --background: 326 60% 5%;
+  --saffron: 28 100% 65%;
+  --gold: 40 89% 68%;
+}
+html[data-palette] .interlace {
+  --paper: hsl(var(--background));
+  --type: hsl(var(--foreground));
+  --accent: var(--fire);
+}
+html[data-palette] .site-nav {
+  color: hsl(var(--foreground));
+}
+html:root[data-palette] .site-nav.solid-nav {
+  background: hsl(var(--background) / 0.94) !important;
+  border-bottom: var(--line);
+  backdrop-filter: blur(20px) !important;
+}
+html:root[data-palette] .site-nav.solid-nav > div:first-child > div {
+  height: clamp(64px, 5.8vw, 80px);
+}
+.palette {
+  position: relative;
+}
+.palette > button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 42px;
+  color: var(--fire);
+}
+.palette > div {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: hsl(var(--card));
+  border: var(--line);
+  box-shadow: 0 16px 38px #0002;
+  width: 180px;
+  padding: 6px;
+}
+.palette > div button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px;
+  text-transform: capitalize;
+}
+.palette i {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+.palette > div button:hover {
+  background: hsl(var(--secondary));
+}
+.palette > div svg {
+  margin-left: auto;
+}
+.silkLotus,
+.silkFlight,
+.flightLayer,
+.still,
+.stage canvas,
+.lab,
+.trace,
+.flight-map,
+.benchmarkArt {
+  filter: hue-rotate(var(--turn-color));
+  transition: filter 0.65s;
+}
+.opening .nightBackdrop,
+.opening .paperBackdrop {
+  background:
+    radial-gradient(
+      ellipse at 70% 48%,
+      hsl(var(--saffron) / 0.16),
+      transparent 65%
+    ),
+    hsl(var(--background));
+}
+.opening #featured h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+}
+.opening #featured .filmNav button:after,
+.reading-line {
+  background: var(--fire);
+}
+.folio {
+  width: min(1520px, 100% - 2 * var(--gutter));
+  margin: auto;
+  padding-block: clamp(52px, 6.5vw, 120px);
+}
+.spread,
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 0.89fr) minmax(0, 1.11fr);
+  gap: 6%;
+  align-items: center;
+}
+.folio > *,
+.showcase > * {
+  min-width: 0;
+}
+.folio :is(h1, h2),
+main .chapter h2.font-serif,
+.bio h1.font-serif {
+  font: 500 clamp(44px, 6.45vw, 110px)/1.01 var(--font-inter);
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.folio em,
+.bio h1 span.italic {
+  font: italic 400 1em/1.05 var(--font-serif);
+  color: var(--fire);
+  letter-spacing: -0.066em;
+}
+.folio .eyebrow {
+  color: var(--fire);
+  margin-bottom: 1.35rem;
+}
+.folio.spread > div > p:not(.eyebrow),
+.notes p:not(.eyebrow),
+.collection header > p {
+  font-size: clamp(17px, 1.4vw, 22px);
+  line-height: 1.52;
+  letter-spacing: -0.025em;
+  color: hsl(var(--muted-foreground));
+  max-width: 46ch;
+  margin-top: 1.6rem;
+}
+.jump {
+  display: inline-flex;
+  gap: 18px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid currentColor;
+  margin-top: 1.7rem;
+  font-size: clamp(16px, 1.35vw, 21px);
+  letter-spacing: -0.03em;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.jump svg,
+.directory svg,
+.archive svg {
+  transition: transform 0.35s;
+}
+.jump:hover,
+.directory a:hover,
+.archive a:hover,
+.direct a:hover {
+  color: var(--fire);
+}
+.jump:hover svg,
+.directory a:hover svg,
+.archive a:hover svg {
+  transform: translate(3px, -3px);
+}
+.objectView {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    hsl(var(--h) 48% 20%),
+    var(--deep) 75%
+  );
+  color: white;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.objectView .stageShell,
+.objectView .stage {
+  background: none;
+  aspect-ratio: auto;
+}
+.objectView .stageShell {
+  aspect-ratio: 1.14;
+  min-height: 360px;
+}
+.objectView .stage {
+  height: 100%;
+}
+.objectView .stageShell .fallback {
+  height: 100%;
+  background: none;
+  object-fit: contain;
+}
+.stage canvas {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.stage canvas:active {
+  cursor: grabbing;
+}
+.stage canvas:focus-visible {
+  outline-offset: -4px;
+}
+.objectView .stage canvas {
+  height: calc(100% - 85px);
+  margin-top: 24px;
+}
+.objectView .stage figcaption {
+  bottom: 0;
+  left: 0;
+  right: 60px;
+  font-size: clamp(12px, 1vw, 15px);
+  padding: 16px 22px;
+  color: #f3f8f8db;
+  line-height: 1.32;
+}
+.objectView .tools {
+  bottom: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  background: #fff1;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+}
+.dragCue {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  position: absolute;
+  top: 16px;
+  left: 22px;
+  pointer-events: none;
+  font-size: 12px;
+  color: #fffc;
+}
+.objectView:not(:has(canvas)) .dragCue {
+  display: none;
+}
+.collection,
+.mapSpread,
+.career,
+.directory,
+.chapter {
+  border-top: var(--line);
+}
+.collection > header,
+.archive > div,
+.archive button,
+.cycle,
+.direct > div {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.collection > header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: clamp(30px, 4vw, 65px);
+}
+.collection > header .jump {
+  margin: 0;
+}
+.showcase {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+}
+.notes h3 {
+  font: 400 clamp(38px, 4vw, 70px)/1.1 var(--font-serif);
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+.cycle {
+  margin-top: 2rem;
+}
+.cycle button {
+  border: var(--line);
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.cycle button:hover {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+.archive {
+  margin-top: clamp(32px, 4vw, 70px);
+}
+.archive > div,
+.role,
+.directory a {
+  border-top: var(--line);
+}
+.archive button {
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+  justify-content: space-between;
+  padding-block: 1.35rem;
+}
+.archive button span,
+.role h3 {
+  font-size: clamp(23px, 2.35vw, 40px);
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.048em;
+}
+.archive a {
+  padding: 13px;
+}
+.archive small,
+.directory small {
+  color: hsl(var(--muted-foreground));
+  font-size: clamp(14px, 1.15vw, 18px);
+}
+.archive > div {
+  transition:
+    padding 0.45s ease,
+    background-color 0.4s;
+}
+.archive > div:is(.active, :hover) {
+  padding-inline: 2%;
+  color: var(--fire);
+  background: hsl(var(--secondary));
+}
+.impact {
+  background: hsl(var(--secondary));
+}
+.impact .spread {
+  grid-template-columns: 1.1fr 0.9fr;
+}
+.impact h2 {
+  font: 400 clamp(90px, 12vw, 198px)/1 var(--font-serif);
+  letter-spacing: -0.065em;
+}
+.impact em {
+  display: block;
+  font-size: 0.43em;
+}
+.impact figcaption {
+  font-size: 14px;
+  margin-top: 12px;
+}
+.impact img {
+  width: 100%;
+  aspect-ratio: 1.22;
+  object-fit: cover;
+}
+.directory a {
+  display: grid;
+  grid-template-columns: 1fr 39% auto;
+  align-items: center;
+  padding: 2vw 0;
+  gap: 1rem;
+}
+.directory a span {
+  font: 400 clamp(32px, 5.4vw, 86px)/1.18 var(--font-serif);
+  letter-spacing: -0.05em;
+}
+.directory svg {
+  width: clamp(28px, 4vw, 70px);
+  height: auto;
+}
+.direct > div {
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+.direct .jump {
+  display: flex;
+  width: fit-content;
+  gap: 6px;
+}
+.direct svg {
+  flex-shrink: 0;
+}
+.role {
+  padding-block: 2.6rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 6%;
+}
+.role > p {
+  margin: 0;
+  font-size: clamp(16px, 1.3vw, 22px);
+  grid-column: 2;
+}
+.role h3 {
+  margin-block: 10px;
+}
+.career > h2 {
+  margin-bottom: 4vw;
+}
+.caseHead {
+  padding-block: clamp(32px, 4vw, 70px);
+}
+main .caseHead h1.font-serif {
+  font: 500 clamp(44px, 5.6vw, 96px)/1.01 var(--font-inter);
+  letter-spacing: -0.065em;
+}
+main .studyHead h1.font-serif {
+  font: 400 clamp(32px, 3.5vw, 62px)/1.09 var(--font-serif);
+  letter-spacing: -0.048em;
+}
+main .chapter h2.font-serif {
+  font-size: clamp(33px, 4vw, 62px);
+}
+main .chapter > div {
+  max-width: 1230px;
+}
+.chapter > div > header {
+  max-width: 960px;
+}
+main .chapter:nth-of-type(even) {
+  background: hsl(var(--card));
+}
+main .chapter .prose-editorial {
+  margin-inline: auto;
+  max-width: 72ch;
+}
+main .chapter .sheet,
+main .sheet {
+  background: hsl(var(--secondary));
+  border: none;
+  border-radius: 3px;
+}
+main .chapter .eyebrow {
+  color: var(--fire);
+}
+main .btn {
+  border-radius: 40px;
+}
+html:root[data-palette] main :is(.glass-panel, .glass-media) {
+  background: hsl(var(--card)) !important;
+  border: var(--line) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+html:root[data-palette] main .bio .glass-media {
+  padding: 0;
+  max-width: 480px;
+  transform: rotate(2.5deg);
+  box-shadow: -20px 20px hsl(var(--secondary)) !important;
+}
+.bio img {
+  border-radius: 0;
+}
+.bio > div {
+  padding: 0;
+  max-width: none;
+}
+.bio .relative:has(.glass-media) {
+  perspective: 900px;
+}
+html:root[data-palette] main .bio .glass-media:hover {
+  transform: rotate(0);
+}
+html:root[data-palette] .text-gradient-theme {
+  background: none !important;
+  -webkit-text-fill-color: var(--fire) !important;
+  color: var(--fire) !important;
+}
+main .zari-edge:before,
+footer.zari-edge:before {
+  background: repeating-linear-gradient(
+    120deg,
+    var(--fire) 0 1px,
+    transparent 1px 5px
+  );
+  height: 4px;
+  opacity: 0.55;
+}
+footer.zari-edge {
+  padding-block: 5vw;
+}
+footer.zari-edge > div,
+footer.zari-edge > p {
+  max-width: 1480px;
+  padding-inline: var(--gutter);
+}
+footer.zari-edge nav ul {
+  font-size: clamp(16px, 1.55vw, 24px);
+}
+footer .signature {
+  width: 105px;
+}
+@media (max-width: 930px) {
+  .spread,
+  .showcase,
+  .impact .spread,
+  .role {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .role > p {
+    grid-column: auto;
+  }
+  .role {
+    gap: 14px;
+  }
+  .objectView .stageShell {
+    aspect-ratio: 1.45;
+  }
+  .notes {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .cycle {
+    margin: 0 0 20px;
+  }
+  .archive small,
+  .directory small,
+  .collection header > p {
+    display: none;
+  }
+  .directory a {
+    grid-template-columns: 1fr auto;
+    padding: 19px 0;
+  }
+  .folio.spread > div > p:not(.eyebrow),
+  .notes p:not(.eyebrow) {
+    max-width: 65ch;
+  }
+}
+@media (max-width: 650px) {
+  .site-nav.interlaceNav .contactJump {
+    display: none;
+  }
+  .interlaceNav .palette > div {
+    right: -40px;
+  }
+  .interlaceNav .palette + button.glass {
+    padding: 4px;
+  }
+  .interlaceNav .palette > button {
+    width: 32px;
+  }
+  .folio :is(h1, h2) {
+    font-size: clamp(40px, 11vw, 66px);
+  }
+  .impact h2 {
+    font-size: 28vw;
+  }
+  .objectView .stageShell {
+    aspect-ratio: 1;
+    min-height: 328px;
+  }
+  .objectView .stage canvas {
+    height: calc(100% - 106px);
+    margin-top: 33px;
+  }
+  .objectView .stage figcaption {
+    padding: 12px 14px;
+  }
+  .dragCue {
+    top: 12px;
+    left: 14px;
+  }
+  .archive button span {
+    font-size: clamp(18px, 5.3vw, 27px);
+  }
+  .archive a {
+    padding: 9px;
+  }
+  .caseHead h1.font-serif {
+    font-size: clamp(36px, 10vw, 58px);
+  }
+  .folio {
+    padding-block: 40px;
+  }
+  footer.zari-edge {
+    padding-block: 42px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+  @keyframes develop {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+  .notes > div:first-child,
+  .spread > div:first-child,
+  .caseHead > div > div:first-child,
+  .collection > header {
+    animation: unfold 0.7s cubic-bezier(0.17, 0.7, 0.15, 1) both;
+  }
+  .objectView canvas {
+    animation: develop 0.85s cubic-bezier(0.17, 0.7, 0.15, 1) both;
+  }
+  @supports (animation-timeline: view()) {
+    .impact figure,
+    .directory a,
+    .archive > div,
+    .chapter > div > header,
+    .career > h2 {
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .impact figure {
+      overflow: hidden;
+    }
+    .impact img {
+      animation: develop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+  }
+}
+.stage .inspect {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  line-height: 1.2;
+  font-size: 13px;
+  border: 1px solid #ffffff70;
+  padding: 8px 12px;
+  border-radius: 26px;
+  background: #03081070;
+}
+.stage .inspect:is(:hover, [aria-pressed="true"]) {
+  background: var(--glint);
+  color: #061212;
+}
+.objectView:has(.inspect) canvas {
+  margin-top: 45px;
+  height: calc(100% - 108px);
+}
+.showcase {
+  scroll-margin-top: 82px;
+}
+main .caseHead #highlights {
+  font: 400 clamp(30px, 3vw, 48px)/1.16 var(--font-serif);
+  letter-spacing: -0.045em;
+  text-transform: none;
+  color: inherit;
+}
+@media (min-width: 931px) {
+  .collection {
+    padding-top: clamp(40px, 4.6vw, 84px);
+  }
+  .collection > header {
+    margin-bottom: 3.4vw;
+  }
+  .collection .stageShell {
+    aspect-ratio: 1.3;
+    max-height: 62svh;
+  }
+}
+.voices,
+.honorList {
+  border-top: var(--line);
+}
+.voicesGrid {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 6%;
+  margin-top: 5vw;
+}
+.voices button {
+  width: 100%;
+  text-align: left;
+  padding: 22px 0;
+  border-top: var(--line);
+  font-size: clamp(17px, 1.5vw, 26px);
+  letter-spacing: -0.04em;
+}
+.voices button[aria-pressed="true"],
+.voices button:hover,
+.voices svg {
+  color: var(--fire);
+}
+.voices button[aria-pressed="true"] {
+  border-color: currentColor;
+}
+.voices blockquote {
+  font: 400 clamp(23px, 2.55vw, 40px)/1.28 var(--font-serif);
+  letter-spacing: -0.032em;
+  margin-block: 1rem 2rem;
+}
+.voices figcaption {
+  color: hsl(var(--muted-foreground));
+}
+.honorList > div {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 6%;
+  align-items: start;
+  max-width: none;
+  padding: 0;
+}
+.honorList > div > div:first-child {
+  position: sticky;
+  top: 115px;
+}
+main .honorList h2.font-serif {
+  font-size: clamp(32px, 3.6vw, 66px);
+  line-height: 1.06;
+}
+.awards article {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  align-items: center;
+  margin-bottom: 1.3rem;
+}
+.awards article > div:first-child {
+  height: 100%;
+  width: 100%;
+  aspect-ratio: auto;
+  min-height: 200px;
+}
+.awards img {
+  position: absolute;
+  inset: 0;
+}
+.awards .btn {
+  font-size: 14px;
+}
+.awards h3 {
+  letter-spacing: -0.035em;
+}
+@media (max-width: 960px) {
+  .honorList > div,
+  .voicesGrid {
+    display: block;
+  }
+  .honorList > div > div:first-child {
+    position: static;
+  }
+  .voicesGrid figure {
+    margin-top: 32px;
+  }
+}
+@media (max-width: 620px) {
+  .awards article {
+    display: block;
+  }
+  .awards article > div:first-child {
+    aspect-ratio: 1.45;
+  }
+  .stage .inspect {
+    font-size: 12px;
+    right: 9px;
+    top: 8px;
+    padding: 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .voices figure {
+    animation: unfold 0.5s both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage canvas,
+  .flightLayer,
+  .silkLotus,
+  .silkFlight,
+  .archive > div {
+    transition: none;
+  }
+}
+.stageShell .fallback {
+  filter: hue-rotate(var(--turn-color));
+  background: transparent;
+}

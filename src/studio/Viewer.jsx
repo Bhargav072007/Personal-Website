@@ -1,11 +1,20 @@
+import { studio } from "./flightSequence";
 import { loadAircraft } from "./Cinema";
 import { useState, useEffect, useRef } from "react";
 import * as T from "three";
 import { createModel } from "./models";
 import { Pause, Play } from "lucide-react";
 const captions = {
+  benchmark:
+    "256 encounters. Short columns mark 13 near misses, tall columns mark 5 losses of separation.",
+  verres: "How VerRes traces a claim through a citation to the source passage.",
+  lotus: "A woven study of the Arogí flower.",
+  medal: "A radial weave around a chakra.",
+  armillary: "A kinetic study of intersecting orbits.",
+  knot: "A trefoil drawn with continuous filaments.",
   research: "Airbus A350 in flight",
-  flood: "Three optical modes and two sets of three couplers. Light pulses illustrate the paths.",
+  flood:
+    "Three optical modes and two sets of three couplers. Light pulses illustrate the paths.",
   setmind: "Two audio signals moving in and out of phase.",
   crishirt: "A woven border following a moving fabric surface.",
   aviationai:
@@ -14,6 +23,14 @@ const captions = {
 export default function Viewer({ project }) {
   const ref = useRef(null),
     api = useRef(null);
+  const [focused, focus] = useState(false);
+  const detail = useRef(false);
+  const action =
+    project.id === "benchmark"
+      ? "Isolate failures"
+      : project.id === "verres"
+        ? "Stack pages"
+        : null;
   const [failed, fail] = useState(false);
   const [paused, set] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -34,7 +51,7 @@ export default function Viewer({ project }) {
     };
   }, [project]);
   useEffect(() => {
-    if (project.id === "research" && !template) return;
+    if (failed || (project.id === "research" && !template)) return;
     let renderer;
     const canvas = ref.current;
     try {
@@ -43,11 +60,27 @@ export default function Viewer({ project }) {
       fail(true);
       return;
     }
+    const onLoss = () => fail(true);
+    canvas.addEventListener("webglcontextlost", onLoss);
     const scene = new T.Scene(),
       cam = new T.PerspectiveCamera(38, 1, 0.1, 60);
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
     const { root, update } = createModel(project.id, template);
-    scene.add(root);
+    const pivot = new T.Group();
+    scene.add(pivot);
+    pivot.add(root);
+    if (
+      [
+        "verres",
+        "benchmark",
+        "lotus",
+        "knot",
+        "medal",
+        "armillary",
+        "research",
+      ].includes(project.id)
+    )
+      scene.environment = studio();
     const key = new T.DirectionalLight(0xfff5dd, 3.4),
       rim = new T.DirectionalLight(0xff812f, 5.2),
       edge = new T.DirectionalLight(0x91cbff, 3);
@@ -62,7 +95,56 @@ export default function Viewer({ project }) {
       frame,
       visible = false,
       stop = paused;
+    let level = 0;
+    let yaw = 0,
+      pitch = 0,
+      tx = 0,
+      ty = 0,
+      drag;
+    function rotate(x, y) {
+      tx += x;
+      ty = Math.min(1.35, Math.max(-1.35, ty + y));
+      if (stop) render();
+    }
+    function down(e) {
+      canvas.setPointerCapture(e.pointerId);
+      drag = [e.clientX, e.clientY];
+    }
+    function move(e) {
+      if (!drag) return;
+      rotate((e.clientX - drag[0]) * 0.012, (e.clientY - drag[1]) * 0.009);
+      drag = [e.clientX, e.clientY];
+    }
+    function up() {
+      drag = null;
+    }
+    function keydown(e) {
+      if (
+        !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home"].includes(
+          e.key,
+        )
+      )
+        return;
+      e.preventDefault();
+      if (e.key === "Home") {
+        tx = ty = 0;
+      }
+      rotate(
+        e.key === "ArrowLeft" ? -0.25 : e.key === "ArrowRight" ? 0.25 : 0,
+        e.key === "ArrowUp" ? -0.2 : e.key === "ArrowDown" ? 0.2 : 0,
+      );
+    }
+    const events = {
+      pointerdown: down,
+      pointermove: move,
+      lostpointercapture: up,
+      keydown,
+    };
+    for (const [k, f] of Object.entries(events)) canvas.addEventListener(k, f);
     function render() {
+      yaw += (tx - yaw) * (stop ? 1 : 0.15);
+      pitch += (ty - pitch) * (stop ? 1 : 0.15);
+      pivot.rotation.set(pitch, yaw, 0, "YXZ");
       const rect = canvas.getBoundingClientRect();
       const offset = stop
         ? 0
@@ -73,13 +155,16 @@ export default function Viewer({ project }) {
               (rect.top + rect.height / 2 - innerHeight / 2) / innerHeight,
             ),
           );
-      update(time, offset);
+      level += ((detail.current ? 1 : 0) - level) * (stop ? 1 : 0.115);
+      update(time, offset, level);
       cam.position.set(
         offset * 0.85,
         0.18 + offset,
         ["research", "flood"].includes(project.id)
           ? Math.max(5.75, 8.95 / cam.aspect)
-          : 5.6,
+          : project.id === "benchmark"
+            ? Math.max(5.9, 7.2 / cam.aspect)
+            : Math.max(5.6, 5.6 / cam.aspect),
       );
       cam.lookAt(0, 0, 0);
       renderer.render(scene, cam);
@@ -130,18 +215,49 @@ export default function Viewer({ project }) {
           o.material.dispose();
         }
       });
+      for (const [k, f] of Object.entries(events))
+        canvas.removeEventListener(k, f);
+      scene.environment?.dispose();
+      canvas.removeEventListener("webglcontextlost", onLoss);
       renderer.dispose();
       api.current = null;
     };
-  }, [project, template]);
-  useEffect(() => api.current?.(paused), [paused]);
+  }, [project, template, failed]);
+  useEffect(() => {
+    detail.current = focused;
+    api.current?.(paused);
+  }, [paused, focused, template]);
   if (failed)
     return (
-      <img className="fallback" src={project.gallery[0]} alt={project.title} />
+      <img
+        className="fallback"
+        src={project.gallery[0]}
+        alt={captions[project.id]}
+      />
     );
   return (
     <figure className="stage">
-      <canvas ref={ref} aria-label={captions[project.id]} />
+      <canvas
+        ref={ref}
+        tabIndex={0}
+        aria-label={
+          captions[project.id] +
+          " Drag or use arrow keys to rotate. Home resets the view."
+        }
+      />
+      {action && (
+        <button
+          className="inspect"
+          aria-pressed={focused}
+          onClick={() => focus(!focused)}
+        >
+          {focused
+            ? project.id === "benchmark"
+              ? "All encounters"
+              : "Separate pages"
+            : action}
+        </button>
+      )}
       <button
         className="tools"
         onClick={() => set(!paused)}
@@ -149,7 +265,11 @@ export default function Viewer({ project }) {
       >
         {paused ? <Play /> : <Pause />}
       </button>
-      <figcaption>{captions[project.id]}</figcaption>
+      <figcaption>
+        {project.id === "benchmark" && focused
+          ? "18 failures isolated. 13 near misses and 5 losses of separation."
+          : captions[project.id]}
+      </figcaption>
     </figure>
   );
 }
