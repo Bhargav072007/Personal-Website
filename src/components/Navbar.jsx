@@ -63,7 +63,7 @@ export default function Navbar() {
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className={`glass-nav site-nav interlaceNav fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`site-nav interlaceNav fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled || mobileOpen || location.pathname !== "/"
           ? "solid-nav"
           : "clear-nav"
@@ -101,7 +101,10 @@ export default function Navbar() {
           </Link>
 
           <div className="flex items-center gap-2">
-            <ThemeToggle />
+            <ThemeToggle
+              onOpen={() => setMobileOpen(false)}
+              menuOpen={mobileOpen}
+            />
 
             <Link to="/contact" className="contactJump">
               Contact <ArrowUpRight />

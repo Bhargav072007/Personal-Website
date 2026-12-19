@@ -62,21 +62,32 @@ export function objectModel(id, root) {
       0,
       -0.47,
     );
-    let last = -1;
+    let last = -1,
+      previous = 0;
     return {
       root,
-      update(t, offset, levelMix) {
+      update(t, offset, levelMix, sweep = 0) {
         root.rotation.set(
           0.53 + 0.045 * sin(0.4 * t),
           -0.72 + 0.22 * sin(0.27 * t),
           0,
         );
-        if (Math.abs(last - levelMix) < 0.0001) return;
+        if (
+          Math.abs(last - levelMix) < 0.0001 &&
+          Math.abs(previous - sweep) < 0.0001
+        )
+          return;
+        previous = sweep;
         last = levelMix;
         grid.forEach(({ level }, i) => {
           const x = i % 16,
             z = i >> 4;
-          const h = [0.115 * (1 - levelMix), 0.59, 1.15][level];
+          const reveal = T.MathUtils.smoothstep(
+            1 - Math.abs(sweep),
+            (sweep > 0 ? x + z : 30 - x - z) / 55,
+            0.98,
+          );
+          const h = [0.115 * (1 - levelMix), 0.59, 1.15][level] * reveal;
           cells.setMatrixAt(
             i,
             m
@@ -128,13 +139,15 @@ export function objectModel(id, root) {
       add(scanner, new T.BoxGeometry(1.86, 0.055, 0.025), glow, 0, 0, z);
     return {
       root,
-      update(t, offset, stack) {
+      update(t, offset, stack, sweep = 0) {
         root.rotation.set(
           0.56 + 0.08 * sin(t * 0.45),
           -0.63 + 0.15 * cos(0.42 * t),
           -0.09,
         );
+        stack = Math.max(stack, Math.abs(sweep));
         pages.forEach((p, i) => {
+          p.position.x = (i - 1) * sweep * 0.34;
           p.position.y =
             (i - 1) * (0.11 + (1 - stack) * (0.72 + 0.135 * sin(t * 0.86)));
           p.rotation.y = (i - 1) * 0.064 * cos(0.86 * t);

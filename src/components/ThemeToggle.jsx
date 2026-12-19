@@ -9,12 +9,15 @@ try {
 } catch {
   html.dataset.palette = "turquoise";
 }
-export default function ThemeToggle() {
+export default function ThemeToggle({ onOpen, menuOpen }) {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === "dark";
   const [palette, set] = useState(html.dataset.palette);
   const [open, toggle] = useState(false);
   const box = useRef(null);
+  useEffect(() => {
+    if (menuOpen) toggle(false);
+  }, [menuOpen]);
   useEffect(() => {
     if (!open) return;
     function close(e) {
@@ -37,6 +40,12 @@ export default function ThemeToggle() {
   }, [open]);
   function choose(name) {
     html.dataset.palette = name;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute(
+        "content",
+        getComputedStyle(document.body).backgroundColor,
+      );
     set(name);
     toggle(false);
     box.current.querySelector("button").focus();
@@ -52,13 +61,17 @@ export default function ThemeToggle() {
         <button
           aria-label={"Color palette, " + palette}
           title="Color palette"
+          aria-controls={open ? "palette-panel" : undefined}
           aria-expanded={open}
-          onClick={() => toggle(!open)}
+          onClick={() => {
+            if (!open) onOpen();
+            toggle(!open);
+          }}
         >
           <Palette size={21} />
         </button>
         {open && (
-          <div role="group" aria-label="Color palette">
+          <div id="palette-panel" role="group" aria-label="Color palette">
             {Object.entries(options).map(([name, color]) => (
               <button
                 key={name}
@@ -78,7 +91,7 @@ export default function ThemeToggle() {
         onClick={toggleTheme}
         aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
         title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-        className="glass glass-interactive p-2 rounded-full text-muted-foreground hover:text-foreground transition-colors duration-200"
+        className="modeButton"
       >
         {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
       </button>

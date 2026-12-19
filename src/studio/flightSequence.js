@@ -73,6 +73,8 @@ export function startSequence(canvas, prefs, template, ready, fallback) {
     clock = 0,
     target = 0,
     progress = 0,
+    leaving = 0,
+    bank = 0,
     w = 1,
     h = 1,
     small = false,
@@ -84,6 +86,7 @@ export function startSequence(canvas, prefs, template, ready, fallback) {
     target = clamp(
       1 - rect.top / Math.min(innerHeight, rect.width * (small ? 1.23 : 0.57)),
     );
+    leaving = clamp(-rect.top / Math.max(rect.height * 0.85, 1));
     if (prefs.current.tab && target < 1 && !prefs.current.paused) sync();
   };
   function render(now) {
@@ -122,17 +125,19 @@ export function startSequence(canvas, prefs, template, ready, fallback) {
       cam.aspect = w / height;
       cam.position.set(0, 0, small ? 8.45 : 7.67);
       cam.updateProjectionMatrix();
-      const scale = 0.89;
+      if (!paused) bank += (leaving - bank) * (1 - exp(-dt * 10));
+      const exit = bank * bank * (3 - 2 * bank);
+      const scale = 0.89 * (1 - 0.42 * exit);
       mount.scale.setScalar(scale * (0.99 + 0.045 * ease));
       mount.position.set(
-        (small ? 0.01 : 0.205) + 0.03 * (1 - ease),
+        (small ? 0.01 : 0.205) + 0.03 * (1 - ease) + 0.46 * exit,
         -0.02 + 0.03 * sin(clock * 0.58) - 0.025 * ease,
         0,
       );
       mount.rotation.set(
         0.116 + 0.014 * (1 - ease) + 0.018 * sin(clock * 0.39),
-        -0.82 + 0.096 * ease + 0.032 * sin(clock * 0.3),
-        0.112 + 0.03 * (1 - ease) + 0.03 * cos(clock * 0.45),
+        -0.82 + 0.65 * exit + 0.096 * ease + 0.032 * sin(clock * 0.3),
+        0.112 - 0.62 * exit + 0.03 * (1 - ease) + 0.03 * cos(clock * 0.45),
         "ZXY",
       );
 

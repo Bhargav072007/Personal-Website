@@ -25,7 +25,7 @@ const films = [
   {
     id: "flood",
     path: "/research/photonic-flood-prediction",
-    gallery: ["/assets/stills/flood.jpg"],
+    gallery: ["/assets/stills/flood.png"],
     label: "Photonics",
     tag: "Flood intelligence",
     title: (
@@ -41,7 +41,7 @@ const films = [
   {
     id: "setmind",
     path: "/creations/setmind",
-    gallery: ["/assets/stills/setmind.jpg"],
+    gallery: ["/assets/stills/setmind.png"],
     label: "Sound",
     tag: "SETMIND",
     title: (

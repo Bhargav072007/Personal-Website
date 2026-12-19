@@ -141,10 +141,12 @@ export default function Viewer({ project }) {
       keydown,
     };
     for (const [k, f] of Object.entries(events)) canvas.addEventListener(k, f);
+    const embedded = !!canvas.closest(".objectView");
+    let sweep = 0;
     function render() {
       yaw += (tx - yaw) * (stop ? 1 : 0.15);
       pitch += (ty - pitch) * (stop ? 1 : 0.15);
-      pivot.rotation.set(pitch, yaw, 0, "YXZ");
+
       const rect = canvas.getBoundingClientRect();
       const offset = stop
         ? 0
@@ -156,7 +158,27 @@ export default function Viewer({ project }) {
             ),
           );
       level += ((detail.current ? 1 : 0) - level) * (stop ? 1 : 0.115);
-      update(time, offset, level);
+      // Both directions use the same camera path. Stay still near the reading position.
+      const travel = embedded
+        ? Math.sign(offset) *
+          T.MathUtils.smoothstep(Math.abs(offset), 0.105, 0.67)
+        : 0;
+      sweep += (travel - sweep) * (stop ? 1 : 0.16);
+      const turn = project.id === "research" ? -0.5 : 0.95;
+      pivot.rotation.set(
+        pitch + 0.24 * sweep,
+        yaw + turn * sweep,
+        -0.24 * sweep,
+        "YXZ",
+      );
+      pivot.scale.setScalar(1 - 0.33 * Math.abs(sweep));
+      pivot.position.set(0.51 * sweep, 0.18 * sweep, 0);
+      update(
+        time,
+        offset,
+        level,
+        detail.current && project.id === "benchmark" ? 0 : sweep,
+      );
       cam.position.set(
         offset * 0.85,
         0.18 + offset,
@@ -169,6 +191,23 @@ export default function Viewer({ project }) {
       cam.lookAt(0, 0, 0);
       renderer.render(scene, cam);
     }
+    // Additive line work needs a dark ink when the page is light.
+    const inks = [];
+    root.traverse((o) => {
+      if (o.material?.blending === T.AdditiveBlending) inks.push(o.material);
+    });
+    function recolor() {
+      const light = !document.documentElement.classList.contains("dark");
+      for (const ink of inks)
+        ink.blending = light ? T.NormalBlending : T.AdditiveBlending;
+      if (visible) render();
+    }
+    const themeObserver = new MutationObserver(recolor);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-brand-theme"],
+    });
+    recolor();
     function loop(now) {
       if (now - last > 0) {
         time += Math.min(now - last, 60) * 0.001;
@@ -204,6 +243,7 @@ export default function Viewer({ project }) {
     size.observe(canvas);
     observer.observe(canvas);
     return () => {
+      themeObserver.disconnect();
       observer.disconnect();
       size.disconnect();
       cancelAnimationFrame(frame);
