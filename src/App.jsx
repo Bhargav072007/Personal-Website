@@ -1,7 +1,7 @@
 import {MotionConfig} from "framer-motion";
 import { Toaster } from "@/components/ui/toaster";
 import { Suspense, lazy, useEffect, useLayoutEffect } from "react";
-import { HashRouter as Router, Link, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
+import { HashRouter as Router, Link, Navigate, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects'; // Creations
@@ -39,7 +39,9 @@ const PortfolioRoutes = () => (
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<About />} />
       <Route path="/research" element={<Research />} />
-      <Route path="/research/:slug" element={<ResearchStudy />} />
+      <Route path="/research/rare-event-ranking" element={<ResearchStudy />} />
+      <Route path="/research/photonic-flood-prediction" element={<Navigate replace to="/research#photonics" />} />
+      <Route path="/research/quantum-assisted-assurance" element={<Navigate replace to="/research#proposal" />} />
       <Route path="/creations" element={<Projects />} />
       <Route path="/creations/:slug" element={<ProjectDetail />} />
       <Route path="/honors" element={<Honors />} />

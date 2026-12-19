@@ -73,10 +73,13 @@ check("three recommendations kept verbatim", () => {
 
 check("all routes registered, including Research and deep links", () => {
   const app = src["src/App.jsx"];
-  for (const r of ["/", "/about", "/research", "/research/:slug", "/creations", "/creations/:slug", "/honors", "/experience", "/contact"]) {
+  for (const r of ["/", "/about", "/research", "/research/rare-event-ranking", "/creations", "/creations/:slug", "/honors", "/experience", "/contact"]) {
     assert(app.includes(`path="${r}"`), r);
   }
   assert(app.includes("HashRouter"));
+  assert.equal((app.match(/element=\{<ResearchStudy /g) || []).length, 1);
+  assert(app.includes('replace to="/research#photonics"'));
+  assert(app.includes('replace to="/research#proposal"'));
 });
 
 check("Smart Venue / SmartEvent removed from code and public assets", () => {

@@ -33,7 +33,7 @@ export function ResearchPreview() {
       <p className="mt-4 text-xs text-muted-foreground">Three separate protocols, each with its own budget. Mean ± population SD over 10 seeds or splits.</p>
       <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
         <More to="/research/rare-event-ranking">Read the study and explore the benchmark</More>
-        <More to="/research/photonic-flood-prediction">Photonic flood prediction</More>
+        <More to="/research#photonics">Photonic flood prediction</More>
         <More to="/research">All research</More>
       </div>
     </Section>

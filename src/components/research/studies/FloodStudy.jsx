@@ -5,7 +5,7 @@ import { FLOOD } from "@/data/research";
 export default function FloodStudy() {
   return (
     <>
-      <Section id="overview" eyebrow="Summary" title="Can a photonic layer earn its place in a flood model?" width="max-w-5xl">
+      <Section id="photonics-overview" eyebrow="Summary" title="Can a photonic layer earn its place in a flood model?" width="max-w-5xl">
         <div className="prose-editorial">
           <p>
             During my internship on the CloudAngles quantum team I built a flood-risk workflow around Quandela's MerLin framework, which

@@ -70,7 +70,7 @@ const TIMELINE = [
     links: [
       {
         label: "Flood-prediction case study",
-        to: "/research/photonic-flood-prediction",
+        to: "/research#photonics",
       },
     ],
     color: "bg-cyan-500",

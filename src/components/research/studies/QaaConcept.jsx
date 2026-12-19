@@ -6,7 +6,7 @@ import { QAA } from "@/data/research";
 export default function QaaConcept() {
   return (
     <>
-      <Section id="overview" eyebrow={QAA.status} title="Where the research started" width="max-w-5xl">
+      <Section id="proposal-overview" eyebrow={QAA.status} title="Where the research started" width="max-w-5xl">
         <div className="prose-editorial">
           <p>{QAA.summary}</p>
           <p>

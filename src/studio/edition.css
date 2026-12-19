@@ -990,3 +990,41 @@ html:not(.dark)
     }
   }
 }
+.researchNotes {
+  border-block-start: var(--line);
+  scroll-margin-top: 90px;
+}
+.researchNotes:last-of-type {
+  border-block-end: var(--line);
+}
+.researchNotes summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 32px;
+  list-style: none;
+}
+.researchNotes summary::-webkit-details-marker {
+  display: none;
+}
+.researchNotes .noteTitle {
+  display: block;
+  font: 400 clamp(26px, 3vw, 48px)/1.15 var(--font-serif);
+  letter-spacing: -0.04em;
+  margin-top: 10px;
+}
+.researchNotes summary svg {
+  flex-shrink: 0;
+  color: var(--fire);
+}
+.researchNotes[open] summary svg {
+  transform: rotate(45deg);
+}
+.researchNotes summary:hover {
+  color: var(--fire);
+}
+.researchNotes .chapter h2.font-serif {
+  font-size: clamp(26px, 3vw, 42px);
+}

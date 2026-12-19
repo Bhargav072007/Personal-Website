@@ -31,7 +31,7 @@ export default function Home() {
             found almost every failure within 50 evaluations. The training
             labels explained the gain.
           </p>
-          <Jump to="/research">Explore the studies</Jump>
+          <Jump to="/research">Explore the research</Jump>
         </div>
         <ObjectView name="benchmark" />
       </section>

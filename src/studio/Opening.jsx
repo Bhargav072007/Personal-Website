@@ -24,7 +24,7 @@ const films = [
   },
   {
     id: "flood",
-    path: "/research/photonic-flood-prediction",
+    path: "/research#photonics",
     gallery: ["/assets/stills/flood.png"],
     label: "Photonics",
     tag: "Flood intelligence",

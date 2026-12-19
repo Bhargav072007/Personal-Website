@@ -1,6 +1,6 @@
 import { FLOOD, PAPER, QAA } from "./research.js";
 
-export const STUDIES = [
+const topics = [
   {
     slug: PAPER.slug,
     title: PAPER.title,
@@ -30,4 +30,4 @@ export const STUDIES = [
   },
 ];
 
-export const getStudy = (slug) => STUDIES.find((s) => s.slug === slug);
+export const [study, photonics, proposal] = topics;

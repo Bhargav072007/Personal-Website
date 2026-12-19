@@ -1,47 +1,22 @@
 import { ObjectView } from "@/studio/Edition";
-import { Suspense, lazy, useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import PageShell from "../components/shell/PageShell";
-import { getStudy } from "@/data/studies";
+import { study } from "@/data/studies";
 import { setPageMeta } from "@/lib/meta";
 
-const BODIES = {
-  "rare-event-ranking": lazy(
-    () => import("../components/research/studies/RareEventStudy"),
-  ),
-  "photonic-flood-prediction": lazy(
-    () => import("../components/research/studies/FloodStudy"),
-  ),
-  "quantum-assisted-assurance": lazy(
-    () => import("../components/research/studies/QaaConcept"),
-  ),
-};
+import RareEventStudy from "../components/research/studies/RareEventStudy";
 
 export default function ResearchStudy() {
-  const { slug } = useParams();
-  const study = getStudy(slug);
-  useEffect(() => {
-    if (study)
+  useEffect(
+    () =>
       setPageMeta(
         `${study.short} · Research · Bhargav Malluvajhula`,
         study.summary,
-      );
-  }, [study]);
-  const Body = BODIES[slug];
-
-  if (!study || !Body) {
-    return (
-      <PageShell>
-        <div className="mx-auto max-w-3xl px-6 py-32 text-center">
-          <h1 className="font-serif text-4xl">Study not found</h1>
-          <Link to="/research" className="btn btn-solid mt-8">
-            All research
-          </Link>
-        </div>
-      </PageShell>
-    );
-  }
+      ),
+    [],
+  );
 
   return (
     <PageShell>
@@ -51,7 +26,8 @@ export default function ResearchStudy() {
             to="/research"
             className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground"
           >
-            <ArrowLeft aria-hidden="true" className="h-4 w-4" /> All research
+            <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Research
+            overview
           </Link>
           <div className="mt-8 grid items-center gap-8 lg:grid-cols-2">
             <div className="min-w-0">
@@ -67,18 +43,10 @@ export default function ResearchStudy() {
                 {study.contributors}
               </p>
             </div>
-            <ObjectView name={slug} title={study.title} />
+            <ObjectView name={study.slug} title={study.title} />
           </div>
         </header>
-        <Suspense
-          fallback={
-            <p className="mx-auto max-w-5xl px-6 py-16 text-muted-foreground">
-              Loading study…
-            </p>
-          }
-        >
-          <Body />
-        </Suspense>
+        <RareEventStudy />
       </article>
     </PageShell>
   );
