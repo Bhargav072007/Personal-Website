@@ -15,7 +15,7 @@ const AFFILIATIONS = [
     logo: "/assets/base44/b0e3ee36b_Penn-State-University-Logo-2015-present.png",
     logoDark: "/assets/base44/PennState-DarkMode.png",
   },
-  { name: "VerRes", logo: "/assets/projects/verres.png" },
+  { name: "VerRes", logo: "/assets/projects/verres.svg" },
 ];
 const LOOP = [...AFFILIATIONS, ...AFFILIATIONS];
 const ALL = [...LOOP, ...LOOP];

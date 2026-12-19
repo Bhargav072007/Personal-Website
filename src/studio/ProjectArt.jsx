@@ -6,7 +6,7 @@ export default function ProjectArt({ id }) {
       <div className="objectView proofStack">
         <article className="paper">
           <header>
-            <img src="/assets/projects/verres.png" alt="VerRes" />
+            <img src="/assets/projects/verres.svg" alt="VerRes" />
             <span>Sample report</span>
           </header>
           <strong>{VERRES_SAMPLE.title}</strong>
@@ -15,25 +15,20 @@ export default function ProjectArt({ id }) {
           </p>
           <blockquote>{item.reference}</blockquote>
         </article>
-        <a
-          href={VERRES_SAMPLE.reportUrl}
-          className="reviewSlip"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <img src="/assets/projects/verres-mark.png" alt="" />
-          <span>Supported {item.marker} ↗</span>
+        <aside className="reviewSlip">
+          <img src="/assets/projects/verres.svg" alt="" />
+          <span>Supported {item.marker}</span>
           <p>“{item.quote}”</p>
-        </a>
+        </aside>
       </div>
     );
   }
   const record = {
     setmind: ["projects/setmind.png", "SETMIND"],
     crishirt: ["projects/crishirt.png", "CriShirt"],
-    honors: [
-      "base44/db78ec032_image.png",
-      "Bhargav meeting President Droupadi Murmu",
+    lotus: [
+      "projects/arogi-silk.png",
+      "The Arogí Foundation emblem woven in saffron silk and gold",
     ],
   }[id];
   return (

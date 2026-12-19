@@ -50,10 +50,10 @@ function strands(root, count, samples, curve) {
     geo.attributes.color.needsUpdate = true;
   };
 }
-export function createModel(id, template, onReady) {
+export function createModel(id, template) {
   const root = new T.Group();
-  if (["benchmark", "lotus", "letter", "armillary"].includes(id))
-    return objectModel(id, root, onReady);
+  if (["benchmark", "honors", "letter", "armillary"].includes(id))
+    return objectModel(id, root);
   if (id === "research") return { root, update: flightFilm(root, template) };
   if (id === "flood") return { root, update: optics(root) };
   root.rotation.set(0.55, -0.26, 0.18);

@@ -14,7 +14,7 @@ export const PROJECTS = [
     year: "Fall 2026",
     description:
       "A pre-submission integrity check for research papers. It resolves every reference, compares metadata, retrieves the cited passage and links each finding to its evidence.",
-    image: "/assets/projects/verres.png",
+    image: "/assets/projects/verres.svg",
     imageAlt: "VerRes logo",
     team: "Bhargav Malluvajhula and Sachkirat Singh Pardesi",
     context: "HackPSU Fall 2026, Research Track. Also submitted to Build With AI: Basics and NextSpark Hacks.",

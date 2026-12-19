@@ -7,9 +7,9 @@ import { Pause, Play } from "lucide-react";
 const captions = {
   benchmark:
     "256 encounters. Short columns mark 13 near misses, tall columns mark 5 losses of separation.",
-  lotus: "A woven study of the Arogí flower.",
+  honors: "Gold trophy with three open stars on a stone plinth.",
   armillary: "A kinetic study of intersecting orbits.",
-  letter: "Folded paper airplane",
+  letter: "Open envelope with a signed card and fold lines",
   research: "Airbus A350 · Pencil study",
   flood:
     "Three optical modes and two sets of three couplers. Light pulses illustrate the paths.",
@@ -61,14 +61,12 @@ export default function Viewer({ project }) {
     const scene = new T.Scene(),
       cam = new T.PerspectiveCamera(38, 1, 0.1, 60);
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
-    const { root, update } = createModel(project.id, template, () => {
-      if (api.current && stop) render();
-    });
+    const { root, update } = createModel(project.id, template);
     const pivot = new T.Group();
     scene.add(pivot);
     pivot.add(root);
     if (
-      ["benchmark", "lotus", "letter", "armillary", "research"].includes(
+      ["benchmark", "honors", "letter", "armillary", "research"].includes(
         project.id,
       )
     )

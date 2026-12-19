@@ -87,7 +87,8 @@ a.editionLink {
   filter: url(#logo-ink) !important;
 }
 .affiliations-strip img[src*="verres"] {
-  border-radius: 14%;
+  border-radius: 0;
+  max-width: 72%;
   width: auto !important;
 }
 .affiliations-strip img[src*="arogi-new"] {

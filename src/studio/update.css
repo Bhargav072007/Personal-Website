@@ -66,42 +66,30 @@ html:root[data-palette="dusk"] {
 #linkedin h2 {
   margin: 0;
 }
-.cycle select {
-  min-width: 0;
-  max-width: calc(100% - 126px);
-  color: inherit;
-  background: transparent;
-  border-bottom: var(--line);
-  padding-block: 10px;
-  font: inherit;
-  font-size: 14px;
+.showcase .notes {
+  flex-direction: column;
 }
-.cycle option {
-  background: hsl(var(--background));
-}
-.cycle {
+.showcase .cycle {
   gap: 12px;
-}
-.caseLinks {
-  display: flex;
-  align-items: baseline;
   flex-wrap: wrap;
-  gap: 14px 20px;
-  margin-top: 26px;
+  margin: 26px 0 0;
 }
-.caseLinks a {
-  margin: 0;
-  display: inline-flex;
-  gap: 5px;
-  align-items: center;
-  font-size: 14px;
-}
-.caseLinks a:first-child {
-  font-size: 17px;
+.cycle .jump {
+  margin: 0 auto 0 0;
   color: var(--fire);
+  font-size: clamp(15px, 1.3vw, 21px);
 }
-.caseLinks a:hover {
-  color: var(--sun);
+@media (max-width: 420px) {
+  .showcase .cycle {
+    gap: 7px;
+  }
+  .cycle .jump {
+    gap: 5px;
+  }
+  .showcase .cycle button {
+    width: 38px;
+    height: 38px;
+  }
 }
 .proofStack {
   container-type: inline-size;
@@ -114,9 +102,9 @@ html:root[data-palette="dusk"] {
 .paper,
 .reviewSlip {
   position: absolute;
-  background: #fffdf8;
-  color: #22262e;
-  border: 1px solid #0001;
+  background: linear-gradient(128deg, #23333e, #10161f 85%);
+  color: #fff7e6;
+  border: 1px solid #7c98a873;
   box-shadow: 0 22px 55px #0003;
   border-radius: 2px;
   transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -132,10 +120,10 @@ html:root[data-palette="dusk"] {
     2.35cqw/1.45 Georgia,
     serif;
   box-shadow:
-    2px 3px #d3cfc5,
-    4px 6px white,
-    6px 8px #c9c6bd,
-    8px 10px #faf8f4,
+    2px 3px #687582,
+    4px 6px #192736,
+    6px 8px #5f7580,
+    8px 10px #0d1725,
     0 25px 60px #0004;
 }
 .paper header {
@@ -144,7 +132,7 @@ html:root[data-palette="dusk"] {
   justify-content: space-between;
   padding-bottom: 2.5cqw;
   margin-bottom: 3cqw;
-  border-bottom: 1px solid #b6b4ae;
+  border-bottom: 1px solid #84929a;
   font:
     600 1.8cqw Inter,
     sans-serif;
@@ -152,8 +140,7 @@ html:root[data-palette="dusk"] {
   letter-spacing: 0.1em;
 }
 .paper img {
-  width: 8cqw;
-  border-radius: 15%;
+  width: 11cqw;
 }
 .paper strong {
   display: block;
@@ -167,13 +154,13 @@ html:root[data-palette="dusk"] {
   margin: 3cqw 0;
 }
 .paper mark {
-  background: #ffddaf;
-  color: #34261f;
+  background: #7c391c;
+  color: #ffebc8;
 }
 .paper blockquote {
   font-size: 1.9cqw;
   width: 64%;
-  color: #555;
+  color: #bfcfdb;
 }
 .reviewSlip {
   width: 49%;
@@ -185,27 +172,27 @@ html:root[data-palette="dusk"] {
     sans-serif;
   transform: rotateY(-10deg) rotateZ(4deg);
   border-radius: 1cqw;
-  background: white;
+  background: linear-gradient(145deg, #263e4a, #101a29);
 }
 .reviewSlip img {
-  width: 9cqw;
-  height: 6cqw;
-  object-fit: cover;
-  object-position: 50% 24%;
+  width: 6cqw;
   float: left;
-  translate: -1cqw -1cqw;
+  margin-right: 1.6cqw;
+}
+.reviewSlip p {
+  padding-top: 1.45cqw;
 }
 .reviewSlip span {
   font-size: 2.2cqw;
   font-weight: 700;
-  color: #06705d;
+  color: #73eedc;
 }
 .reviewSlip p {
   clear: both;
   font:
     italic 2.45cqw/1.37 Georgia,
     serif;
-  color: #303748;
+  color: #eff6f9;
 }
 .proofStack:is(:hover, :focus-within) .paper {
   transform: rotateY(0deg) rotateZ(-2deg) translateY(-3%);
@@ -235,13 +222,19 @@ html:root[data-palette="dusk"] {
   object-fit: contain;
   box-shadow: none;
 }
-.projectPhoto.honors img {
+#community .projectPhoto.lotus img,
+.projectPhoto.lotus img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+  object-fit: contain;
   transform: none;
-  object-fit: cover;
-  object-position: 50% 39%;
-  aspect-ratio: 1.16;
+  box-shadow: none;
+  border-radius: 0;
+  mask-image: radial-gradient(ellipse 68% 75%, black 59%, transparent 97%);
 }
-.objectView:is(.art-benchmark, .art-lotus, .art-letter) :is(canvas, .fallback) {
+.objectView:is(.art-benchmark, .art-honors, .art-letter)
+  :is(canvas, .fallback) {
   filter: none !important;
 }
 .art-benchmark:before {
@@ -358,4 +351,16 @@ html:root:not(.dark) .objectView.art-benchmark :is(canvas, .fallback) {
   .showcase .proofStack {
     max-width: 720px;
   }
+}
+.art-honors:before,
+.art-letter:before {
+  background: radial-gradient(
+    ellipse closest-side,
+    hsl(var(--saffron) / 0.12),
+    transparent
+  );
+}
+.art-honors .stage canvas,
+.art-letter .stage canvas {
+  mask-image: linear-gradient(transparent, #000 3%, #000 97%, transparent);
 }

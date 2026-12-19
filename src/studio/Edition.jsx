@@ -11,7 +11,7 @@ const posters = {
   benchmark: "/assets/stills/benchmark.png",
   flood: "/assets/stills/flood.png",
   letter: "/assets/stills/letter.png",
-  lotus: "/assets/stills/lotus.png",
+  honors: "/assets/stills/honors.png",
   research: "/assets/stills/research.png",
 };
 const aliases = {
@@ -31,7 +31,7 @@ export function ObjectView({ name, title = "" }) {
     }),
     [name, id, title],
   );
-  if (["verres", "setmind", "crishirt", "honors"].includes(id))
+  if (["verres", "setmind", "crishirt", "lotus"].includes(id))
     return <ProjectArt key={id} id={id} />;
   return (
     <div className={"objectView art-" + id} key={id}>
