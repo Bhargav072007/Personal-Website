@@ -153,9 +153,80 @@ export function flightFilm(root, template) {
 }
 export function optics(root) {
   const chip = group(root),
-    plate = metal(0x153039, 0.63),
-    copper = metal(0xff9b4e, 0.64);
-  attach(chip, new T.BoxGeometry(5.6, 0.085, 3.2), plate, 0, -0.17, 0);
+    base = group(chip),
+    mesh = group(chip),
+    cover = group(chip);
+  chip.scale.setScalar(0.74);
+  const fine = new T.LineBasicMaterial({
+    color: 0xb2e6ff,
+    transparent: true,
+    opacity: 0.42,
+    depthWrite: false,
+  });
+  const ink = new T.LineBasicMaterial({
+    color: 0xffecda,
+    transparent: true,
+    opacity: 0.92,
+  });
+  const glass = new T.MeshBasicMaterial({
+    color: 0x141436,
+    transparent: true,
+    opacity: 0.67,
+    depthWrite: false,
+  });
+  const copper = new T.MeshBasicMaterial({ color: 0xff915f });
+  const phase = new T.MeshBasicMaterial({ color: 0x126481 });
+  root.userData.setLighting = (light) => {
+    fine.color.set(light ? 0x362454 : 0xb2e6ff);
+    ink.color.set(light ? 0x783151 : 0xffecda);
+    glass.opacity = light ? 0.45 : 0.67;
+    copper.color.set(light ? 0xb63219 : 0xff915f);
+  };
+  function lines(parent, points, material) {
+    const geometry = new T.BufferGeometry();
+    geometry.setAttribute("position", new T.Float32BufferAttribute(points, 3));
+    parent.add(new T.LineSegments(geometry, material));
+  }
+  function slab(parent, x, y, z, w, h, d, material) {
+    const shape = new T.BoxGeometry(w, h, d);
+    const part = attach(parent, shape, material, x, y, z);
+    part.add(new T.LineSegments(new T.EdgesGeometry(shape), ink));
+  }
+  // Datum plane and registration lines. Batch the hatching into one draw per plane.
+  slab(base, 0, 0, 0, 5.6, 0.09, 3.2, glass);
+  const grid = [],
+    ruler = [],
+    guides = [];
+  for (let i = -14; i <= 14; i++)
+    grid.push(i * 0.2, 0.05, -1.6, i * 0.2, 0.05, 1.6);
+  for (let i = -8; i <= 8; i++)
+    grid.push(-2.8, 0.05, i * 0.2, 2.8, 0.05, i * 0.2);
+  for (const s of [-1, 1]) {
+    ruler.push(
+      -3.1,
+      0,
+      s * 1.6,
+      3.1,
+      0,
+      s * 1.6,
+      s * 2.8,
+      0,
+      -1.95,
+      s * 2.8,
+      0,
+      1.95,
+    );
+    for (let i = -27; i <= 27; i++) {
+      ruler.push(i * 0.1, 0, s * 1.6, i * 0.1, 0, s * (i % 5 ? 1.67 : 1.77));
+      grid.push(i * 0.1 - 0.04, 0.06, 1.34 * s, i * 0.1 + 0.04, 0.06, 1.55 * s);
+    }
+    for (const z of [-1.6, 1.6])
+      for (let j = -12; j <= 12; j++)
+        guides.push(2.8 * s, j * 0.065, z, 2.8 * s, j * 0.065 + 0.032, z);
+  }
+  lines(base, grid, fine);
+  lines(cover, ruler, fine);
+  lines(chip, guides, ink);
   // Two trained 01/12/01 meshes, separated by the input phases.
   const couplers = [-2.33, -1.58, -0.83, 0.83, 1.58, 2.33];
   const pulses = [];
@@ -176,10 +247,18 @@ export function optics(root) {
       pts.push(new T.Vector3(x, 0.04, z));
     }
     const curve = new T.CatmullRomCurve3(pts);
-    attach(chip, new T.TubeGeometry(curve, 180, 0.054, 12, false), copper);
+    attach(
+      mesh,
+      new T.TubeGeometry(curve, 240, 0.035, 8, false),
+      lane === 1 ? new T.MeshBasicMaterial({ color: 0x38d6df }) : copper,
+    );
+    const trace = [];
+    for (let i = 1; i < pts.length; i++)
+      trace.push(pts[i - 1].x, 0, pts[i - 1].z, pts[i].x, 0, pts[i].z);
+    lines(cover, trace, ink);
     for (let i = 0; i < 4; i++) {
       const flash = bulb(
-        chip,
+        mesh,
         new T.MeshBasicMaterial({ color: lane === 1 ? 0x8aeaff : 0xfff5c6 }),
         0,
         0,
@@ -191,50 +270,28 @@ export function optics(root) {
       pulses.push([flash, curve, i / 4 + lane * 0.028]);
     }
   }
-  for (const z of [-0.94, 0]) {
-    attach(
-      chip,
-      new T.BoxGeometry(0.52, 0.13, 0.23),
-      metal(0x49c9da),
-      0,
-      0.035,
-      z,
-    );
-  }
-  for (let i = 0; i < couplers.length; i++) {
-    const x = couplers[i],
-      z = i % 3 === 1 ? 0.47 : -0.47;
-    attach(
-      chip,
-      new T.BoxGeometry(0.47, 0.17, 0.42),
-      metal(0xa7bdba),
-      x,
-      -0.035,
-      z,
-    );
-    for (let j = 0; j < 5; j++)
-      attach(
-        chip,
-        new T.BoxGeometry(0.019, 0.014, 0.34),
-        copper,
-        x + 0.075 * (j - 2),
-        0.062,
-        z,
+  for (const z of [-0.94, 0]) slab(mesh, 0, -0.015, z, 0.52, 0.09, 0.23, phase);
+  const hatching = [];
+  couplers.forEach((x, i) => {
+    const z = i % 3 === 1 ? 0.47 : -0.47;
+    slab(mesh, x, -0.075, z, 0.47, 0.15, 0.42, glass);
+    for (let j = -3; j <= 3; j++)
+      hatching.push(
+        x + j * 0.059 - 0.04,
+        0.005,
+        z - 0.2,
+        x + j * 0.059 + 0.04,
+        0.005,
+        z + 0.2,
       );
-  }
-  for (let i = 0; i < 54; i++)
-    for (const s of [-1, 1])
-      attach(
-        chip,
-        new T.BoxGeometry(0.038, 0.02, 0.21),
-        copper,
-        i * 0.1 - 2.65,
-        -0.118,
-        1.43 * s,
-      );
+  });
+  lines(mesh, hatching, ink);
   return (t, off) => {
+    const gap = 0.36 + 0.19 * Math.sin(t * 0.66) + 0.18 * Math.abs(off);
+    base.position.y = -gap;
+    cover.position.y = gap + 0.12;
     chip.rotation.set(
-      0.92 + 0.11 * sin(t * 0.38) + off * 0.3,
+      0.71 + 0.08 * sin(t * 0.38) + off * 0.3,
       -0.28 + 0.24 * sin(t * 0.25),
       0.17,
     );

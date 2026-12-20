@@ -6,6 +6,7 @@ import { Stage } from "./Stage";
 import { PERSON } from "@/data/site";
 
 const posters = {
+  waves: "/assets/stills/setmind.png",
   lotus: "/assets/stills/lotus.png",
   armillary: "/assets/stills/armillary.png",
   aviationai: "/assets/stills/aviationai.png",

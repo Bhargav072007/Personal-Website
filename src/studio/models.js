@@ -58,6 +58,31 @@ export function createModel(id, template) {
     return objectModel(id, root);
   if (id === "research") return { root, update: flightFilm(root, template) };
   if (id === "flood") return { root, update: optics(root) };
+  if (id === "waves") {
+    // Two traveling waves with slightly different frequencies and slowly varying envelopes.
+    return {
+      root,
+      update: strands(root, 108, 180, (plot, i, u, row, t) => {
+        const k = row % 2,
+          x = 8 * (u - 0.5),
+          v = row / 108 - 0.5;
+        const phase = x * (k ? 4.1 : 3.7) - t * 1.28 + v * 4 + k * 1.8;
+        const env = exp(
+          -0.35 * (x + (k ? -0.76 : 0.76) + 0.37 * sin(t * 0.65)) ** 2,
+        );
+        const y =
+          0.84 * env * (sin(phase) + 0.23 * sin(phase * 2.02)) + 0.42 * v;
+        plot(
+          i,
+          x,
+          y + 0.32 * (k ? 1 : -1),
+          v * 2.6,
+          0.14 + 0.66 * env,
+          k ? 0 : 2,
+        );
+      }),
+    };
+  }
   root.rotation.set(0.55, -0.26, 0.18);
   return {
     root,

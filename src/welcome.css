@@ -83,16 +83,53 @@ a.editionLink {
   }
 }
 .dark
-  img:is([src*="AviationAI"], [src*="cloudangles"], [src*="OmegaChiSigma"]) {
+  img:is(
+    [src*="AviationAI"],
+    [src*="cloudangles"],
+    [src*="OmegaChiSigma"],
+    [src*="7a114f6b7_Arogi"],
+    [src*="verres-name"]
+  ) {
   filter: url(#logo-ink) !important;
 }
-.affiliations-strip img[src*="verres"] {
-  border-radius: 0;
-  max-width: 72%;
-  width: auto !important;
+
+/* Compensate for the clear margins baked into each source image. */
+.brandSlot {
+  width: clamp(132px, 13vw, 202px);
+  height: clamp(80px, 7vw, 108px);
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  flex: none;
 }
-.affiliations-strip img[src*="arogi-new"] {
-  max-height: 85px;
+.brandSlot img {
+  width: 100%;
+  height: 100%;
+  max-height: clamp(80px, 7vw, 108px);
+  object-fit: contain;
+}
+.brandSlot img[alt="The Arogí Foundation"] {
+  height: 100%;
+}
+.brandSlot img[alt="AviationAI"] {
+  height: 98%;
+  transform: translateY(-13%);
+}
+.brandSlot img[alt="Learn With Bhargav"] {
+  height: 65%;
+}
+.brandSlot img[alt="Omega Chi Sigma"] {
+  height: 91%;
+}
+.brandSlot img[alt="Penn State"] {
+  width: 92%;
+}
+.brandSlot img[alt="VerRes"] {
+  width: 80%;
+}
+.brandSlot img[alt="CloudAngles"] {
+  width: 106%;
+  max-width: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .affiliations-strip > div > div {
@@ -110,4 +147,22 @@ a.editionLink {
     font-size: 12px;
     padding: 7px 9px;
   }
+}
+
+img.object-cover[src*="verres-name"] {
+  object-fit: contain;
+  padding: 10%;
+}
+img.shrink-0[src*="7a114f6b7_Arogi"] {
+  transform: scale(1.14);
+}
+img.shrink-0[src*="AviationAI"] {
+  transform: translateY(-12%) scale(1.14);
+}
+img.shrink-0:is(
+    [src*="pennstate" i],
+    [src*="penn-state" i],
+    [src*="cloudangles"]
+  ) {
+  width: clamp(72px, 6.5vw, 108px);
 }

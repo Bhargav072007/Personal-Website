@@ -76,13 +76,13 @@ export function drafting(root) {
         b + 0.08,
       );
     }
-  const fine = lines(root, guide, 0x6faab5, 0.44);
-  lines(root, major, 0x79c8cd, 0.86);
-  lines(root, ticks, 0x739ba7, 0.43);
+  const fine = lines(root, guide, 0xb9dff8, 0.74);
+  lines(root, major, 0xc6f9ff, 1);
+  lines(root, ticks, 0xa5c7df, 0.78);
   const groups = [null, new T.Group(), new T.Group()];
   const strokes = [[], [], []];
   const fill = [[], [], []];
-  const colors = [0, 0x36d5c8, 0xff795e];
+  const colors = [0, 0x81fff2, 0xffbd74];
   grid.forEach(({ level }, i) => {
     const x = ((i % 16) - 7.5) * step,
       z = ((i >> 4) - 7.5) * step;
@@ -134,7 +134,7 @@ export function drafting(root) {
   g.setAttribute("position", new T.Float32BufferAttribute(dots, 3));
   const field = new T.Points(
     g,
-    new T.PointsMaterial({ size: 0.022, color: 0x77b4c5, transparent: true }),
+    new T.PointsMaterial({ size: 0.022, color: 0xf1f6ff, transparent: true }),
   );
   root.add(field);
   for (const i of [1, 2]) {
@@ -147,15 +147,15 @@ export function drafting(root) {
       new T.Mesh(
         geo,
         new T.MeshBasicMaterial({
-          color: colors[i],
+          color: i === 1 ? 0x007786 : 0xcc411b,
           side: T.DoubleSide,
           transparent: true,
-          opacity: 0.21,
+          opacity: 0.83,
           depthWrite: false,
         }),
       ),
     );
-    lines(layer, strokes[i], colors[i], 0.92);
+    lines(layer, strokes[i], colors[i], 1);
   }
   return {
     root,
@@ -165,7 +165,7 @@ export function drafting(root) {
         -0.71 + 0.14 * Math.sin(0.32 * t),
         0,
       );
-      fine.material.opacity = 0.46 - 0.39 * focus;
+      fine.material.opacity = 0.73 - 0.64 * focus;
       field.material.opacity = 1 - focus;
       for (const i of [1, 2])
         groups[i].scale.y = Math.max(0.002, 1 - Math.abs(sweep) ** (i + 0.3));

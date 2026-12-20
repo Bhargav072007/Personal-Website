@@ -58,7 +58,7 @@ export default function VideosSection() {
               <div className="glass glass-panel glass-interactive relative rounded-2xl overflow-hidden transition-all duration-300">
                 <div className="relative h-64 overflow-hidden bg-gradient-to-br from-slate-700 to-slate-900">
                   <img
-                    src={{v4fAETmxMKs:"/assets/projects/setmind.png",aKtH_DBFaYA:"/assets/projects/crishirt.png",q8G0PFyWCZo:"/assets/projects/verres.svg"}[video.youtubeId] || `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
+                    src={{v4fAETmxMKs:"/assets/projects/setmind.png",aKtH_DBFaYA:"/assets/projects/crishirt.png",q8G0PFyWCZo:"/assets/projects/verres-name.svg"}[video.youtubeId] || `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
                     alt={video.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />

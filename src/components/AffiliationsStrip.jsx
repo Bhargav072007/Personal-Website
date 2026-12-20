@@ -1,5 +1,5 @@
 const AFFILIATIONS = [
-  { name: "The Arogí Foundation", logo: "/assets/base44/arogi-new-logo.png" },
+  { name: "The Arogí Foundation", logo: "/assets/base44/7a114f6b7_Arogi.png" },
   { name: "AviationAI", logo: "/assets/base44/5d8e8a4ad_AviationAI.png" },
   { name: "CloudAngles", logo: "/assets/base44/b434a1150_cloudangles-11.png" },
   {
@@ -15,7 +15,7 @@ const AFFILIATIONS = [
     logo: "/assets/base44/b0e3ee36b_Penn-State-University-Logo-2015-present.png",
     logoDark: "/assets/base44/PennState-DarkMode.png",
   },
-  { name: "VerRes", logo: "/assets/projects/verres.svg" },
+  { name: "VerRes", logo: "/assets/projects/verres-name.svg" },
 ];
 const LOOP = [...AFFILIATIONS, ...AFFILIATIONS];
 const ALL = [...LOOP, ...LOOP];
@@ -35,26 +35,18 @@ export default function AffiliationsStrip() {
             <div
               key={i}
               aria-hidden={i >= AFFILIATIONS.length}
-              className="flex w-36 sm:w-44 md:w-52 lg:w-56 items-center justify-center whitespace-nowrap cursor-default select-none hover:scale-105 transition-transform duration-200"
+              className="brandSlot"
             >
-              {aff.logoDark ? (
-                <>
-                  <img
-                    src={aff.logo}
-                    alt={aff.name}
-                    className="h-14 sm:h-20 md:h-24 lg:h-28 w-full object-contain dark:hidden"
-                  />
-                  <img
-                    src={aff.logoDark}
-                    alt={aff.name}
-                    className="hidden h-14 sm:h-20 md:h-24 lg:h-28 w-full object-contain dark:block"
-                  />
-                </>
-              ) : (
+              <img
+                src={aff.logo}
+                alt={aff.name}
+                className={aff.logoDark ? "dark:hidden" : ""}
+              />
+              {aff.logoDark && (
                 <img
-                  src={aff.logo}
+                  src={aff.logoDark}
                   alt={aff.name}
-                  className="h-14 sm:h-20 md:h-24 lg:h-28 w-full object-contain "
+                  className="hidden dark:block"
                 />
               )}
             </div>

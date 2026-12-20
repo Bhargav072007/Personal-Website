@@ -70,7 +70,7 @@ export default function Portfolio() {
           <filter id="logo-ink" colorInterpolationFilters="sRGB">
             <feColorMatrix
               type="matrix"
-              values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -5 -5 -5 0 2"
+              values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -4 -4 -4 0 3.1"
             />
             <feComposite in2="SourceGraphic" operator="atop" />
           </filter>

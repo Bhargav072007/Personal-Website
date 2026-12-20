@@ -6,7 +6,7 @@ const LOGOS = {
   omega: { src: "/assets/base44/f15f981d2_OmegaChiSigma.png" },
   aviation: { src: "/assets/base44/5d8e8a4ad_AviationAI.png" },
   cloudangles: { src: "/assets/base44/cloudangles-logo-experience.png" },
-  arogiNew: { src: "/assets/base44/arogi-new-logo.png" },
+  arogiNew: { src: "/assets/base44/7a114f6b7_Arogi.png" },
   pennState: {
     src: "/assets/base44/b0e3ee36b_Penn-State-University-Logo-2015-present.png",
     srcDark: "/assets/base44/pennstate-logo-experience-dark.png",

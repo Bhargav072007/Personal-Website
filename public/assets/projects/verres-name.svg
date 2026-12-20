@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 537 128">
+ <defs>
+ <linearGradient id="v" x1=".04" y1=".05" x2=".88" y2=".59">
+ <stop stop-color="#8b0c03"/><stop offset=".36" stop-color="#e84700"/><stop offset=".69" stop-color="#ff8206"/><stop offset="1" stop-color="#ffc86a"/>
+ </linearGradient>
+ </defs>
+ <path transform="translate(-139 -61) scale(.36)" fill="url(#v)" d="M391.5 231.5H477Q495 231.5 504 247L593 376Q604 394 614 376L680 273Q692 253 715 253H809L680 445Q671 458 655 458H537Q519 458 509 443Z"/>
+ <text x="161" y="103" font-family="Arial, sans-serif" font-size="116" font-weight="900" letter-spacing="-6" fill="#100c17">VerRes</text>
+</svg>

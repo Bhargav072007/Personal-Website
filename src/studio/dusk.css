@@ -67,8 +67,8 @@ html:root[data-palette="dusk"].dark {
   position: absolute;
   pointer-events: none;
   z-index: -1;
-  inset: -45% -40%;
-  background: radial-gradient(ellipse closest-side, #221438a1, transparent);
+  inset: -40% -35%;
+  background: radial-gradient(ellipse closest-side, #22143880, transparent 95%);
 }
 .duskPage {
   position: relative;
@@ -445,7 +445,6 @@ footer.zari-edge {
         .lab-grid,
         .intervals,
         .trace,
-        .showcase .notes,
         .role,
         .impact,
         .honorList article

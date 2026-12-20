@@ -40,7 +40,7 @@ const films = [
     action: "Compare the models",
   },
   {
-    id: "setmind",
+    id: "waves",
     label: "Sound",
     path: "/creations/setmind",
     title: (

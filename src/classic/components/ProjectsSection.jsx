@@ -157,7 +157,7 @@ const PROJECTS = [
   },
 ];
 
-const DISPLAY_PROJECTS = [{title:"VerRes",tag:"Research tooling",description:"A pre-submission integrity check that links claims to the original evidence.",bullets:["Resolve references and compare metadata", "Check claims against cited passages"],link:LINKS.verresApp,linkLabel:"Open VerRes",youtubeLink:LINKS.verresVideo,image:"/assets/projects/verres.svg",cardLogo:"/assets/projects/verres.svg",accentBorder:""},PROJECTS[0], PROJECTS[4], PROJECTS[5], PROJECTS[1], PROJECTS[2], PROJECTS[3]];
+const DISPLAY_PROJECTS = [{title:"VerRes",tag:"Research tooling",description:"A pre-submission integrity check that links claims to the original evidence.",bullets:["Resolve references and compare metadata", "Check claims against cited passages"],link:LINKS.verresApp,linkLabel:"Open VerRes",youtubeLink:LINKS.verresVideo,image:"/assets/projects/verres-name.svg",cardLogo:"/assets/projects/verres-name.svg",accentBorder:""},PROJECTS[0], PROJECTS[4], PROJECTS[5], PROJECTS[1], PROJECTS[2], PROJECTS[3]];
 
 export default function ProjectsSection() {
   const [selected, setSelected] = useState(null);
