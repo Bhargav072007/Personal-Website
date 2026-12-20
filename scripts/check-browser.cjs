@@ -8,12 +8,23 @@ const { chromium } = require("playwright-core"),
   });
   try {
     await Promise.all(
-      [390, 1440].map(async (width) => {
+      (process.env.TABLETS
+        ? [
+            [768, 1024],
+            [1024, 768],
+          ]
+        : [
+            [390, 850],
+            [1440, 850],
+          ]
+      ).map(async ([width, height]) => {
+        const touch = width < 1440;
         const p = await b.newPage({
-          viewport: { width, height: 850 },
-          hasTouch: width < 500,
+          viewport: { width, height },
+          hasTouch: touch,
+          isMobile: touch,
         });
-        p.setDefaultTimeout(4100);
+        p.setDefaultTimeout(7500);
         p.on("pageerror", (e) => {
           process.exitCode = 1;
           console.error("ERROR", width, e.message);
@@ -25,7 +36,7 @@ const { chromium } = require("playwright-core"),
           };
         const el = (s) => p.locator(s),
           btn = (name) => p.getByRole("button", { name, exact: true }),
-          click = async (l) => (width === 390 ? l.tap() : l.click()),
+          click = async (l) => (touch ? l.tap() : l.click()),
           test = async (name, fn) => {
             try {
               await fn();
@@ -133,13 +144,19 @@ const { chromium } = require("playwright-core"),
             await go("about", mode);
             await click(btn("Switch to dark mode"));
             await click(btn("Switch to light mode"));
-            if (width === 390 || mode === "dusk") {
+            if (width < 768 || mode === "dusk") {
               await click(btn("Open menu"));
               await p.keyboard.press("Escape");
               await click(btn("Open menu"));
-              await click(el('nav a[href="#/contact"]:visible').last());
-              await p.waitForURL(/contact/);
+              await click(
+                el(
+                  ':is(#mobile-menu,.classicMenu) a[href="#/contact"]:visible',
+                ),
+              );
+            } else {
+              await click(el('.classicNavLinks a[href="#/contact"]'));
             }
+            await p.waitForURL(/contact/);
             await click(el(".editionLink"));
             await p.waitForURL(mode === "dusk" ? /mode=classic/ : /mode=dusk/);
           });
@@ -167,6 +184,11 @@ const { chromium } = require("playwright-core"),
           await tabs.first().waitFor();
           assert.equal(await tabs.count(), 7);
           for (const t of await tabs.all()) {
+            assert(
+              await t.evaluate(
+                (item) => item.offsetWidth <= item.parentElement.clientWidth,
+              ),
+            );
             await click(t);
             assert.equal(await t.getAttribute("aria-selected"), "true");
             assert(await el("#finding-panel").isVisible());

@@ -77,7 +77,7 @@ export default function Gallery({ images, title, captions = [] }) {
               type="button"
               onClick={() => go(-1)}
               aria-label="Previous image"
-              className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-background/85 p-2 text-foreground shadow"
+              className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-background/85 p-3 text-foreground shadow"
             >
               <ChevronLeft aria-hidden="true" className="h-5 w-5" />
             </button>
@@ -85,7 +85,7 @@ export default function Gallery({ images, title, captions = [] }) {
               type="button"
               onClick={() => go(1)}
               aria-label="Next image"
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-background/85 p-2 text-foreground shadow"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-background/85 p-3 text-foreground shadow"
             >
               <ChevronRight aria-hidden="true" className="h-5 w-5" />
             </button>

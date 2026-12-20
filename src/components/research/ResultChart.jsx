@@ -12,7 +12,7 @@ export default function ResultChart({ block, max, zeroLine = false, decimals = 1
   return (
     <figure className="intervals sheet min-w-0 p-5 sm:p-6">
       <figcaption>
-        <p className="eyebrow">{block.section}</p>
+        <p className="eyebrow break-anywhere">{block.section}</p>
         <h3 className="mt-1 font-serif text-2xl leading-snug">{block.title}</h3>
         <p className="mt-1 text-sm text-muted-foreground">{block.metric} · {block.seeds}</p>
       </figcaption>

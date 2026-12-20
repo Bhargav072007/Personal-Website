@@ -429,3 +429,87 @@ html:root:not(.dark) .objectView.art-benchmark :is(canvas, .fallback) {
 html:not(.dark) .evidenceLink {
   color: #993159;
 }
+
+/* Keep controls clear of the fixed navigation and the screen edge. */
+.duskPin #featured {
+  scroll-margin-top: 0;
+}
+@media (pointer: coarse) {
+  .filmSwitch button,
+  .duskActions :is(a, button),
+  .stage .inspect,
+  .cycle button {
+    min-height: 44px;
+  }
+  .cycle button {
+    min-width: 44px;
+  }
+  .filmSwitch {
+    gap: clamp(16px, 4vw, 32px);
+  }
+  #encounter select {
+    font-size: 16px;
+    min-height: 44px;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .duskPin #featured {
+    padding-block: max(68px, 9svh) max(64px, 9svh);
+  }
+  .filmCopy .jump {
+    margin-top: 0;
+  }
+  .filmSwitch {
+    bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .impactRoll .grid > .text-center {
+    grid-column: auto !important;
+  }
+  .duskPin.projectReel {
+    height: auto;
+  }
+  .duskPin #featured {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    padding: 72px 4vw 58px 6vw;
+    grid-template-columns: 44% 53%;
+    gap: 3%;
+  }
+  .flightDeck .stageShell {
+    height: clamp(180px, 58svh, 310px);
+  }
+  .filmCopy h2 {
+    font-size: min(6.8vw, 11svh);
+  }
+  .filmCopy p {
+    margin: 6px 0;
+    line-height: 1.32;
+  }
+  .filmCopy .jump {
+    margin-top: 0;
+    font-size: 15px;
+  }
+  .filmSwitch {
+    bottom: max(5px, env(safe-area-inset-bottom));
+  }
+  .duskActions {
+    bottom: 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 350px) {
+  .duskPin #featured {
+    grid-template-columns: 48% 49%;
+  }
+  .filmCopy p {
+    margin: 3px 0;
+  }
+  .filmCopy h2 {
+    font-size: 10svh;
+  }
+  .flightDeck .stageShell {
+    height: 56svh;
+  }
+}

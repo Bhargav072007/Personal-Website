@@ -1,9 +1,15 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { VERRES_FINDINGS, VERRES_SAMPLE, VERDICT_STYLES } from "@/data/verres";
 
 const toneClass = (key) => `tone-${(VERDICT_STYLES[key] || VERDICT_STYLES.UNKNOWN).tone}`;
 const labelFor = (key) => (VERDICT_STYLES[key] || { label: key }).label;
+
+const desktop = window.matchMedia("(min-width: 1024px)");
+function listen(callback) {
+  desktop.addEventListener("change", callback);
+  return () => desktop.removeEventListener("change", callback);
+}
 
 function Verdict({ value }) {
   return <span className={`chip ${toneClass(value)}`}>{labelFor(value)}</span>;
@@ -16,6 +22,7 @@ function Verdict({ value }) {
  */
 export default function EvidenceWalkthrough() {
   const [active, setActive] = useState(0);
+  const vertical = useSyncExternalStore(listen, () => desktop.matches);
   const tabs = useRef([]);
   const finding = VERRES_FINDINGS[active];
 
@@ -56,9 +63,9 @@ export default function EvidenceWalkthrough() {
         <div
           role="tablist"
           aria-label="Findings in the sample report"
-          aria-orientation="vertical"
+          aria-orientation={vertical ? "vertical" : "horizontal"}
           onKeyDown={onKeyDown}
-          className="flex gap-0 overflow-x-auto border-b hairline lg:flex-col lg:overflow-visible lg:border-b-0 lg:border-r"
+          className="flex min-w-0 snap-x snap-mandatory gap-0 overflow-x-auto border-b hairline lg:flex-col lg:overflow-visible lg:border-b-0 lg:border-r"
         >
           {VERRES_FINDINGS.map((f, i) => {
             const selected = i === active;
@@ -73,12 +80,15 @@ export default function EvidenceWalkthrough() {
                 aria-selected={selected}
                 aria-controls="finding-panel"
                 tabIndex={selected ? 0 : -1}
-                onClick={() => setActive(i)}
-                className={`min-w-[15rem] shrink-0 border-l-2 px-5 py-4 text-left transition-colors lg:min-w-0 ${
+                onClick={(event) => {
+                  setActive(i);
+                  if (!vertical) event.currentTarget.scrollIntoView({ inline: "start", block: "nearest" });
+                }}
+                className={`min-w-0 w-[min(85%,18rem)] lg:w-auto snap-start shrink-0 border-l-2 px-3 sm:px-5 py-4 text-left transition-colors ${
                   selected ? "border-l-[hsl(var(--saffron))] bg-[hsl(var(--saffron)/0.07)]" : "border-l-transparent hover:bg-foreground/[0.04]"
                 }`}
               >
-                <span className="flex items-center justify-between gap-2">
+                <span className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-muted-foreground">
                     {f.marker} · {f.section}
                   </span>

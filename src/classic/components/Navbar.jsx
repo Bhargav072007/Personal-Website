@@ -96,7 +96,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass-nav overflow-hidden"
+            className="classicMenu md:hidden glass-nav"
           >
             <div className="px-6 py-4 space-y-3">
               {NAV_LINKS.map((link) => (

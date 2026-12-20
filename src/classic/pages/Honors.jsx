@@ -176,7 +176,7 @@ export default function Honors() {
               <p className="text-xs font-medium tracking-widest uppercase text-muted-foreground mb-4">
                 Recognition
               </p>
-              <h1 className="text-5xl lg:text-7xl font-bold tracking-tight text-foreground mb-6">
+              <h1 className="text-[clamp(2.375rem,11.8vw,3rem)] lg:text-7xl font-bold tracking-tight text-foreground mb-6">
                 Honors, certifications, and <span className="text-gradient-theme font-serif italic font-medium">awards</span>
               </h1>
               <p className="text-lg text-muted-foreground leading-relaxed">

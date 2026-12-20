@@ -94,18 +94,18 @@ export default function ProjectModal({ project, onClose }) {
                   <button
                     aria-label="Previous image"
                     onClick={prev}
-                    className="glass glass-interactive absolute left-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-white transition-colors"
+                    className="glass glass-interactive absolute left-3 top-1/2 -translate-y-1/2 p-3 rounded-full text-white transition-colors"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <button
                     aria-label="Next image"
                     onClick={next}
-                    className="glass glass-interactive absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-white transition-colors"
+                    className="glass glass-interactive absolute right-3 top-1/2 -translate-y-1/2 p-3 rounded-full text-white transition-colors"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
-                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5">
+                  <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex">
                     {gallery.map((_, i) => (
                       <button
                         aria-label={`Show image ${i + 1}`}
@@ -115,7 +115,7 @@ export default function ProjectModal({ project, onClose }) {
                           e.stopPropagation();
                           setGalleryIndex(i);
                         }}
-                        className={`w-1.5 h-1.5 rounded-full transition-all ${i === galleryIndex ? "bg-white scale-125" : "bg-white/50"}`}
+                        className={`grid place-items-center h-10 w-8 after:block after:rounded-full after:w-2 after:h-2 ${i === galleryIndex ? "after:bg-white after:scale-125" : "after:bg-white/50"}`}
                       />
                     ))}
                   </div>
