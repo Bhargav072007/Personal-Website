@@ -1,6 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ArrowUpRight, ChevronLeft, ChevronRight, Download, Play } from "lucide-react";
+import {
+  X,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  Play,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function ProjectModal({ project, onClose }) {
@@ -18,13 +25,36 @@ export default function ProjectModal({ project, onClose }) {
     });
   }, [project]);
 
+  const dialog = useRef(null);
+  useEffect(() => {
+    if (!project) return;
+    const node = dialog.current;
+    node.showModal();
+    return () => node.close();
+  }, [project]);
+
   if (!project) return null;
 
-  const prev = (e) => { e.stopPropagation(); setGalleryIndex((i) => (i - 1 + gallery.length) % gallery.length); };
-  const next = (e) => { e.stopPropagation(); setGalleryIndex((i) => (i + 1) % gallery.length); };
+  const prev = (e) => {
+    e.stopPropagation();
+    setGalleryIndex((i) => (i - 1 + gallery.length) % gallery.length);
+  };
+  const next = (e) => {
+    e.stopPropagation();
+    setGalleryIndex((i) => (i + 1) % gallery.length);
+  };
 
   return (
-    <AnimatePresence>
+    <dialog
+      className="classicProject"
+      aria-label={project.title}
+      ref={dialog}
+      onCancel={onClose}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft") prev(event);
+        if (event.key === "ArrowRight") next(event);
+      }}
+    >
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -61,22 +91,37 @@ export default function ProjectModal({ project, onClose }) {
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
               {hasManyImages && (
                 <>
-                  <button onClick={prev} className="glass glass-interactive absolute left-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-white transition-colors">
+                  <button
+                    aria-label="Previous image"
+                    onClick={prev}
+                    className="glass glass-interactive absolute left-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-white transition-colors"
+                  >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
-                  <button onClick={next} className="glass glass-interactive absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-white transition-colors">
+                  <button
+                    aria-label="Next image"
+                    onClick={next}
+                    className="glass glass-interactive absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-white transition-colors"
+                  >
                     <ChevronRight className="w-4 h-4" />
                   </button>
                   <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5">
                     {gallery.map((_, i) => (
-                      <button key={i} onClick={(e) => { e.stopPropagation(); setGalleryIndex(i); }}
-                        className={`w-1.5 h-1.5 rounded-full transition-all ${i === galleryIndex ? 'bg-white scale-125' : 'bg-white/50'}`}
+                      <button
+                        aria-label={`Show image ${i + 1}`}
+                        aria-current={galleryIndex === i}
+                        key={i}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setGalleryIndex(i);
+                        }}
+                        className={`w-1.5 h-1.5 rounded-full transition-all ${i === galleryIndex ? "bg-white scale-125" : "bg-white/50"}`}
                       />
                     ))}
                   </div>
                 </>
               )}
-              <div className="absolute bottom-4 left-6">
+              <div className="pointer-events-none absolute top-4 left-4 max-w-[70%]">
                 {project.tag && (
                   <span className="glass text-xs font-medium tracking-widest uppercase text-foreground/80 px-3 py-1 rounded-full">
                     {project.tag}
@@ -87,10 +132,11 @@ export default function ProjectModal({ project, onClose }) {
           )}
 
           <button
+            aria-label="Close project"
             onClick={onClose}
-            className="glass glass-interactive absolute top-4 right-4 p-2 rounded-full text-foreground transition-colors"
+            className="absolute z-10 top-4 right-4 p-3 rounded-full bg-black/80 text-white"
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5" />
           </button>
 
           <div className="p-6 sm:p-8">
@@ -106,7 +152,10 @@ export default function ProjectModal({ project, onClose }) {
             </h4>
             <ul className="space-y-2.5 mb-8">
               {project.bullets.map((bullet, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-foreground/80">
+                <li
+                  key={i}
+                  className="flex items-start gap-3 text-sm text-foreground/80"
+                >
                   <span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/40 shrink-0" />
                   {bullet}
                 </li>
@@ -115,30 +164,52 @@ export default function ProjectModal({ project, onClose }) {
 
             <div className="flex flex-wrap gap-3">
               {project.link && (
-                <a href={project.link} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Button className="gap-2">
-                    {project.linkLabel || "Learn more"} <ArrowUpRight className="w-4 h-4" />
+                    {project.linkLabel || "Learn more"}{" "}
+                    <ArrowUpRight className="w-4 h-4" />
                   </Button>
                 </a>
               )}
               {project.youtubeLink && (
-                <a href={project.youtubeLink} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={project.youtubeLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Button variant="outline" className="gap-2">
-                    <Play className="w-4 h-4" /> {project.youtubeLinkLabel || "Watch Video"}
+                    <Play className="w-4 h-4" />{" "}
+                    {project.youtubeLinkLabel || "Watch Video"}
                   </Button>
                 </a>
               )}
               {project.pdfLink && (
-                <a href={project.pdfLink} target="_blank" rel="noopener" download>
+                <a
+                  href={project.pdfLink}
+                  target="_blank"
+                  rel="noopener"
+                  download
+                >
                   <Button variant="outline" className="gap-2">
-                    <Download className="w-4 h-4" /> {project.pdfLabel || "Download PDF"}
+                    <Download className="w-4 h-4" />{" "}
+                    {project.pdfLabel || "Download PDF"}
                   </Button>
                 </a>
               )}
               {project.pdfLink2 && (
-                <a href={project.pdfLink2} target="_blank" rel="noopener" download>
+                <a
+                  href={project.pdfLink2}
+                  target="_blank"
+                  rel="noopener"
+                  download
+                >
                   <Button variant="outline" className="gap-2">
-                    <Download className="w-4 h-4" /> {project.pdfLabel2 || "Download PDF"}
+                    <Download className="w-4 h-4" />{" "}
+                    {project.pdfLabel2 || "Download PDF"}
                   </Button>
                 </a>
               )}
@@ -146,6 +217,6 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         </motion.div>
       </motion.div>
-    </AnimatePresence>
+    </dialog>
   );
 }

@@ -117,7 +117,7 @@ const PROJECTS = [
     image: "/assets/projects/setmind.png",
     gallery: [
       "/assets/projects/setmind.png",
-      "/assets/projects/setmind.png",
+      "/assets/projects/setmind-1.jpg",
       "/assets/base44/setmind-2.jpg",
       "/assets/base44/setmind-3.jpg",
       "/assets/base44/setmind-4.jpg",
@@ -146,7 +146,7 @@ const PROJECTS = [
     image: "/assets/projects/crishirt.png",
     gallery: [
       "/assets/projects/crishirt.png",
-      "/assets/projects/crishirt.png",
+      "/assets/projects/crishirt-1.jpg",
     ],
     link: "https://crishirtpc.vercel.app",
     linkLabel: "Visit CriShirt",
@@ -188,6 +188,15 @@ export default function ProjectsSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
               whileHover={{ y: -4 }}
+              role="button"
+              tabIndex={0}
+              aria-haspopup="dialog"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelected(project);
+                }
+              }}
               onClick={() => setSelected(project)}
               className={`glass glass-panel glass-interactive group relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 ${project.accentBorder}`}
             >

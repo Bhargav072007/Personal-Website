@@ -22,19 +22,23 @@ function Welcome() {
       /* storage disabled */
     }
   }
+  function dismiss() {
+    remember();
+    dialog.current.close();
+  }
   return (
     <dialog
       className="welcome"
       ref={dialog}
       aria-labelledby="try-title"
-      onClose={remember}
+      onCancel={remember}
       onClick={(e) => {
-        if (e.target === dialog.current) dialog.current.close();
+        if (e.target === dialog.current) dismiss();
       }}
     >
       <div>
         <div className="invitation">
-          <button aria-label="Close" onClick={() => dialog.current.close()}>
+          <button aria-label="Close" onClick={dismiss}>
             ×
           </button>
         </div>
@@ -48,7 +52,7 @@ function Welcome() {
             <a href={switchEdition()} onClick={remember}>
               Try the new design ↗
             </a>
-            <button onClick={() => dialog.current.close()}>
+            <button onClick={dismiss}>
               Stay with Classic
             </button>
           </div>

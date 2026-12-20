@@ -162,10 +162,10 @@ export default function ProjectDetail() {
           )}
         </header>
 
-        {project.gallery && (
+        {project.gallery?.length > 0 && (
           <section className="max-w-5xl mx-auto px-6 pt-12" id="gallery">
             <h2 className="font-serif text-3xl mb-6">Project gallery</h2>
-            <Gallery images={project.gallery} title={project.title} />
+            <Gallery key={slug} images={project.gallery} title={project.title} />
           </section>
         )}
         {CaseStudy && (

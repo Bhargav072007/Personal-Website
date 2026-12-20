@@ -101,7 +101,7 @@ export const PROJECTS = [
       "Hackathon winner at Summer Hackathon 2026",
     ],
     image: "/assets/projects/crishirt.png",
-    gallery: [ "/assets/projects/crishirt.png"],
+    gallery: ["/assets/projects/crishirt-1.jpg", "/assets/projects/crishirt.png"],
     links: [
       { label: "Visit CriShirt", href: "https://crishirtpc.vercel.app", primary: true },
       { label: "Watch Demo", href: "https://youtu.be/aKtH_DBFaYA", video: true },

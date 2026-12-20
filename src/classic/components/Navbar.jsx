@@ -36,6 +36,12 @@ export default function Navbar() {
 
   return (
     <motion.nav
+      onKeyDown={(event) => {
+        if (mobileOpen && event.key === "Escape") {
+          setMobileOpen(false);
+          event.currentTarget.querySelector("button[aria-expanded]")?.focus();
+        }
+      }}
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
@@ -73,6 +79,8 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             <a className="editionLink" href={switchEdition()}>GTA VI mode</a><ThemeToggle />
             <button
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((v) => !v)}
               className="glass glass-interactive md:hidden p-2 rounded-full text-foreground"
           >

@@ -45,17 +45,13 @@ export default function Gallery({ images, title, captions = [] }) {
         >
           <button
             aria-label="Close enlarged image"
-            className="absolute right-4 top-4"
+            type="button"
+            className="absolute right-4 top-4 z-10"
             onClick={() => viewer.current.close()}
           >
             <X />
           </button>
-          <img
-            key={i}
-            src={images[i]}
-            alt={captions[i] || title}
-            loading="lazy"
-          />
+          <img key={i} src={images[i]} alt={captions[i] || title} />
           <div>
             {n > 1 && (
               <button

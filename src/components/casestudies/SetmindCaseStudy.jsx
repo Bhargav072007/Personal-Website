@@ -48,7 +48,7 @@ export default function SetmindCaseStudy() {
             <p>Built by Bhargav Malluvajhula under the karaoke.vision banner.</p>
           </div>
           <div>
-            <VideoEmbed id="v4fAETmxMKs" title="SETMIND demo" />
+            <VideoEmbed id="v4fAETmxMKs" title="SETMIND demo" poster="/assets/projects/setmind.png" />
             <p className="mt-2 text-sm text-muted-foreground">Hackathon demo.</p>
           </div>
         </div>

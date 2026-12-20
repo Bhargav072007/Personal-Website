@@ -30,7 +30,7 @@ export default function CrishirtCaseStudy() {
       </Section>
       <Section id="demo" eyebrow="Demo" title="See it end to end" edge width="max-w-5xl">
         <div className="grid gap-10 lg:grid-cols-2">
-          <VideoEmbed id="aKtH_DBFaYA" title="CriShirt demo" />
+          <VideoEmbed id="aKtH_DBFaYA" title="CriShirt demo" poster="/assets/projects/crishirt.png" />
           <div className="prose-editorial">
             <p>The demo shows a prompt becoming a design and previewed across garments. My résumé lists YouCam APIs for design generation, virtual try-on and styling.</p>
             <p>CriShirt won at <strong>Summer Hackathon 2026</strong>.</p>

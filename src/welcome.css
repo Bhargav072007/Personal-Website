@@ -166,3 +166,24 @@ img.shrink-0:is(
   ) {
   width: clamp(72px, 6.5vw, 108px);
 }
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog.classicProject {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+}
+.classicProject::backdrop {
+  background: transparent;
+}
+.classicProject img[src*="verres-name"] {
+  filter: url(#logo-ink);
+  padding: 8%;
+}
