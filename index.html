@@ -16,8 +16,12 @@
       (function () {
         try {
           var dusk = new URLSearchParams(location.search).get("mode") === "dusk" || /^#\/(research(?:[/?#]|$)|creations\/.)/.test(location.hash);
-          var s = localStorage.getItem(dusk ? "brand-theme" : "brand-theme-classic");
-          var t = s === "dark" || s === "light" ? s : (dusk && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          var t = dusk || localStorage.getItem("brand-theme-classic") === "dark" ? "dark" : "light";
+          if (dusk) {
+            document.querySelector('meta[name="theme-color"]').content = "#231933";
+            document.querySelector('meta[name="color-scheme"]').content = "dark";
+            document.documentElement.style.backgroundColor = "#231933";
+          }
           var r = document.documentElement;
           if (t === "dark") r.classList.add("dark");
           r.setAttribute("data-brand-theme", t);

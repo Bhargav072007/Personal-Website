@@ -142,8 +142,13 @@ const { chromium } = require("playwright-core"),
         for (const mode of ["classic", "dusk"])
           await test(mode + " nav", async () => {
             await go("about", mode);
-            await click(btn("Switch to dark mode"));
-            await click(btn("Switch to light mode"));
+            if (mode === "classic") {
+              await click(btn("Switch to dark mode"));
+              await click(btn("Switch to light mode"));
+            } else {
+              assert.equal(await el("html").getAttribute("data-brand-theme"), "dark");
+              assert.equal(await el('button[aria-label^="Switch to"]').count(), 0);
+            }
             if (width < 768 || mode === "dusk") {
               await click(btn("Open menu"));
               await p.keyboard.press("Escape");

@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from "react";
 import { X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
-import ThemeToggle from "./ThemeToggle";
 import { NAV_LINKS } from "@/data/site";
 
 export default function Navbar() {
@@ -106,7 +105,6 @@ export default function Navbar() {
             <a className="editionLink" href={switchEdition()}>
               Classic
             </a>
-            <ThemeToggle />
             <Link to="/contact" className="contactJump">
               Contact <ArrowUpRight />
             </Link>
