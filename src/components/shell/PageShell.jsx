@@ -6,7 +6,7 @@ import Footer from "../Footer";
 /** Shared frame: skip link, primary nav, a single <main> landmark and footer. */
 export default function PageShell({ children, className = "" }) {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="duskPage min-h-screen bg-background text-foreground">
       <a
         href="#main"
         className="skip-link"

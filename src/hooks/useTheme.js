@@ -1,3 +1,4 @@
+import { dusk } from "../edition";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 export const BRAND_THEMES = [
@@ -5,7 +6,7 @@ export const BRAND_THEMES = [
   { id: "dark", label: "Dark Mode" },
 ];
 
-const KEY = "brand-theme";
+const KEY = dusk ? "brand-theme" : "brand-theme-classic";
 const listeners = new Set();
 
 const stored = () => {
@@ -17,7 +18,7 @@ const stored = () => {
   }
 };
 const systemTheme = () =>
-  typeof window !== "undefined" &&
+  dusk && typeof window !== "undefined" &&
   window.matchMedia?.("(prefers-color-scheme: dark)").matches
     ? "dark"
     : "light";
@@ -57,8 +58,8 @@ const subscribe = (l) => {
 };
 
 /**
- * First visit follows the system preference; a manual choice is persisted and
- * wins afterwards. index.html applies the same rule before paint (no flash).
+ * Classic starts light. Dusk follows the device. Each saves its own preference.
+ * Keep index.html in sync to prevent a flash on first paint.
  */
 export function useTheme() {
   const theme = useSyncExternalStore(
@@ -70,6 +71,7 @@ export function useTheme() {
 
   useEffect(() => {
     apply(current);
+    if (!dusk) return;
     const m = window.matchMedia?.("(prefers-color-scheme: dark)");
     const onChange = () => {
       if (!stored()) set(systemTheme(), false);
